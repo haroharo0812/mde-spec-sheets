@@ -1,0 +1,6200 @@
+{
+ "groups": [
+  {
+   "code": "LIC",
+   "name": "ライセンス・プラン",
+   "rows": [
+    {
+     "id": "LIC-001",
+     "name": "MDE Plan 2 を含む主なライセンス",
+     "default": "—",
+     "range": "Microsoft 365 E5、Microsoft 365 E5 Security、MDE Plan 2 単体",
+     "unit": "—",
+     "scope": "テナント",
+     "src": "S-02",
+     "bold": false
+    },
+    {
+     "id": "LIC-002",
+     "name": "MDE Plan 1 を含む主なライセンス",
+     "default": "—",
+     "range": "Microsoft 365 E3、MDE Plan 1 単体",
+     "unit": "—",
+     "scope": "テナント",
+     "src": "S-03",
+     "bold": false
+    },
+    {
+     "id": "LIC-003",
+     "name": "1 ユーザーライセンスあたりの同時デバイス数",
+     "default": "—",
+     "range": "5 台",
+     "unit": "台",
+     "scope": "ユーザー",
+     "src": "S-57",
+     "bold": true
+    },
+    {
+     "id": "LIC-004",
+     "name": "サーバーのオンボードに必要なライセンス",
+     "default": "—",
+     "range": "Defender for Servers Plan 1／Plan 2、MDE for Servers、Defender for Business servers（中小企業のみ）の いずれか 。 Plan 1／Plan 2 にサーバーライセンスは含まれない",
+     "unit": "—",
+     "scope": "サーバー",
+     "src": "S-01／S-10",
+     "bold": true
+    },
+    {
+     "id": "LIC-005",
+     "name": "Defender for Servers Plan 2 のデータ取り込み特典",
+     "default": "—",
+     "range": "保護対象マシンあたり 1 日 500 MB",
+     "unit": "MB／日",
+     "scope": "サーバー",
+     "src": "S-10",
+     "bold": true
+    },
+    {
+     "id": "LIC-006",
+     "name": "Plan 1 の手動応答アクション",
+     "default": "—",
+     "range": "ウイルス対策スキャンの実行、デバイスの分離、ファイルのブロック／許可インジケーター追加（ この 3 種のみ ）",
+     "unit": "—",
+     "scope": "テナント",
+     "src": "S-03／S-37",
+     "bold": true
+    },
+    {
+     "id": "LIC-007",
+     "name": "Plan 1 の攻撃面の減少機能",
+     "default": "—",
+     "range": "ASR ルール、CFA、デバイスコントロール、Web 保護、ネットワーク保護、ネットワークファイアウォール、アプリケーション制御",
+     "unit": "—",
+     "scope": "テナント",
+     "src": "S-03",
+     "bold": false
+    },
+    {
+     "id": "LIC-008",
+     "name": "EDR in block mode の要件",
+     "default": "—",
+     "range": "Plan 2",
+     "unit": "—",
+     "scope": "テナント",
+     "src": "S-32",
+     "bold": true
+    },
+    {
+     "id": "LIC-009",
+     "name": "改ざん防止の要件",
+     "default": "—",
+     "range": "Plan 2",
+     "unit": "—",
+     "scope": "テナント",
+     "src": "S-17",
+     "bold": true
+    },
+    {
+     "id": "LIC-010",
+     "name": "緊急シグネチャ更新の要件",
+     "default": "—",
+     "range": "Plan 2",
+     "unit": "—",
+     "scope": "テナント",
+     "src": "S-17",
+     "bold": true
+    },
+    {
+     "id": "LIC-011",
+     "name": "インジケーター（IoC）の要件",
+     "default": "—",
+     "range": "Plan 2 （Plan 1 でもファイルのブロック／許可インジケーター追加は手動応答として提供）",
+     "unit": "—",
+     "scope": "テナント",
+     "src": "S-17／S-03",
+     "bold": true
+    },
+    {
+     "id": "LIC-012",
+     "name": "AIR の要件",
+     "default": "—",
+     "range": "MDE（Plan 2）または Defender for Business を含むサブスクリプション",
+     "unit": "—",
+     "scope": "テナント",
+     "src": "S-35",
+     "bold": false
+    },
+    {
+     "id": "LIC-013",
+     "name": "高度な捜索の提供範囲",
+     "default": "—",
+     "range": "Defender for Business には含まれない",
+     "unit": "—",
+     "scope": "テナント",
+     "src": "S-52",
+     "bold": true
+    },
+    {
+     "id": "LIC-014",
+     "name": "クラウド保護・BAFS・ASR ルールの要件",
+     "default": "—",
+     "range": "Plan 1 または Plan 2",
+     "unit": "—",
+     "scope": "テナント",
+     "src": "S-17",
+     "bold": false
+    },
+    {
+     "id": "LIC-015",
+     "name": "DVM コア機能（Plan 2 に含まれる）",
+     "default": "—",
+     "range": "デバイス検出、デバイスインベントリ、脆弱性評価、構成評価、リスクベース優先順位付け、修復追跡、継続的監視、ソフトウェアインベントリ、ソフトウェア利用状況分析",
+     "unit": "—",
+     "scope": "テナント",
+     "src": "S-45",
+     "bold": false
+    },
+    {
+     "id": "LIC-016",
+     "name": "DVM プレミアム機能（アドオン／スタンドアロンが必要）",
+     "default": "—",
+     "range": "セキュリティベースライン評価、脆弱なアプリのブロック、ブラウザー拡張機能の評価、デジタル証明書の評価、ネットワーク共有分析、ハードウェア・ファームウェア評価",
+     "unit": "—",
+     "scope": "テナント",
+     "src": "S-45",
+     "bold": false
+    },
+    {
+     "id": "LIC-017",
+     "name": "DVM プレミアム機能（サーバー）",
+     "default": "—",
+     "range": "Defender for Servers Plan 2 で提供。 クライアントデバイスには別途アドオンライセンスが必要",
+     "unit": "—",
+     "scope": "サーバー",
+     "src": "S-45",
+     "bold": true
+    },
+    {
+     "id": "LIC-018",
+     "name": "Defender for Business での DVM 提供",
+     "default": "—",
+     "range": "提供なし",
+     "unit": "—",
+     "scope": "テナント",
+     "src": "S-45",
+     "bold": false
+    },
+    {
+     "id": "LIC-019",
+     "name": "セキュリティ設定管理に必要な MDE ライセンス",
+     "default": "—",
+     "range": "Defender for Servers 経由でのみ MDE を利用している場合、 有効な MDE ユーザーサブスクリプションライセンスが最低 1 つ必要",
+     "unit": "件",
+     "scope": "テナント",
+     "src": "S-18",
+     "bold": true
+    },
+    {
+     "id": "LIC-020",
+     "name": "Intune のライセンス",
+     "default": "—",
+     "range": "MDE には含まれない 。別サブスクリプションまたはアドオンが必要",
+     "unit": "—",
+     "scope": "テナント",
+     "src": "S-17／S-22",
+     "bold": true
+    },
+    {
+     "id": "LIC-021",
+     "name": "Web コンテンツフィルターの対象サブスクリプション",
+     "default": "—",
+     "range": "Windows 10/11 Enterprise E5、M365 E5／A5、Microsoft Defender Suite、M365 E3、MDE Plan 1／Plan 2、Defender for Business、M365 Business Premium",
+     "unit": "—",
+     "scope": "テナント",
+     "src": "S-27",
+     "bold": false
+    },
+    {
+     "id": "LIC-022",
+     "name": "macOS 版の対象ボリュームライセンス",
+     "default": "—",
+     "range": "M365 E5、Microsoft Defender Suite、M365 A5、Windows 10/11 Enterprise E5、M365 Business Premium、MDE P2、MDE P1。 CSP 経由購入時はこれらの契約は不要",
+     "unit": "—",
+     "scope": "テナント",
+     "src": "S-57",
+     "bold": true
+    },
+    {
+     "id": "LIC-023",
+     "name": "GCC のデスクトップライセンス",
+     "default": "—",
+     "range": "M365 GCC G5、M365 G5 Security GCC、MDE - GCC、Windows 10 Enterprise E5 GCC（ G3 には MDE Plan 1 が含まれる ）",
+     "unit": "—",
+     "scope": "テナント",
+     "src": "S-60",
+     "bold": true
+    },
+    {
+     "id": "LIC-024",
+     "name": "GCC High／DoD のデスクトップライセンス",
+     "default": "—",
+     "range": "M365 E5 for GCC High、M365 G5 for DOD ほか各クラウド専用 SKU",
+     "unit": "—",
+     "scope": "テナント",
+     "src": "S-60",
+     "bold": false
+    },
+    {
+     "id": "LIC-025",
+     "name": "政府クラウドのサーバーライセンス",
+     "default": "—",
+     "range": "MDE Server GCC／GCC High／DoD、Microsoft Defender for servers - Government",
+     "unit": "—",
+     "scope": "サーバー",
+     "src": "S-60",
+     "bold": false
+    },
+    {
+     "id": "LIC-026",
+     "name": "モバイル展開支援（FastTrack）の要件",
+     "default": "—",
+     "range": "150 ライセンス以上",
+     "unit": "件",
+     "scope": "テナント",
+     "src": "S-59",
+     "bold": true
+    }
+   ]
+  },
+  {
+   "code": "OSS",
+   "name": "対応 OS・ハードウェア要件",
+   "rows": [
+    {
+     "id": "OSS-001",
+     "name": "Windows クライアント（サポート対象エディション）",
+     "default": "—",
+     "range": "Windows 10／11 の Enterprise、IoT Enterprise、Education、Pro、Pro Education（Windows on Arm 含む）",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-01",
+     "bold": false
+    },
+    {
+     "id": "OSS-002",
+     "name": "Windows LTSC",
+     "default": "—",
+     "range": "Windows Enterprise LTSC 2016 以降",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-01",
+     "bold": true
+    },
+    {
+     "id": "OSS-003",
+     "name": "Windows マルチセッション",
+     "default": "—",
+     "range": "Windows Enterprise マルチセッション（サポート対象）",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-01",
+     "bold": false
+    },
+    {
+     "id": "OSS-004",
+     "name": "Windows 7 SP1 のオンボード条件",
+     "default": "—",
+     "range": "Pro／Enterprise を Defender 展開ツール でオンボードする場合に限る",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-01",
+     "bold": true
+    },
+    {
+     "id": "OSS-005",
+     "name": "Windows 8.1 のオンボード条件",
+     "default": "—",
+     "range": "Pro／Enterprise を Log Analytics／MMA でオンボードする場合に限る",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-01",
+     "bold": true
+    },
+    {
+     "id": "OSS-006",
+     "name": "Windows Server のサポート範囲",
+     "default": "—",
+     "range": "Windows Server 2012 R2 以降（Core 含む）、Windows Server 半期チャネル 1803 以降",
+     "unit": "—",
+     "scope": "サーバー",
+     "src": "S-01",
+     "bold": false
+    },
+    {
+     "id": "OSS-007",
+     "name": "Windows Server 2008 R2 SP1 のオンボード条件",
+     "default": "—",
+     "range": "Defender 展開ツール でオンボードする場合に限る",
+     "unit": "—",
+     "scope": "サーバー",
+     "src": "S-01",
+     "bold": true
+    },
+    {
+     "id": "OSS-008",
+     "name": "Azure Stack HCI OS",
+     "default": "—",
+     "range": "バージョン 23H2 以降",
+     "unit": "—",
+     "scope": "サーバー",
+     "src": "S-01",
+     "bold": true
+    },
+    {
+     "id": "OSS-009",
+     "name": "非サポートの Windows",
+     "default": "—",
+     "range": "非サポート Windows CE、Windows 10 Mobile などモバイル版 Windows",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-01",
+     "bold": false
+    },
+    {
+     "id": "OSS-010",
+     "name": "Windows 11 24H2 Home からのアップグレード時の追加作業",
+     "default": "—",
+     "range": "オンボード前に Sense クライアント機能の追加（DISM の Add-Capability）が必要な場合がある",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-01",
+     "bold": false
+    },
+    {
+     "id": "OSS-011",
+     "name": "仮想環境で推奨される Windows",
+     "default": "—",
+     "range": "Windows 10 Enterprise LTSC 2019 以降（ LTSB 2016 の VM は非 Microsoft 仮想化基盤で性能問題が起きうる ）",
+     "unit": "—",
+     "scope": "VM",
+     "src": "S-01",
+     "bold": true
+    },
+    {
+     "id": "OSS-012",
+     "name": "CPU コア数（Windows・最小／推奨）",
+     "default": "—",
+     "range": "2 以上 （4 推奨）。OS 要件に対する追加要件ではない",
+     "unit": "個",
+     "scope": "端末",
+     "src": "S-01",
+     "bold": true
+    },
+    {
+     "id": "OSS-013",
+     "name": "メモリ（Windows・最小／推奨）",
+     "default": "—",
+     "range": "1 GB 以上 （4 GB 推奨）",
+     "unit": "GB",
+     "scope": "端末",
+     "src": "S-01",
+     "bold": true
+    },
+    {
+     "id": "OSS-014",
+     "name": "IP スタック",
+     "default": "—",
+     "range": "IPv4 が有効であること（必須） 。IPv6 のみの場合は DNS64／NAT64 等の移行機構が必要",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-01／S-13",
+     "bold": true
+    },
+    {
+     "id": "OSS-015",
+     "name": "ポータルのブラウザー要件",
+     "default": "—",
+     "range": "Microsoft Edge、Internet Explorer 11、HTML5 準拠ブラウザー",
+     "unit": "—",
+     "scope": "管理端末",
+     "src": "S-01",
+     "bold": false
+    },
+    {
+     "id": "OSS-016",
+     "name": "macOS のサポートバージョン",
+     "default": "—",
+     "range": "直近 3 メジャーリリース （2026-09 時点：27／26／15.0.1）。 ベータ版は非サポート、新リリースは初日からサポート",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-57",
+     "bold": true
+    },
+    {
+     "id": "OSS-017",
+     "name": "macOS のプロセッサ",
+     "default": "—",
+     "range": "x64 および ARM64",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-57",
+     "bold": false
+    },
+    {
+     "id": "OSS-018",
+     "name": "macOS のディスク空き容量",
+     "default": "—",
+     "range": "1 GB",
+     "unit": "GB",
+     "scope": "端末",
+     "src": "S-57",
+     "bold": true
+    },
+    {
+     "id": "OSS-019",
+     "name": "macOS のシステム拡張",
+     "default": "—",
+     "range": "Endpoint Security 拡張（リアルタイム保護）と Network 拡張（ネットワーク保護・WCF・カスタムインジケーター）の 2 つ。macOS 11 以降は明示的な承認が必要",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-57",
+     "bold": false
+    },
+    {
+     "id": "OSS-020",
+     "name": "macOS の SIP",
+     "default": "有効",
+     "range": "有効のまま運用することが推奨",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-57",
+     "bold": false
+    },
+    {
+     "id": "OSS-021",
+     "name": "Linux の CPU",
+     "default": "—",
+     "range": "1 コア以上 （高負荷ワークロードでは増強推奨）",
+     "unit": "個",
+     "scope": "サーバー",
+     "src": "S-55",
+     "bold": true
+    },
+    {
+     "id": "OSS-022",
+     "name": "Linux のディスク空き容量",
+     "default": "—",
+     "range": "2 GB 以上",
+     "unit": "GB",
+     "scope": "サーバー",
+     "src": "S-55",
+     "bold": true
+    },
+    {
+     "id": "OSS-023",
+     "name": "Linux のメモリ",
+     "default": "—",
+     "range": "1 GB 以上",
+     "unit": "GB",
+     "scope": "サーバー",
+     "src": "S-55",
+     "bold": true
+    },
+    {
+     "id": "OSS-024",
+     "name": "Linux の最小カーネルバージョン",
+     "default": "—",
+     "range": "3.10.0-327 以降。 サポート対象ディストリビューションではカーネルバージョン非依存",
+     "unit": "—",
+     "scope": "サーバー",
+     "src": "S-55",
+     "bold": true
+    },
+    {
+     "id": "OSS-025",
+     "name": "Linux の必須コンポーネント",
+     "default": "—",
+     "range": "systemd（システムマネージャー）",
+     "unit": "—",
+     "scope": "サーバー",
+     "src": "S-55",
+     "bold": false
+    },
+    {
+     "id": "OSS-026",
+     "name": "Linux：RHEL のサポート範囲",
+     "default": "—",
+     "range": "x64：7.2+、8.x、9.x、10.x／ARM64：8.x、9.x、10.x",
+     "unit": "—",
+     "scope": "サーバー",
+     "src": "S-55",
+     "bold": false
+    },
+    {
+     "id": "OSS-027",
+     "name": "Linux：CentOS／CentOS Stream",
+     "default": "—",
+     "range": "CentOS x64：7.2+、8.x（ARM64 なし）／CentOS Stream：x64・ARM64 ともに 8.x、9.x、10.x",
+     "unit": "—",
+     "scope": "サーバー",
+     "src": "S-55",
+     "bold": false
+    },
+    {
+     "id": "OSS-028",
+     "name": "Linux：Ubuntu LTS／Pro",
+     "default": "—",
+     "range": "LTS x64：16.04／18.04／20.04／22.04／24.04／26.04、ARM64：20.04 以降／Pro：22.04、24.04（x64・ARM64）",
+     "unit": "—",
+     "scope": "サーバー",
+     "src": "S-55",
+     "bold": false
+    },
+    {
+     "id": "OSS-029",
+     "name": "Linux：Debian",
+     "default": "—",
+     "range": "x64：9〜13／ARM64：11、12、13",
+     "unit": "—",
+     "scope": "サーバー",
+     "src": "S-55",
+     "bold": false
+    },
+    {
+     "id": "OSS-030",
+     "name": "Linux：SLES／openSUSE Leap",
+     "default": "—",
+     "range": "SLES x64：12.x、15.x、16.x／ARM64：15（SP5、SP6）、16.x。openSUSE Leap：15.6、16.x",
+     "unit": "—",
+     "scope": "サーバー",
+     "src": "S-55",
+     "bold": false
+    },
+    {
+     "id": "OSS-031",
+     "name": "Linux：Oracle Linux",
+     "default": "—",
+     "range": "x64：7.2+、8.x、9.x、10.x／ARM64：8.x、9.x、10.x",
+     "unit": "—",
+     "scope": "サーバー",
+     "src": "S-55",
+     "bold": false
+    },
+    {
+     "id": "OSS-032",
+     "name": "Linux：Amazon Linux",
+     "default": "—",
+     "range": "x64：2、2023／ARM64：2（ 2026-10-31 にサポート終了 ）、2023",
+     "unit": "—",
+     "scope": "サーバー",
+     "src": "S-55",
+     "bold": true
+    },
+    {
+     "id": "OSS-033",
+     "name": "Linux：Fedora／Rocky／Alma／Mariner",
+     "default": "—",
+     "range": "Fedora x64：33〜44、ARM64：40〜44／Rocky：8.7+、9.2+、10.x／Alma：8.4+、9.2+、10.x／Mariner：2",
+     "unit": "—",
+     "scope": "サーバー",
+     "src": "S-55",
+     "bold": false
+    },
+    {
+     "id": "OSS-034",
+     "name": "Linux：デバイス分離の前提",
+     "default": "—",
+     "range": "iptables ＋ ip6tables（または nft 版）。カーネル 5.x 未満は CONFIG_NETFILTER／CONFIG_IP_NF_IPTABLES／CONFIG_IP_NF_MATCH_OWNER、5.x 以降は CONFIG_NETFILTER_XT_MATCH_OWNER",
+     "unit": "—",
+     "scope": "サーバー",
+     "src": "S-55／S-37",
+     "bold": false
+    },
+    {
+     "id": "OSS-035",
+     "name": "Linux：RTP・クイック／フルスキャン対応 FS",
+     "default": "—",
+     "range": "btrfs、ecryptfs、ext2/3/4、fuseblk、jfs、overlay、ramfs、reiserfs、tmpfs、udf、vfat、xfs",
+     "unit": "—",
+     "scope": "サーバー",
+     "src": "S-55",
+     "bold": false
+    },
+    {
+     "id": "OSS-036",
+     "name": "Linux：カスタムスキャンのみ対応 FS",
+     "default": "—",
+     "range": "Efs、S3fs、Blobfuse、Lustre、glusterfs、Afs、sshfs、cifs、smb、gcsfuse、sysfs、nfs(v3)、fuse、nfs4",
+     "unit": "—",
+     "scope": "サーバー",
+     "src": "S-55",
+     "bold": false
+    },
+    {
+     "id": "OSS-037",
+     "name": "Linux：NFS v3 スキャンの前提",
+     "default": "—",
+     "range": "エクスポートオプション no_root_squash（なしでは権限不足で失敗しうる）",
+     "unit": "—",
+     "scope": "サーバー",
+     "src": "S-55",
+     "bold": false
+    },
+    {
+     "id": "OSS-038",
+     "name": "Android：サポートされる登録シナリオ",
+     "default": "—",
+     "range": "個人所有の仕事用プロファイル、個人所有の個人用プロファイル、COPE、COBO、MAM",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-59",
+     "bold": false
+    },
+    {
+     "id": "OSS-039",
+     "name": "Android：非サポートの登録シナリオ",
+     "default": "—",
+     "range": "非サポート 法人所有の個人用プロファイル、COSU（キオスク／共有）、AOSP",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-59",
+     "bold": false
+    },
+    {
+     "id": "OSS-040",
+     "name": "iOS：非サポートの登録シナリオ",
+     "default": "—",
+     "range": "非サポート 専用／共有／キオスクデバイスの登録",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-59",
+     "bold": false
+    }
+   ]
+  },
+  {
+   "code": "DAT",
+   "name": "データ保存場所・保持期間",
+   "rows": [
+    {
+     "id": "DAT-001",
+     "name": "オンボーディング時に選択するデータ保存場所",
+     "default": "—",
+     "range": "欧州連合、英国、米国のいずれか。 初回セットアップ後に変更できない （変更にはテナントリセットが必要）",
+     "unit": "—",
+     "scope": "テナント",
+     "src": "S-01／S-10",
+     "bold": true
+    },
+    {
+     "id": "DAT-002",
+     "name": "MDE が稼働する Azure データセンターの地理",
+     "default": "—",
+     "range": "欧州連合、英国、米国、オーストラリア、スイス、インド、アラブ首長国連邦（UAE）",
+     "unit": "—",
+     "scope": "テナント",
+     "src": "S-04",
+     "bold": false
+    },
+    {
+     "id": "DAT-003",
+     "name": "災害復旧の方式",
+     "default": "—",
+     "range": "同一地理的境界内のペアリージョンへフェールオーバー",
+     "unit": "—",
+     "scope": "テナント",
+     "src": "S-04",
+     "bold": false
+    },
+    {
+     "id": "DAT-004",
+     "name": "UAE における BCDR の制約",
+     "default": "—",
+     "range": "Azure Synapse 依存コンポーネントはゾーン冗長のみ。リージョン間 BCDR は現時点で提供なし",
+     "unit": "—",
+     "scope": "テナント",
+     "src": "S-04",
+     "bold": true
+    },
+    {
+     "id": "DAT-005",
+     "name": "MDE データの保持期間（ポータル参照）",
+     "default": "180 日",
+     "range": "180 日",
+     "unit": "日",
+     "scope": "テナント",
+     "src": "S-04",
+     "bold": false
+    },
+    {
+     "id": "DAT-006",
+     "name": "契約終了・失効後のデータ消去",
+     "default": "—",
+     "range": "猶予期間・停止モード中は参照可能。 契約終了または失効から遅くとも 180 日以内 に復元不可能な形で消去",
+     "unit": "日",
+     "scope": "テナント",
+     "src": "S-04",
+     "bold": true
+    },
+    {
+     "id": "DAT-007",
+     "name": "高度な捜索でクエリ可能な期間",
+     "default": "30 日",
+     "range": "30 日（ネイティブ Defender XDR データ）",
+     "unit": "日",
+     "scope": "テナント",
+     "src": "S-04／S-40",
+     "bold": false
+    },
+    {
+     "id": "DAT-008",
+     "name": "オフボード済みデバイスのデータ保持",
+     "default": "—",
+     "range": "最大 6 か月 （アラートへの参照を含む）",
+     "unit": "か月",
+     "scope": "デバイス",
+     "src": "S-08",
+     "bold": true
+    },
+    {
+     "id": "DAT-009",
+     "name": "非アクティブデバイスのデータ保持",
+     "default": "—",
+     "range": "コンプライアンス・フォレンジック目的で 最大 180 日",
+     "unit": "日",
+     "scope": "デバイス",
+     "src": "S-04",
+     "bold": true
+    },
+    {
+     "id": "DAT-010",
+     "name": "DVM：Android／iOS アプリのインベントリ保持",
+     "default": "—",
+     "range": "7 日または 31 日（ソースイベントのカテゴリに依存）",
+     "unit": "日",
+     "scope": "デバイス",
+     "src": "S-04",
+     "bold": false
+    },
+    {
+     "id": "DAT-011",
+     "name": "DVM：ブラウザー拡張機能の保持",
+     "default": "—",
+     "range": "7 日（ Plan 2 対象外。アドオン／スタンドアロンが必要 ）",
+     "unit": "日",
+     "scope": "デバイス",
+     "src": "S-04",
+     "bold": true
+    },
+    {
+     "id": "DAT-012",
+     "name": "DVM：証明書の保持",
+     "default": "—",
+     "range": "最新レポートの最大 2 日前まで（フォールバックは 7 日）。 Plan 2 対象外",
+     "unit": "日",
+     "scope": "デバイス",
+     "src": "S-04",
+     "bold": true
+    },
+    {
+     "id": "DAT-013",
+     "name": "DVM：削除されたレジストリ製品の保持",
+     "default": "—",
+     "range": "30 日",
+     "unit": "日",
+     "scope": "デバイス",
+     "src": "S-04",
+     "bold": false
+    },
+    {
+     "id": "DAT-014",
+     "name": "DVM：ファームウェア・ハードウェアの保持",
+     "default": "—",
+     "range": "31 日。 Plan 2 対象外",
+     "unit": "日",
+     "scope": "デバイス",
+     "src": "S-04",
+     "bold": true
+    },
+    {
+     "id": "DAT-015",
+     "name": "DVM：Linux パッケージの保持",
+     "default": "—",
+     "range": "ユーザー／ファイルスキャン由来は 7 日、システムスコープは 31 日",
+     "unit": "日",
+     "scope": "デバイス",
+     "src": "S-04",
+     "bold": false
+    },
+    {
+     "id": "DAT-016",
+     "name": "DVM：ユーザースコープのパス・レジストリの保持",
+     "default": "—",
+     "range": "7 日（USERS を含むパス、HKU）",
+     "unit": "日",
+     "scope": "デバイス",
+     "src": "S-04",
+     "bold": false
+    },
+    {
+     "id": "DAT-017",
+     "name": "DVM：既定（その他すべてのソース）の保持",
+     "default": "31 日",
+     "range": "31 日",
+     "unit": "日",
+     "scope": "デバイス",
+     "src": "S-04",
+     "bold": false
+    },
+    {
+     "id": "DAT-018",
+     "name": "DVM：デバイスが非アクティブとなる無通信期間",
+     "default": "—",
+     "range": "7 日",
+     "unit": "日",
+     "scope": "デバイス",
+     "src": "S-04",
+     "bold": false
+    },
+    {
+     "id": "DAT-019",
+     "name": "DVM：脆弱性スナップショットの表示期間",
+     "default": "—",
+     "range": "報告停止から 最大 30 日 。30 日経過後は非アクティブとして脆弱性が非表示になる",
+     "unit": "日",
+     "scope": "デバイス",
+     "src": "S-04",
+     "bold": true
+    },
+    {
+     "id": "DAT-020",
+     "name": "DVM：ソフトウェアが非アクティブとみなされる期間",
+     "default": "—",
+     "range": "30 日連続 でシグナルなし",
+     "unit": "日",
+     "scope": "ソフトウェア",
+     "src": "S-04",
+     "bold": true
+    },
+    {
+     "id": "DAT-021",
+     "name": "データ共有先の Microsoft 製品",
+     "default": "—",
+     "range": "Microsoft Defender、Defender for Cloud Apps、Sentinel、Microsoft Tunnel for MAM（Android）、Defender for Cloud、Defender for Identity、Security Exposure Management、Intune、Agent 365",
+     "unit": "—",
+     "scope": "テナント",
+     "src": "S-04",
+     "bold": false
+    },
+    {
+     "id": "DAT-022",
+     "name": "ストリーミング API のデータ保持開始点",
+     "default": "—",
+     "range": "ストリーミング API を実装・有効化した初日から （過去に遡らない）",
+     "unit": "—",
+     "scope": "テナント",
+     "src": "S-40",
+     "bold": true
+    }
+   ]
+  },
+  {
+   "code": "NET",
+   "name": "ネットワーク・プロキシ",
+   "rows": [
+    {
+     "id": "NET-001",
+     "name": "接続方式",
+     "default": "—",
+     "range": "標準（Standard）／合理化（Streamlined）。オンボーディングパッケージのダウンロード時に選択",
+     "unit": "—",
+     "scope": "デバイス",
+     "src": "S-11",
+     "bold": false
+    },
+    {
+     "id": "NET-002",
+     "name": "合理化接続の簡略化ドメイン（商用）",
+     "default": "—",
+     "range": "*.endpoint.security.microsoft.com",
+     "unit": "—",
+     "scope": "デバイス",
+     "src": "S-11",
+     "bold": false
+    },
+    {
+     "id": "NET-003",
+     "name": "合理化接続の簡略化ドメイン（米国政府・プレビュー）",
+     "default": "—",
+     "range": "*.endpoint.security.microsoft.us",
+     "unit": "—",
+     "scope": "デバイス",
+     "src": "S-11",
+     "bold": false
+    },
+    {
+     "id": "NET-004",
+     "name": "簡略化ドメインに集約されるサービス",
+     "default": "—",
+     "range": "クラウド提供保護（MAPS）、マルウェアサンプル送信ストレージ、Auto-IR サンプルストレージ、コマンド＆コントロール、サイバーデータ・診断データ",
+     "unit": "—",
+     "scope": "デバイス",
+     "src": "S-11",
+     "bold": false
+    },
+    {
+     "id": "NET-005",
+     "name": "旧サービス URL の廃止計画",
+     "default": "—",
+     "range": "廃止計画はない 。標準接続でオンボードしたデバイスは動作し続ける",
+     "unit": "—",
+     "scope": "テナント",
+     "src": "S-11",
+     "bold": true
+    },
+    {
+     "id": "NET-006",
+     "name": "トラフィック検査（SSL インスペクション）",
+     "default": "—",
+     "range": "非サポート 証明書ピン留めと TLS を使用",
+     "unit": "—",
+     "scope": "ネットワーク",
+     "src": "S-11",
+     "bold": false
+    },
+    {
+     "id": "NET-007",
+     "name": "プロキシのユーザー認証",
+     "default": "—",
+     "range": "非サポート 接続はデバイス起点。 強制すると接続が壊れる",
+     "unit": "—",
+     "scope": "ネットワーク",
+     "src": "S-11",
+     "bold": true
+    },
+    {
+     "id": "NET-008",
+     "name": "合理化接続の最小 SENSE バージョン",
+     "default": "—",
+     "range": "10.8040.*（2022-03-08）以降",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-11",
+     "bold": false
+    },
+    {
+     "id": "NET-009",
+     "name": "合理化接続の最小 AV クライアント",
+     "default": "—",
+     "range": "4.18.2211.5",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-11",
+     "bold": false
+    },
+    {
+     "id": "NET-010",
+     "name": "合理化接続の最小エンジン",
+     "default": "—",
+     "range": "1.1.19900.2",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-11",
+     "bold": false
+    },
+    {
+     "id": "NET-011",
+     "name": "合理化接続の最小セキュリティインテリジェンス",
+     "default": "—",
+     "range": "1.391.345.0",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-11",
+     "bold": false
+    },
+    {
+     "id": "NET-012",
+     "name": "合理化接続の必須 KB（Windows 11）",
+     "default": "—",
+     "range": "KB5011493（2022-03-08）",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-11",
+     "bold": false
+    },
+    {
+     "id": "NET-013",
+     "name": "合理化接続の必須 KB（Win10 1809／Server 2019）",
+     "default": "—",
+     "range": "KB5011503（2022-03-08）",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-11",
+     "bold": false
+    },
+    {
+     "id": "NET-014",
+     "name": "合理化接続の必須 KB（Win10 1909）",
+     "default": "—",
+     "range": "KB5011485（2022-03-08）",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-11",
+     "bold": false
+    },
+    {
+     "id": "NET-015",
+     "name": "合理化接続の必須 KB（Win10 20H2／21H2）",
+     "default": "—",
+     "range": "KB5011487（2022-03-08）",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-11",
+     "bold": false
+    },
+    {
+     "id": "NET-016",
+     "name": "合理化接続の必須 KB（Win10 22H2）",
+     "default": "—",
+     "range": "KB5020953（2022-10-28）",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-11",
+     "bold": false
+    },
+    {
+     "id": "NET-017",
+     "name": "合理化接続の必須 KB（Server 2022）",
+     "default": "—",
+     "range": "KB5011497（2022-03-08）",
+     "unit": "—",
+     "scope": "サーバー",
+     "src": "S-11",
+     "bold": false
+    },
+    {
+     "id": "NET-018",
+     "name": "合理化接続の要件（Server 2012 R2／2016）",
+     "default": "—",
+     "range": "統合エージェント（MSI 導入、完全更新済み）",
+     "unit": "—",
+     "scope": "サーバー",
+     "src": "S-11",
+     "bold": false
+    },
+    {
+     "id": "NET-019",
+     "name": "合理化接続の最小 MDE バージョン（macOS／Linux）",
+     "default": "—",
+     "range": "101.24022.* 以降",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-11",
+     "bold": false
+    },
+    {
+     "id": "NET-020",
+     "name": "MMA エージェント環境での合理化接続",
+     "default": "—",
+     "range": "非サポート Windows 7／8.1／Server 2008 R2、統合エージェント未移行の Server 2012／2016 は標準 URL セットを使用",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-11",
+     "bold": false
+    },
+    {
+     "id": "NET-021",
+     "name": "Windows 10 1607〜1803 の扱い",
+     "default": "—",
+     "range": "合理化オンボーディングパッケージは使えるが より長い URL リストが必要 。再オンボードによる移行は非サポート（オフボード後にオンボード）",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-11／S-12",
+     "bold": true
+    },
+    {
+     "id": "NET-022",
+     "name": "静的 IP のサービスタグ（MDE コア）",
+     "default": "—",
+     "range": "MicrosoftDefenderForEndpoint（MAPS、サンプル送信、Auto-IR、C&C、ネイティブ構成管理）",
+     "unit": "—",
+     "scope": "ネットワーク",
+     "src": "S-11／S-12",
+     "bold": false
+    },
+    {
+     "id": "NET-023",
+     "name": "静的 IP のサービスタグ（サイバーデータ）",
+     "default": "—",
+     "range": "OneDsCollector。 IP 方式では別途構成が必要 。他の Microsoft サービスの診断データも含みうる",
+     "unit": "—",
+     "scope": "ネットワーク",
+     "src": "S-11／S-12",
+     "bold": true
+    },
+    {
+     "id": "NET-024",
+     "name": "SmartScreen 関連 URL",
+     "default": "—",
+     "range": "*.smartscreen-prod.microsoft.com、*.smartscreen.microsoft.com（必須）／*.checkappexec.microsoft.com、*.urs.microsoft.com（任意）",
+     "unit": "—",
+     "scope": "デバイス",
+     "src": "S-12／S-25",
+     "bold": false
+    },
+    {
+     "id": "NET-025",
+     "name": "IPv6 接続性プローブ URL",
+     "default": "—",
+     "range": "reflector.defender.microsoft.com（任意）",
+     "unit": "—",
+     "scope": "デバイス",
+     "src": "S-12",
+     "bold": false
+    },
+    {
+     "id": "NET-026",
+     "name": "Linux 内部構成管理 URL",
+     "default": "—",
+     "range": "https://config.edge.skype.com/config/v1（必須。URL 中の skype は後方互換のための遺物）",
+     "unit": "—",
+     "scope": "サーバー",
+     "src": "S-12",
+     "bold": false
+    },
+    {
+     "id": "NET-027",
+     "name": "Linux 製品リポジトリ／展開ツール URL",
+     "default": "—",
+     "range": "packages.microsoft.com（必須）／msdefender.download.prss.microsoft.com（展開ツール使用時）",
+     "unit": "—",
+     "scope": "サーバー",
+     "src": "S-12",
+     "bold": false
+    },
+    {
+     "id": "NET-028",
+     "name": "証明書検証 URL（ポート 80）",
+     "default": "—",
+     "range": "www.microsoft.com/pkiops/*、www.microsoft.com/pki/*、ctldl.windowsupdate.com、crl.microsoft.com",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-12",
+     "bold": false
+    },
+    {
+     "id": "NET-029",
+     "name": "ライブ応答（プッシュ通知モデル）の URL",
+     "default": "—",
+     "range": "login.microsoftonline.com、*.wns.windows.com、login.live.com。 プロキシ経由では利用できない",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-12",
+     "bold": true
+    },
+    {
+     "id": "NET-030",
+     "name": "Defender 展開ツールのダウンロード元",
+     "default": "—",
+     "range": "definitionupdates.microsoft.com。 静的・予測可能な IP 範囲を持たない",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-09",
+     "bold": true
+    },
+    {
+     "id": "NET-031",
+     "name": "セキュリティ設定管理の接続要件",
+     "default": "—",
+     "range": "*.dm.microsoft.com",
+     "unit": "—",
+     "scope": "デバイス",
+     "src": "S-51",
+     "bold": false
+    },
+    {
+     "id": "NET-032",
+     "name": "ネットワーク保護のクラウド接続先",
+     "default": "—",
+     "range": ".smartscreen.microsoft.com、.smartscreen-prod.microsoft.com",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-25",
+     "bold": false
+    }
+   ]
+  },
+  {
+   "code": "ONB",
+   "name": "オンボーディング・オフボーディング・プロキシ",
+   "rows": [
+    {
+     "id": "ONB-001",
+     "name": "ローカルスクリプト方式の推奨上限",
+     "default": "—",
+     "range": "10 台以下 （ポータル表記も「Local script (for up to 10 devices)」）",
+     "unit": "台",
+     "scope": "デバイス",
+     "src": "S-08／S-05",
+     "bold": true
+    },
+    {
+     "id": "ONB-002",
+     "name": "オンボーディングパッケージのファイル名（Windows クライアント）",
+     "default": "—",
+     "range": "GatewayWindowsDefenderATPOnboardingPackage.zip（中身は WindowsDefenderATPLocalOnboardingScript.cmd）",
+     "unit": "—",
+     "scope": "デバイス",
+     "src": "S-08",
+     "bold": false
+    },
+    {
+     "id": "ONB-003",
+     "name": "オフボーディングパッケージの有効期限",
+     "default": "—",
+     "range": "ダウンロード日から 7 日 。失効後は拒否される。ファイル名に有効期限が含まれる",
+     "unit": "日",
+     "scope": "デバイス",
+     "src": "S-08",
+     "bold": true
+    },
+    {
+     "id": "ONB-004",
+     "name": "オンボード／オフボードポリシーの同時展開",
+     "default": "—",
+     "range": "不可 予測不能な衝突が発生する",
+     "unit": "—",
+     "scope": "デバイス",
+     "src": "S-08",
+     "bold": false
+    },
+    {
+     "id": "ONB-005",
+     "name": "サンプル収集設定のレジストリ",
+     "default": "1（キーがない場合）",
+     "range": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows Advanced Threat Protection の AllowSampleCollection。0＝共有しない、1＝すべてのファイル種別を共有",
+     "unit": "—",
+     "scope": "デバイス",
+     "src": "S-08",
+     "bold": false
+    },
+    {
+     "id": "ONB-006",
+     "name": "Defender 展開ツールの対応 OS",
+     "default": "—",
+     "range": "Windows 7 SP1、Server 2008 R2 SP1、Server 2012 R2／2016／2019／2022／2025、Windows 10（1809 以降）、Windows 11（全バージョン）",
+     "unit": "—",
+     "scope": "デバイス",
+     "src": "S-09",
+     "bold": false
+    },
+    {
+     "id": "ONB-007",
+     "name": "Defender 展開ツールのパッケージ有効期限",
+     "default": "—",
+     "range": "最長 1 年 。できるだけ短い有効期間が推奨される",
+     "unit": "—",
+     "scope": "テナント",
+     "src": "S-09／S-38",
+     "bold": true
+    },
+    {
+     "id": "ONB-008",
+     "name": "Defender 展開ツールのアクセスキー",
+     "default": "—",
+     "range": "ポータルで生成したキーの入力が必須（誤オンボード防止のガードレール）",
+     "unit": "—",
+     "scope": "テナント",
+     "src": "S-09",
+     "bold": false
+    },
+    {
+     "id": "ONB-009",
+     "name": "展開パッケージの管理画面",
+     "default": "—",
+     "range": "設定 > エンドポイント > 展開パッケージ（アクティブ／期限切れ／非表示でフィルター可）",
+     "unit": "—",
+     "scope": "テナント",
+     "src": "S-09",
+     "bold": false
+    },
+    {
+     "id": "ONB-010",
+     "name": "Defender 展開ツールのログ出力先",
+     "default": "—",
+     "range": "C:\\ProgramData\\Microsoft\\DefenderDeploymentTool\\DefenderDeploymentTool-<COMPUTERNAME>.log",
+     "unit": "—",
+     "scope": "デバイス",
+     "src": "S-09",
+     "bold": false
+    },
+    {
+     "id": "ONB-011",
+     "name": "Defender 展開ツールの主な終了コード",
+     "default": "—",
+     "range": "0＝成功、2＝オンボード済み、10＝再起動が必要、40＝管理者権限が必要、50＝非サポート OS、90＝前提条件チェック失敗、200＝センサー初期化エラー、710＝Defender AV 機能の有効化失敗、1000＝未指定のエラー",
+     "unit": "—",
+     "scope": "デバイス",
+     "src": "S-09",
+     "bold": false
+    },
+    {
+     "id": "ONB-012",
+     "name": "Windows 7／Server 2008 R2 の追加前提",
+     "default": "—",
+     "range": "x64 版であること、KB4474419（SHA-2 署名）、KB4490628（SSU）、Server 2008 R2 は .NET 3.5 以上",
+     "unit": "—",
+     "scope": "デバイス",
+     "src": "S-09",
+     "bold": false
+    },
+    {
+     "id": "ONB-013",
+     "name": "展開リングの例",
+     "default": "—",
+     "range": "評価＝50 台、パイロット＝次の 50〜100 台、完全展開＝残りを大きな増分で",
+     "unit": "台",
+     "scope": "テナント",
+     "src": "S-06",
+     "bold": false
+    },
+    {
+     "id": "ONB-014",
+     "name": "macOS／Linux の更新チャネル",
+     "default": "—",
+     "range": "Beta → Preview → Current の順に到達。 初回インストール後のチャネル変更には再インストールが必要",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-06",
+     "bold": true
+    },
+    {
+     "id": "ONB-015",
+     "name": "デバイスが「非アクティブ」になる条件",
+     "default": "—",
+     "range": "7 日 を超える未使用・無通信、再インストール・改名、オフボード（7 日後）",
+     "unit": "日",
+     "scope": "デバイス",
+     "src": "S-14",
+     "bold": true
+    },
+    {
+     "id": "ONB-016",
+     "name": "構成ミスの分類",
+     "default": "—",
+     "range": "通信障害（Impaired communications）／センサーデータなし（No sensor data）",
+     "unit": "—",
+     "scope": "デバイス",
+     "src": "S-14",
+     "bold": false
+    },
+    {
+     "id": "ONB-017",
+     "name": "macOS のスリープと表示状態",
+     "default": "—",
+     "range": "約 48 時間以上スリープすると C&C データのみ送信されサイバーデータは送信されない。稼働後の最初の営業日にアクティブ表示となる",
+     "unit": "時間",
+     "scope": "端末",
+     "src": "S-14",
+     "bold": false
+    },
+    {
+     "id": "ONB-018",
+     "name": "EDR センサーが使用する HTTP スタック",
+     "default": "—",
+     "range": "WinHTTP（LocalSystem のシステムコンテキストで動作）。WinINet とは独立",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-13",
+     "bold": false
+    },
+    {
+     "id": "ONB-019",
+     "name": "EDR 用プロキシの検出方法",
+     "default": "—",
+     "range": "透過プロキシ、WPAD（設定不要）／レジストリベースの静的構成／netsh による WinHTTP 構成",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-13",
+     "bold": false
+    },
+    {
+     "id": "ONB-020",
+     "name": "EDR 用プロキシのレジストリ（認証プロキシ無効化）",
+     "default": "—",
+     "range": "HKLM\\Software\\Policies\\Microsoft\\Windows\\DataCollection の DisableEnterpriseAuthProxy＝1（REG_DWORD）",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-13",
+     "bold": false
+    },
+    {
+     "id": "ONB-021",
+     "name": "EDR 用プロキシのレジストリ（サーバー指定）",
+     "default": "—",
+     "range": "同パスの TelemetryProxyServer＝servername:port または ip:port（REG_SZ）",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-13",
+     "bold": false
+    },
+    {
+     "id": "ONB-022",
+     "name": "完全オフライン環境での追加レジストリ（EDR）",
+     "default": "—",
+     "range": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows Advanced Threat Protection の PreferStaticProxyForHttpRequest＝1。 MsSense.exe 10.8210.* 以降または 10.8049.* 以降でのみ有効",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-13",
+     "bold": true
+    },
+    {
+     "id": "ONB-023",
+     "name": "Defender AV 用プロキシのレジストリ",
+     "default": "—",
+     "range": "HKLM\\Software\\Policies\\Microsoft\\Windows Defender の ProxyServer（REG_SZ、http:// または https:// が必要）",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-13",
+     "bold": false
+    },
+    {
+     "id": "ONB-024",
+     "name": "完全オフライン環境での追加レジストリ（AV）",
+     "default": "—",
+     "range": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows Defender\\Spynet の SSLOptions＝2（DWORD）",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-13",
+     "bold": false
+    },
+    {
+     "id": "ONB-025",
+     "name": "Defender AV の PowerShell プロキシ設定",
+     "default": "—",
+     "range": "Set-MpPreference の ProxyServer／ProxyPacUrl／ProxyBypass",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-13",
+     "bold": false
+    },
+    {
+     "id": "ONB-026",
+     "name": "Defender AV の更新取得とプロキシ",
+     "default": "—",
+     "range": "Windows Update／Microsoft Update からの更新には静的プロキシを使用しない 。システム全体のプロキシまたは内部更新ソースを使用",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-13",
+     "bold": true
+    },
+    {
+     "id": "ONB-027",
+     "name": "netsh によるプロキシ設定の影響範囲",
+     "default": "—",
+     "range": "netsh winhttp set proxy は WinHTTP を既定プロキシで使用するすべてのアプリと Windows サービスに影響する",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-13",
+     "bold": true
+    },
+    {
+     "id": "ONB-028",
+     "name": "クライアントアナライザーによる事前検証",
+     "default": "—",
+     "range": "mdeclientanalyzer.cmd -o（パッケージのパラメーター使用）／-g GW_US｜GW_EU｜GW_UK（地理指定）",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-11",
+     "bold": false
+    },
+    {
+     "id": "ONB-029",
+     "name": "オンボード確認コマンド",
+     "default": "—",
+     "range": "sc.exe query sense（EDR）／sc.exe query Windefend（AV）",
+     "unit": "—",
+     "scope": "デバイス",
+     "src": "S-10",
+     "bold": false
+    },
+    {
+     "id": "ONB-030",
+     "name": "Defender 展開ツールのイベントログ",
+     "default": "—",
+     "range": "オンボード＝Application ログの WDATPOnboarding、オフボード＝WDATPOffboarding",
+     "unit": "—",
+     "scope": "デバイス",
+     "src": "S-09",
+     "bold": false
+    }
+   ]
+  },
+  {
+   "code": "SRV",
+   "name": "Windows Server・ダウンレベル",
+   "rows": [
+    {
+     "id": "SRV-001",
+     "name": "統合ソリューションの構成（Server 2012 R2）",
+     "default": "—",
+     "range": "Defender Antivirus と EDR センサーの 両方がインストールされる",
+     "unit": "—",
+     "scope": "サーバー",
+     "src": "S-10",
+     "bold": true
+    },
+    {
+     "id": "SRV-002",
+     "name": "統合ソリューションの構成（Server 2016）",
+     "default": "—",
+     "range": "Defender Antivirus は組み込み、EDR センサーはインストールされる",
+     "unit": "—",
+     "scope": "サーバー",
+     "src": "S-10",
+     "bold": false
+    },
+    {
+     "id": "SRV-003",
+     "name": "統合ソリューションの構成（Server 2019 以降）",
+     "default": "—",
+     "range": "Defender Antivirus・EDR センサーとも組み込み",
+     "unit": "—",
+     "scope": "サーバー",
+     "src": "S-10",
+     "bold": false
+    },
+    {
+     "id": "SRV-004",
+     "name": "Server 2016／2012 R2 の必須 SSU",
+     "default": "—",
+     "range": "2021-09-14 以降 のサービススタック更新",
+     "unit": "—",
+     "scope": "サーバー",
+     "src": "S-10",
+     "bold": true
+    },
+    {
+     "id": "SRV-005",
+     "name": "Server 2016／2012 R2 の必須 LCU",
+     "default": "—",
+     "range": "2018-09-20 以降 の最新累積更新",
+     "unit": "—",
+     "scope": "サーバー",
+     "src": "S-10",
+     "bold": true
+    },
+    {
+     "id": "SRV-006",
+     "name": "Server 2016 の Defender Antivirus",
+     "default": "—",
+     "range": "機能としてインストールし、完全に更新してから MDE をインストールする",
+     "unit": "—",
+     "scope": "サーバー",
+     "src": "S-10",
+     "bold": true
+    },
+    {
+     "id": "SRV-007",
+     "name": "インストーラーパッケージの更新頻度",
+     "default": "—",
+     "range": "毎月更新 。新規インストール前に必ず最新版をダウンロードする",
+     "unit": "—",
+     "scope": "サーバー",
+     "src": "S-10",
+     "bold": true
+    },
+    {
+     "id": "SRV-008",
+     "name": "EDR センサーの定期更新",
+     "default": "—",
+     "range": "KB5005292（WSUS／ConfigMgr のカテゴリ「Microsoft Defender for Endpoint」）",
+     "unit": "—",
+     "scope": "サーバー",
+     "src": "S-10／S-19",
+     "bold": false
+    },
+    {
+     "id": "SRV-009",
+     "name": "OS インプレースアップグレードの可否",
+     "default": "—",
+     "range": "Windows 10／11 と Server 2019 以降は可。 Server 2016 以前はオフボードとアンインストールが必要",
+     "unit": "—",
+     "scope": "サーバー",
+     "src": "S-10",
+     "bold": true
+    },
+    {
+     "id": "SRV-010",
+     "name": "ConfigMgr による統合ソリューション自動展開",
+     "default": "—",
+     "range": "バージョン 2207 以降 （2107＋ホットフィックスロールアップでも可能だが追加手順が必要）",
+     "unit": "—",
+     "scope": "サーバー",
+     "src": "S-10",
+     "bold": true
+    },
+    {
+     "id": "SRV-011",
+     "name": "パッシブモード設定のレジストリ",
+     "default": "—",
+     "range": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows Advanced Threat Protection の ForceDefenderPassiveMode＝1（REG_DWORD）。 オンボード前に設定する",
+     "unit": "—",
+     "scope": "サーバー",
+     "src": "S-15",
+     "bold": true
+    },
+    {
+     "id": "SRV-012",
+     "name": "改ざん防止とパッシブモードの関係",
+     "default": "—",
+     "range": "プラットフォーム 4.18.2208.0 以降、アクティブモードへの切替は許可されるがパッシブモードへの切替は許可されない",
+     "unit": "—",
+     "scope": "サーバー",
+     "src": "S-15",
+     "bold": true
+    },
+    {
+     "id": "SRV-013",
+     "name": "「Windows Defender を無効にする」GPO の挙動変更",
+     "default": "—",
+     "range": "プラットフォーム 4.18.2208.0 以降、オンボード済み Server 2012 R2 以降では 完全無効化ではなくパッシブモードになる 。オンボード前から適用済みなら無効のまま",
+     "unit": "—",
+     "scope": "サーバー",
+     "src": "S-15",
+     "bold": true
+    },
+    {
+     "id": "SRV-014",
+     "name": "Defender Antivirus のアンインストール（Server）",
+     "default": "—",
+     "range": "Server 2019 以降：Uninstall-WindowsFeature Windows-Defender／Server 2016：加えて Windows-Defender-Gui。 再起動が必要",
+     "unit": "—",
+     "scope": "サーバー",
+     "src": "S-15",
+     "bold": true
+    },
+    {
+     "id": "SRV-015",
+     "name": "Defender for Cloud 経由の Linux サーバーの初期設定",
+     "default": "—",
+     "range": "Defender Antivirus はパッシブモード で構成される",
+     "unit": "—",
+     "scope": "サーバー",
+     "src": "S-10",
+     "bold": true
+    },
+    {
+     "id": "SRV-016",
+     "name": "Defender for Cloud 利用時のテナント作成とデータ保存",
+     "default": "—",
+     "range": "MDE テナントが自動作成される。保存場所はプロビジョニング時の地理（US／EU／UK）。 後から変更不可",
+     "unit": "—",
+     "scope": "テナント",
+     "src": "S-10",
+     "bold": true
+    },
+    {
+     "id": "SRV-017",
+     "name": "Office 365 GCC でのサーバー監視統合",
+     "default": "—",
+     "range": "現時点で利用不可",
+     "unit": "—",
+     "scope": "テナント",
+     "src": "S-10",
+     "bold": false
+    },
+    {
+     "id": "SRV-018",
+     "name": "Server 2016／2012 R2 の UI",
+     "default": "—",
+     "range": "基本操作のみ。 管理対象サーバーでは UI を有効化しない運用が推奨",
+     "unit": "—",
+     "scope": "サーバー",
+     "src": "S-10",
+     "bold": true
+    },
+    {
+     "id": "SRV-019",
+     "name": "Windows 7 のパッシブモード切替の制約",
+     "default": "—",
+     "range": "-passive でパッシブにできるが、 ForceDefenderPassiveMode でアクティブへ戻せない 。オフボード・アンインストール後に再展開が必要",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-09",
+     "bold": true
+    },
+    {
+     "id": "SRV-020",
+     "name": "ダウンレベル版のインストール先",
+     "default": "—",
+     "range": "C:\\Program Files\\Microsoft Defender for Endpoint",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-09",
+     "bold": false
+    }
+   ]
+  },
+  {
+   "code": "NGP",
+   "name": "次世代保護・Defender Antivirus モード",
+   "rows": [
+    {
+     "id": "NGP-001",
+     "name": "Defender Antivirus の 3 状態",
+     "default": "—",
+     "range": "アクティブ／パッシブ（または EDR ブロックモード）／無効・アンインストール",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-15",
+     "bold": false
+    },
+    {
+     "id": "NGP-002",
+     "name": "状態確認コマンド",
+     "default": "—",
+     "range": "Get-MpComputerStatus | select AMRunningMode → Normal／Passive／EDR Block Mode",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-15",
+     "bold": false
+    },
+    {
+     "id": "NGP-003",
+     "name": "Windows 10／11＋非 Microsoft AV（未オンボード、SAC オフ）",
+     "default": "—",
+     "range": "自動的に無効モード",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-15",
+     "bold": true
+    },
+    {
+     "id": "NGP-004",
+     "name": "Windows 10／11＋非 Microsoft AV（SAC が On／Evaluation）",
+     "default": "—",
+     "range": "パッシブモード（オンボード有無にかかわらず）",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-15",
+     "bold": false
+    },
+    {
+     "id": "NGP-005",
+     "name": "Defender AV が主＋未オンボード＋SAC On",
+     "default": "—",
+     "range": "ハイブリッドモード",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-15",
+     "bold": false
+    },
+    {
+     "id": "NGP-006",
+     "name": "Windows Server＋非 Microsoft AV",
+     "default": "—",
+     "range": "自動的にパッシブモードへ移行しない 。明示的な設定が必要",
+     "unit": "—",
+     "scope": "サーバー",
+     "src": "S-15",
+     "bold": true
+    },
+    {
+     "id": "NGP-007",
+     "name": "パッシブモードの必須条件",
+     "default": "—",
+     "range": "対応 OS、Defender AV のインストール、非 Microsoft AV が主製品、MDE へのオンボード、 Windows セキュリティセンターサービスの有効化",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-15",
+     "bold": true
+    },
+    {
+     "id": "NGP-008",
+     "name": "セキュリティセンターサービス無効時の挙動",
+     "default": "—",
+     "range": "Defender AV は非 Microsoft AV を検出できず アクティブのまま となり競合する。 非サポート構成",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-15",
+     "bold": true
+    },
+    {
+     "id": "NGP-009",
+     "name": "パッシブモード：リアルタイム保護",
+     "default": "—",
+     "range": "Endpoint DLP 無効なら無効。DLP 有効なら DLP 固有機能に限り有効 （AV としてのブロック・強制は行わない）",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-15",
+     "bold": true
+    },
+    {
+     "id": "NGP-010",
+     "name": "パッシブモード：クラウド提供保護",
+     "default": "—",
+     "range": "動作しない",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-15",
+     "bold": false
+    },
+    {
+     "id": "NGP-011",
+     "name": "パッシブモード：ネットワーク保護",
+     "default": "—",
+     "range": "動作しない",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-15",
+     "bold": false
+    },
+    {
+     "id": "NGP-012",
+     "name": "パッシブモード：ASR ルール",
+     "default": "—",
+     "range": "動作しない",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-15",
+     "bold": false
+    },
+    {
+     "id": "NGP-013",
+     "name": "パッシブモード：制御されたフォルダーアクセス",
+     "default": "—",
+     "range": "動作しない",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-15",
+     "bold": false
+    },
+    {
+     "id": "NGP-014",
+     "name": "パッシブモード：PUA 保護",
+     "default": "—",
+     "range": "動作しない",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-15",
+     "bold": false
+    },
+    {
+     "id": "NGP-015",
+     "name": "パッシブモード：Endpoint DLP／デバイスコントロール",
+     "default": "—",
+     "range": "動作する",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-15",
+     "bold": false
+    },
+    {
+     "id": "NGP-016",
+     "name": "パッシブモード：Web コンテンツフィルター",
+     "default": "—",
+     "range": "Microsoft Edge でのみ 動作する",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-15",
+     "bold": true
+    },
+    {
+     "id": "NGP-017",
+     "name": "パッシブモード：スケジュールスキャン",
+     "default": "—",
+     "range": "実行されない （構成されていても無視）。例外＝「電源が入っていて未使用のときのみ開始」が未構成／有効、「キャッチアップクイックスキャン」有効（既定 30 日ごと）、「セキュリティインテリジェンス更新後のスキャン」が未構成／有効",
+     "unit": "日",
+     "scope": "端末",
+     "src": "S-15",
+     "bold": true
+    },
+    {
+     "id": "NGP-018",
+     "name": "パッシブモード：脅威の修復",
+     "default": "—",
+     "range": "Defender AV は修復しない。 EDR ブロックモードは修復できる",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-15",
+     "bold": true
+    },
+    {
+     "id": "NGP-019",
+     "name": "パッシブモード：更新スケジュール",
+     "default": "—",
+     "range": "Windows Update の設定のみで制御される 。Defender 固有の更新スケジューラーは無視される",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-15",
+     "bold": true
+    },
+    {
+     "id": "NGP-020",
+     "name": "パッシブモード：EDR 応答アクション",
+     "default": "—",
+     "range": "常に動作する （EDR ブロックモードでない場合も含む）",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-15",
+     "bold": true
+    },
+    {
+     "id": "NGP-021",
+     "name": "EDR in block mode の対応 OS",
+     "default": "—",
+     "range": "Windows 11、Windows 10（全リリース）、Server 2019 以降、Server 1803 以降、Server 2016／2012 R2（統合ソリューション）",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-32",
+     "bold": false
+    },
+    {
+     "id": "NGP-022",
+     "name": "EDR in block mode の最小プラットフォーム",
+     "default": "—",
+     "range": "4.18.2001.10 以上（AMProductVersion）",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-32",
+     "bold": false
+    },
+    {
+     "id": "NGP-023",
+     "name": "EDR in block mode の最小エンジン",
+     "default": "—",
+     "range": "1.1.16700.2 以上（AMEngineVersion）",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-32",
+     "bold": false
+    },
+    {
+     "id": "NGP-024",
+     "name": "EDR in block mode と除外・インジケーターの関係",
+     "default": "—",
+     "range": "Defender AV の除外は尊重するが、MDE のインジケーターは尊重しない",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-32",
+     "bold": true
+    },
+    {
+     "id": "NGP-025",
+     "name": "EDR in block mode のデバイスグループ指定",
+     "default": "—",
+     "range": "プラットフォーム 4.18.2202.X 以降、Intune CSP（Configuration/PassiveRemediation）で指定可能",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-32",
+     "bold": false
+    },
+    {
+     "id": "NGP-026",
+     "name": "停止・変更してはならないサービス",
+     "default": "—",
+     "range": "wscsvc、SecurityHealthService、MsSense、Sense、WinDefend、MsMpEng",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-15",
+     "bold": false
+    }
+   ]
+  },
+  {
+   "code": "CLP",
+   "name": "クラウド保護・サンプル送信・スキャン",
+   "rows": [
+    {
+     "id": "CLP-001",
+     "name": "クラウド保護（MAPS）の既定状態",
+     "default": "有効",
+     "range": "既定で有効。過去のポリシーで無効化されている場合は再有効化が必要",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-16／S-17",
+     "bold": false
+    },
+    {
+     "id": "CLP-002",
+     "name": "MAPS 参加レベル（PowerShell）",
+     "default": "—",
+     "range": "Set-MpPreference -MAPSReporting：Disabled／Basic／Advanced（推奨、値 2）",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-17",
+     "bold": false
+    },
+    {
+     "id": "CLP-003",
+     "name": "Basic と Advanced の差",
+     "default": "—",
+     "range": "Windows 10／11 では差はない 。レガシーな区別であり、共有される情報の種類・量も変わらない",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-17",
+     "bold": true
+    },
+    {
+     "id": "CLP-004",
+     "name": "サンプル送信の設定値",
+     "default": "SendSafeSamples（値 1）",
+     "range": "SubmitSamplesConsent：SendSafeSamples（既定）／SendAllSamples（値 3）",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-17",
+     "bold": false
+    },
+    {
+     "id": "CLP-005",
+     "name": "「常にプロンプト」「送信しない」の影響",
+     "default": "—",
+     "range": "いずれも保護状態を下げる。 「送信しない」はブロックアットファーストサイトを無効化する",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-17",
+     "bold": true
+    },
+    {
+     "id": "CLP-006",
+     "name": "クラウドブロックレベル（PowerShell 値）",
+     "default": "Default",
+     "range": "Default／High／HighPlus／ZeroTolerance（GPO では「中程度」も選択可）",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-17",
+     "bold": false
+    },
+    {
+     "id": "CLP-007",
+     "name": "High の特性",
+     "default": "—",
+     "range": "クライアント性能を最適化しつつ未知のファイルを積極的にブロック。 誤検知の可能性が増える",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-17",
+     "bold": true
+    },
+    {
+     "id": "CLP-008",
+     "name": "High plus の特性",
+     "default": "—",
+     "range": "追加の保護措置を適用。 クライアント性能に影響しうる",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-17",
+     "bold": true
+    },
+    {
+     "id": "CLP-009",
+     "name": "Zero tolerance の特性",
+     "default": "—",
+     "range": "すべての未知の実行可能ファイルをブロック",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-17",
+     "bold": false
+    },
+    {
+     "id": "CLP-010",
+     "name": "GPO での「既定のブロックレベル」と RSOP",
+     "default": "—",
+     "range": "RSOP は値 0 を「無効」と読むため誤解を招く 。レジストリ（MpEngine）または GPresult で確認する",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-17",
+     "bold": true
+    },
+    {
+     "id": "CLP-011",
+     "name": "クラウドブロックタイムアウト（既定）",
+     "default": "10 秒",
+     "range": "ブロックアットファーストサイトがクラウド判定を待つ既定時間",
+     "unit": "秒",
+     "scope": "端末",
+     "src": "S-18",
+     "bold": false
+    },
+    {
+     "id": "CLP-012",
+     "name": "拡張クラウドチェックの追加時間",
+     "default": "0",
+     "range": "0〜50 秒 （CloudExtendedTimeout）",
+     "unit": "秒",
+     "scope": "端末",
+     "src": "S-18",
+     "bold": true
+    },
+    {
+     "id": "CLP-013",
+     "name": "クラウドブロックの最大合計時間",
+     "default": "—",
+     "range": "60 秒 （既定 10 秒＋最大 50 秒）",
+     "unit": "秒",
+     "scope": "端末",
+     "src": "S-18",
+     "bold": true
+    },
+    {
+     "id": "CLP-014",
+     "name": "拡張タイムアウトの前提",
+     "default": "—",
+     "range": "ブロックアットファーストサイト、クラウド保護、自動サンプル送信の有効化と、Defender AV の最新化",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-18",
+     "bold": false
+    },
+    {
+     "id": "CLP-015",
+     "name": "電子メールスキャン",
+     "default": "無効",
+     "range": "-DisableEmailScanning。対応形式は DBX／MBX／MIME。 PST 内の脅威は修復できない",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-20",
+     "bold": true
+    },
+    {
+     "id": "CLP-016",
+     "name": "スクリプトスキャン",
+     "default": "有効",
+     "range": "CSP：Defender/AllowScriptScanning",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-20",
+     "bold": false
+    },
+    {
+     "id": "CLP-017",
+     "name": "再解析ポイントのスキャン",
+     "default": "無効",
+     "range": "GPO のみ（PowerShell パラメーターなし）",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-20",
+     "bold": false
+    },
+    {
+     "id": "CLP-018",
+     "name": "マップされたネットワークドライブのフルスキャン",
+     "default": "無効",
+     "range": "-DisableScanningMappedNetworkDrivesForFullScan。 システムレベルでマップされたドライブのみ対象",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-20",
+     "bold": true
+    },
+    {
+     "id": "CLP-019",
+     "name": "アーカイブファイルのスキャン",
+     "default": "有効",
+     "range": "-DisableArchiveScanning。 拡張子の除外リストがこの設定に優先する",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-20",
+     "bold": true
+    },
+    {
+     "id": "CLP-020",
+     "name": "ネットワーク上のファイルのスキャン",
+     "default": "無効",
+     "range": "-DisableScanningNetworkFiles",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-20",
+     "bold": false
+    },
+    {
+     "id": "CLP-021",
+     "name": "パックされた実行可能ファイルのスキャン",
+     "default": "有効",
+     "range": "Windows 11 の各 ADMX テンプレートからは削除済み",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-20",
+     "bold": false
+    },
+    {
+     "id": "CLP-022",
+     "name": "リムーバブルドライブのスキャン（フルスキャン時）",
+     "default": "無効",
+     "range": "-DisableRemovableDriveScanning",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-20",
+     "bold": false
+    },
+    {
+     "id": "CLP-023",
+     "name": "アーカイブのスキャン深度",
+     "default": "0",
+     "range": "GPO のみ",
+     "unit": "階層",
+     "scope": "端末",
+     "src": "S-20",
+     "bold": false
+    },
+    {
+     "id": "CLP-024",
+     "name": "スキャン中の最大 CPU 使用率",
+     "default": "50",
+     "range": "-ScanAvgCPULoadFactor。 ハードリミットではなく平均に対するガイダンス。手動スキャンはこの設定を無視する 。MDE の応答アクションからのスキャンには適用される",
+     "unit": "%",
+     "scope": "端末",
+     "src": "S-20／S-37",
+     "bold": true
+    },
+    {
+     "id": "CLP-025",
+     "name": "スキャンするアーカイブの最大サイズ",
+     "default": "0（無制限）",
+     "range": "GPO のみ。既定値 0 は制限なしを意味する",
+     "unit": "KB",
+     "scope": "端末",
+     "src": "S-20",
+     "bold": false
+    },
+    {
+     "id": "CLP-026",
+     "name": "CPU スロットリングの種類／低 CPU 優先度",
+     "default": "いずれも無効",
+     "range": "-ThrottleForScheduledScanOnly／「スケジュールスキャンの低 CPU 優先度」（GPO のみ）",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-20",
+     "bold": false
+    }
+   ]
+  },
+  {
+   "code": "EXC",
+   "name": "除外",
+   "rows": [
+    {
+     "id": "EXC-001",
+     "name": "除外の種類",
+     "default": "—",
+     "range": "組み込み除外（OS ファイル、自動適用）／カスタム除外（ファイル・フォルダー、拡張子、プロセス、コンテキスト）／Windows Server のロール別自動除外",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-21",
+     "bold": false
+    },
+    {
+     "id": "EXC-002",
+     "name": "組み込み除外の配信方法",
+     "default": "—",
+     "range": "セキュリティインテリジェンス更新を通じて配信・維持される 。Windows セキュリティアプリの除外一覧には表示されない",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-21",
+     "bold": true
+    },
+    {
+     "id": "EXC-003",
+     "name": "組み込み除外の対象例",
+     "default": "—",
+     "range": "Windows temp.edb、Windows Update／自動更新ファイル、Windows セキュリティデータベース、グループポリシーファイル（NTUser.pol、registry.pol）",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-21",
+     "bold": false
+    },
+    {
+     "id": "EXC-004",
+     "name": "除外が適用される処理",
+     "default": "—",
+     "range": "スケジュールスキャン、オンデマンドスキャン、リアルタイム保護、PUA 検出。 プロセス除外はリアルタイム保護と監視にのみ適用され、スケジュール／オンデマンドスキャンには適用されない",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-21／S-22",
+     "bold": true
+    },
+    {
+     "id": "EXC-005",
+     "name": "除外とネットワーク保護・ASR の関係",
+     "default": "—",
+     "range": "プロセス除外は、どのプラットフォームでもネットワーク保護と ASR ルールの検査・強制を妨げる",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-21",
+     "bold": true
+    },
+    {
+     "id": "EXC-006",
+     "name": "除外と EDR の関係",
+     "default": "—",
+     "range": "除外したファイルでも EDR アラートは発生しうる 。MDE 全体で除外するにはカスタムインジケーターを使う",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-21",
+     "bold": true
+    },
+    {
+     "id": "EXC-007",
+     "name": "マップされたネットワークドライブの除外",
+     "default": "—",
+     "range": "非推奨 実際のネットワークパスを指定する",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-21",
+     "bold": false
+    },
+    {
+     "id": "EXC-008",
+     "name": "ローカル変更とポリシー展開のマージ",
+     "default": "マージ",
+     "range": "既定ではローカル管理者の変更（PowerShell／WMI 含む）と GPO・ConfigMgr・Intune の除外がマージされる。 競合時はグループポリシーが優先",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-21",
+     "bold": true
+    },
+    {
+     "id": "EXC-009",
+     "name": "Intune／ConfigMgr 設定の優先",
+     "default": "—",
+     "range": "起動時に、競合する GPO／PowerShell 設定を 上書きする",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-22",
+     "bold": true
+    },
+    {
+     "id": "EXC-010",
+     "name": "1 エントリあたりのワイルドカード数",
+     "default": "—",
+     "range": "最大 6 個",
+     "unit": "個",
+     "scope": "端末",
+     "src": "S-21",
+     "bold": true
+    },
+    {
+     "id": "EXC-011",
+     "name": "ドライブ文字のワイルドカード",
+     "default": "—",
+     "range": "不可",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-21",
+     "bold": false
+    },
+    {
+     "id": "EXC-012",
+     "name": "ファイル名・拡張子中の * の適用範囲",
+     "default": "—",
+     "range": "任意の文字数に一致するが、 エントリで最後に指定されたフォルダー内のファイルにのみ適用 （サブフォルダーには及ばない）",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-21",
+     "bold": true
+    },
+    {
+     "id": "EXC-013",
+     "name": "フォルダーパス中の * の適用範囲",
+     "default": "—",
+     "range": "単一フォルダー に一致。入れ子には \\*\\ を複数使う。一致後はサブフォルダーもすべて対象",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-21",
+     "bold": true
+    },
+    {
+     "id": "EXC-014",
+     "name": "? の適用範囲",
+     "default": "—",
+     "range": "単一文字に一致（ファイル名・拡張子ではエントリ最後のフォルダーのみ、フォルダー名では一致後にサブフォルダーも対象）",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-21",
+     "bold": false
+    },
+    {
+     "id": "EXC-015",
+     "name": "使用可能な環境変数",
+     "default": "—",
+     "range": "システム環境変数のみ （サービスは LocalSystem で動作）。ユーザー環境変数は使用しない",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-21",
+     "bold": true
+    },
+    {
+     "id": "EXC-016",
+     "name": "解決先が異なる主な環境変数",
+     "default": "—",
+     "range": "%APPDATA%／%LOCALAPPDATA%／%USERPROFILE% は C:\\Windows\\System32\\config\\systemprofile 配下、%TEMP%／%TMP% は C:\\Windows\\TEMP に解決される",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-21",
+     "bold": false
+    },
+    {
+     "id": "EXC-017",
+     "name": "ファイル除外とフォルダー除外の混在",
+     "default": "—",
+     "range": "一致したフォルダー内のファイル一致で評価が止まり、サブフォルダー内は探索されない",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-21",
+     "bold": true
+    },
+    {
+     "id": "EXC-018",
+     "name": "プロセス除外のワイルドカード",
+     "default": "—",
+     "range": "イメージ名（パスなし）指定では使用不可 。フルパス指定でのみ使用できる",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-21",
+     "bold": true
+    },
+    {
+     "id": "EXC-019",
+     "name": "コンテキスト除外の最小プラットフォーム",
+     "default": "—",
+     "range": "4.18.2205.7（2022-05）以降",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-21",
+     "bold": false
+    },
+    {
+     "id": "EXC-020",
+     "name": "コンテキスト除外の最小エンジン",
+     "default": "—",
+     "range": "1.1.19300.2（2022-05）以降",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-21",
+     "bold": false
+    },
+    {
+     "id": "EXC-021",
+     "name": "コンテキスト除外の対応プラットフォーム",
+     "default": "—",
+     "range": "Windows 専用 （Linux／macOS では利用不可）。Windows セキュリティアプリは非対応",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-21",
+     "bold": true
+    },
+    {
+     "id": "EXC-022",
+     "name": "コンテキスト除外のキーワード",
+     "default": "—",
+     "range": "PathType（file／folder）、ScanType（quick／full）、ScanTrigger（OnDemand／OnAccess／BM）、Process（パス）。 キーワードと値は大文字小文字を区別する",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-21",
+     "bold": true
+    },
+    {
+     "id": "EXC-023",
+     "name": "コンテキスト除外の論理演算",
+     "default": "—",
+     "range": "同一除外内の ScanType／ScanTrigger／PathType は AND 、Process は OR 。複数の ScanTrigger を並べると成立せず除外が効かない",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-21",
+     "bold": true
+    },
+    {
+     "id": "EXC-024",
+     "name": "除外の隠蔽設定",
+     "default": "—",
+     "range": "HideExclusionsFromLocalAdmins（Get-MpPreference・レジストリからも非表示。既存の除外は削除されない）／HideExclusionsFromLocalUsers（前者を有効にすると暗黙的に有効）",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-22",
+     "bold": false
+    },
+    {
+     "id": "EXC-025",
+     "name": "除外の確認コマンド",
+     "default": "—",
+     "range": "MpCmdRun.exe -CheckExclusion -Path（プラットフォーム 4.18.2111-5.0 以降）。 上位フォルダーの除外を継承していても「除外されている」と表示される",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-22",
+     "bold": true
+    },
+    {
+     "id": "EXC-026",
+     "name": "EICAR による検証の限界",
+     "default": "—",
+     "range": "ファイル・フォルダー除外と拡張子除外は検証できるが、 プロセス除外は検証できない",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-22",
+     "bold": true
+    }
+   ]
+  },
+  {
+   "code": "ASR",
+   "name": "攻撃面の減少ルール",
+   "rows": [
+    {
+     "id": "ASR-001",
+     "name": "ASR ルールの必須条件（AV モード）",
+     "default": "—",
+     "range": "Defender AV がアクティブモード であること。パッシブ／EDR ブロックモード付きパッシブ／LPS／オフでは動作しない",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-23",
+     "bold": true
+    },
+    {
+     "id": "ASR-002",
+     "name": "ASR ルールの必須条件（その他）",
+     "default": "—",
+     "range": "リアルタイム保護が有効、クラウド提供保護が有効、Defender AV のクラウドサービスへの接続が許可されていること",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-23",
+     "bold": false
+    },
+    {
+     "id": "ASR-003",
+     "name": "Defender AV コンポーネントのバージョン条件",
+     "default": "—",
+     "range": "最新から 2 バージョン以内（N-2） 。プラットフォーム・エンジンとも毎月更新",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-23",
+     "bold": true
+    },
+    {
+     "id": "ASR-004",
+     "name": "中央管理・レポートが可能な OS",
+     "default": "—",
+     "range": "Windows 10 以降の Pro／Enterprise、Windows Server 2012 R2 以降、Azure Local（Azure Stack HCI）23H2 以降",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-23",
+     "bold": false
+    },
+    {
+     "id": "ASR-005",
+     "name": "Linux／macOS での ASR ルール",
+     "default": "—",
+     "range": "利用不可 ASR ルールは Windows 機能",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-23",
+     "bold": false
+    },
+    {
+     "id": "ASR-006",
+     "name": "モード：オフ／無効",
+     "default": "—",
+     "range": "コード 0 。明示的に無効化。 ルール競合の原因となりうる",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-23",
+     "bold": true
+    },
+    {
+     "id": "ASR-007",
+     "name": "モード：ブロック",
+     "default": "—",
+     "range": "コード 1",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-23",
+     "bold": true
+    },
+    {
+     "id": "ASR-008",
+     "name": "モード：監査",
+     "default": "—",
+     "range": "コード 2 。イベント ID 1122／1125／1132／1134、高度な捜索（ActionType endswith \"Audited\"）で確認",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-23",
+     "bold": true
+    },
+    {
+     "id": "ASR-009",
+     "name": "モード：未構成",
+     "default": "—",
+     "range": "コード 5 。機能は無効と同等だが 競合の可能性がない",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-23",
+     "bold": true
+    },
+    {
+     "id": "ASR-010",
+     "name": "モード：警告",
+     "default": "—",
+     "range": "コード 6 。ユーザーが「ブロック解除」を選ぶと 24 時間 回避できる",
+     "unit": "時間",
+     "scope": "端末",
+     "src": "S-23",
+     "bold": true
+    },
+    {
+     "id": "ASR-011",
+     "name": "警告モードの最小 OS",
+     "default": "—",
+     "range": "Windows 10 1809（2018-11）以降。 非対応バージョンでは実質ブロックモード（回避不可）",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-23",
+     "bold": true
+    },
+    {
+     "id": "ASR-012",
+     "name": "警告モードの最小プラットフォーム／エンジン",
+     "default": "—",
+     "range": "プラットフォーム 4.18.2008.9（2020-08）以降、エンジン 1.1.17400.5（2020-08）以降",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-23",
+     "bold": false
+    },
+    {
+     "id": "ASR-013",
+     "name": "Configuration Manager での警告モード",
+     "default": "—",
+     "range": "利用不可",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-23",
+     "bold": false
+    },
+    {
+     "id": "ASR-014",
+     "name": "警告モード非対応のルール",
+     "default": "—",
+     "range": "LSASS 資格情報窃取のブロック、Office の他プロセスへのコード挿入のブロック",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-23",
+     "bold": false
+    },
+    {
+     "id": "ASR-015",
+     "name": "警告モードの「ブロック解除」に必要な承認",
+     "default": "—",
+     "range": "プラットフォーム 4.18.26060 以降、管理者の承認が必要 。恒久的な除外にはルール単位の除外を使う",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-23",
+     "bold": true
+    },
+    {
+     "id": "ASR-016",
+     "name": "MDM と GPO の競合時の優先",
+     "default": "GPO が優先",
+     "range": "MDMWinsOverGP ポリシー CSP で変更可能。制御された構成で競合自体を回避できる",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-23",
+     "bold": false
+    },
+    {
+     "id": "ASR-017",
+     "name": "標準保護ルール（3 件）",
+     "default": "—",
+     "range": "脆弱な署名付きドライバーのブロック／LSASS からの資格情報窃取のブロック／WMI イベントサブスクリプションによる永続化のブロック",
+     "unit": "件",
+     "scope": "端末",
+     "src": "S-23",
+     "bold": false
+    },
+    {
+     "id": "ASR-018",
+     "name": "ルール総数",
+     "default": "—",
+     "range": "18 ルール （標準保護 3 ＋その他 15）",
+     "unit": "件",
+     "scope": "端末",
+     "src": "S-23／S-24",
+     "bold": true
+    },
+    {
+     "id": "ASR-019",
+     "name": "GUID：脆弱な署名付きドライバーのブロック",
+     "default": "—",
+     "range": "56a863a9-875e-4185-98a7-b882c64b5ce5。 ドライバーの保存を防ぐが、既存ドライバーの読み込みは防がない",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-24",
+     "bold": true
+    },
+    {
+     "id": "ASR-020",
+     "name": "GUID：LSASS 資格情報窃取のブロック",
+     "default": "—",
+     "range": "9e6c4e1f-7d60-472f-ba1a-a39ef669e4b2。LSA 保護／Credential Guard 有効時は冗長。 大量の監査イベントを生成する",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-24",
+     "bold": true
+    },
+    {
+     "id": "ASR-021",
+     "name": "GUID：WMI 永続化のブロック",
+     "default": "—",
+     "range": "e6db77e5-3df2-4cf1-b95a-636979351e5b。 ConfigMgr クライアントは WMI に強く依存するため十分な監査が必要",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-24",
+     "bold": true
+    },
+    {
+     "id": "ASR-022",
+     "name": "GUID：Adobe Reader の子プロセスのブロック",
+     "default": "—",
+     "range": "7674ba52-37eb-4a4f-a9a1-f0f9a1619a2c。 クラウド保護レベル要件あり",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-24",
+     "bold": true
+    },
+    {
+     "id": "ASR-023",
+     "name": "GUID：Office の子プロセスのブロック",
+     "default": "—",
+     "range": "d4f940ab-401b-4efc-aadc-ad5f3c50688a。 Office が %ProgramFiles% 配下にある場合のみ適用",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-24",
+     "bold": true
+    },
+    {
+     "id": "ASR-024",
+     "name": "GUID：メール／Web メールからの実行可能コンテンツのブロック",
+     "default": "—",
+     "range": "be9ba2d9-53ea-4cdc-84e5-9b1eeee46550。exe／dll／scr、ps1／vbs／js、zip 等が対象。 クラウド保護レベル要件あり",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-24",
+     "bold": true
+    },
+    {
+     "id": "ASR-025",
+     "name": "GUID：普及率・経過期間・信頼リスト条件による実行ブロック",
+     "default": "—",
+     "range": "01443614-cd74-433a-b99e-2ecdc07bfc25。 クラウド提供保護が必須",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-24",
+     "bold": true
+    },
+    {
+     "id": "ASR-026",
+     "name": "GUID：難読化スクリプトの実行ブロック",
+     "default": "—",
+     "range": "5beb7efe-fd9a-4556-801d-275e5ffc04cc。AMSI とクラウド保護が必須。PowerShell スクリプトに対応",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-24",
+     "bold": false
+    },
+    {
+     "id": "ASR-027",
+     "name": "GUID：JavaScript／VBScript からのダウンロード実行ブロック",
+     "default": "—",
+     "range": "d3e037e1-3eb8-44c8-a917-57927947596d。AMSI が必要。 Intune 経由で Server 2012 R2／2016 へ展開する場合は非サポート",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-24",
+     "bold": true
+    },
+    {
+     "id": "ASR-028",
+     "name": "GUID：Office の実行可能コンテンツ作成ブロック",
+     "default": "—",
+     "range": "3b576869-a4ec-4529-8536-b80a7769e899。RPC が必要。 Office のインストール場所に依存しない",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-24",
+     "bold": true
+    },
+    {
+     "id": "ASR-029",
+     "name": "GUID：Office のコード挿入ブロック",
+     "default": "—",
+     "range": "75668c1f-73b5-4cf0-bb93-3ecf5cb7cc84。 Microsoft 365 Apps の再起動が必要 。BeyondTrust Privilege Guard／Heimdal security と非互換",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-24",
+     "bold": true
+    },
+    {
+     "id": "ASR-030",
+     "name": "GUID：Office 通信アプリの子プロセスブロック",
+     "default": "—",
+     "range": "26190899-1602-49e8-8b27-eb1d0a1ce869。Outlook が対象",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-24",
+     "bold": false
+    },
+    {
+     "id": "ASR-031",
+     "name": "GUID：PSExec／WMI からのプロセス作成ブロック",
+     "default": "—",
+     "range": "d1e49aac-8f56-4280-b9ba-993a6d77406c。 ConfigMgr 利用環境では他の展開方法で有効化してはならない",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-24",
+     "bold": true
+    },
+    {
+     "id": "ASR-032",
+     "name": "GUID：セーフモード再起動のブロック",
+     "default": "—",
+     "range": "33ddedf1-c6e0-47cb-833e-de6133960387。bcdedit／bootcfg を抑止。回復環境からの手動アクセスは可能",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-24",
+     "bold": false
+    },
+    {
+     "id": "ASR-033",
+     "name": "GUID：USB の未署名・非信頼プロセスのブロック",
+     "default": "—",
+     "range": "b2b3f03d-6a65-4f7b-a9c7-1c7ef74a9ba4。 USB からのコピー自体は防がず、コピー後のディスクからの実行をブロックする",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-24",
+     "bold": true
+    },
+    {
+     "id": "ASR-034",
+     "name": "GUID：コピー／なりすましシステムツールのブロック",
+     "default": "—",
+     "range": "c0033c00-d16d-4114-a5a0-dc9b3a7d2ceb。System32／SysWOW64 の実行ファイルと同名のものを他の場所から実行するとブロック（Microsoft 署名でも）",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-24",
+     "bold": false
+    },
+    {
+     "id": "ASR-035",
+     "name": "GUID：サーバーの Web シェル作成ブロック",
+     "default": "—",
+     "range": "a8f5898e-1dc8-49a9-9878-85004b8a61e6。 Exchange サーバーのみ 。MDE で管理する場合は GPO 等で「未構成」のままにする",
+     "unit": "—",
+     "scope": "サーバー",
+     "src": "S-24",
+     "bold": true
+    },
+    {
+     "id": "ASR-036",
+     "name": "GUID：Office マクロからの Win32 API 呼び出しブロック",
+     "default": "—",
+     "range": "92e97fa1-2edf-4476-bdd6-9dd0b4dddc7b。AMSI が必要",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-24",
+     "bold": false
+    },
+    {
+     "id": "ASR-037",
+     "name": "GUID：ランサムウェアに対する高度な保護",
+     "default": "—",
+     "range": "c1db55ab-c21a-4637-bb3f-a12568109d35。 クラウド保護が必須 。 評判が確立していないファイルもブロックする",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-24",
+     "bold": true
+    },
+    {
+     "id": "ASR-038",
+     "name": "クラウド保護レベル要件（EDR アラート）",
+     "default": "—",
+     "range": "該当 3 ルールでは High plus または Zero tolerance でのみ EDR アラートが生成される",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-24",
+     "bold": true
+    },
+    {
+     "id": "ASR-039",
+     "name": "クラウド保護レベル要件（ユーザー通知）",
+     "default": "—",
+     "range": "該当 3 ルールでは High／High plus／Zero tolerance でのみ通知ポップアップが生成される",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-24",
+     "bold": true
+    },
+    {
+     "id": "ASR-040",
+     "name": "除外の 3 系統",
+     "default": "—",
+     "range": "Defender AV の除外（全ルールが尊重するわけではない）／グローバル ASR 除外（全ルールに適用）／ルール単位の除外（GPO・Intune・Defender ポータルのみ）",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-23",
+     "bold": false
+    },
+    {
+     "id": "ASR-041",
+     "name": "ファイル・フォルダー除外を尊重しないルール",
+     "default": "—",
+     "range": "LSASS 資格情報窃取、WMI 永続化、Adobe Reader 子プロセス、Office の実行可能コンテンツ作成、Office のコード挿入、Office 通信アプリ子プロセス、PSExec／WMI の 7 ルール 。 プロセス除外は全ルールが尊重する",
+     "unit": "件",
+     "scope": "端末",
+     "src": "S-23",
+     "bold": true
+    },
+    {
+     "id": "ASR-042",
+     "name": "除外が有効になるタイミング",
+     "default": "—",
+     "range": "アプリ／サービスの起動時のみ 。実行中のサービスには再起動まで反映されない",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-23",
+     "bold": true
+    }
+   ]
+  },
+  {
+   "code": "NPW",
+   "name": "ネットワーク保護・Web 保護",
+   "rows": [
+    {
+     "id": "NPW-001",
+     "name": "ネットワーク保護の対応 OS",
+     "default": "—",
+     "range": "Windows 10／11（Pro／Enterprise）、Server 2012 R2／2016／1803 以降、macOS 12（Monterey）以降、サポート対象 Linux",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-25",
+     "bold": false
+    },
+    {
+     "id": "NPW-002",
+     "name": "ネットワーク保護の必須条件",
+     "default": "—",
+     "range": "Defender AV がアクティブモード かつリアルタイム保護・動作監視・クラウド提供保護が有効",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-25",
+     "bold": true
+    },
+    {
+     "id": "NPW-003",
+     "name": "Server 2012 R2／2016 での最小プラットフォーム",
+     "default": "—",
+     "range": "4.18.2001.x.x 以降（統合ソリューション）",
+     "unit": "—",
+     "scope": "サーバー",
+     "src": "S-25",
+     "bold": false
+    },
+    {
+     "id": "NPW-004",
+     "name": "ネットワーク保護のモード",
+     "default": "オフ",
+     "range": "レジストリ EnableNetworkProtection：0＝オフ、1＝オン（ブロック）、2＝監査",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-25",
+     "bold": false
+    },
+    {
+     "id": "NPW-005",
+     "name": "Windows Server／マルチセッションでの追加設定",
+     "default": "—",
+     "range": "Set-MpPreference -EnableNetworkProtection Enabled／-AllowNetworkProtectionOnWinServer 1／-AllowNetworkProtectionDownLevel 1／-AllowDatagramProcessingOnWinServer 1",
+     "unit": "—",
+     "scope": "サーバー",
+     "src": "S-25",
+     "bold": false
+    },
+    {
+     "id": "NPW-006",
+     "name": "AllowDatagramProcessingOnWinServer の副作用",
+     "default": "—",
+     "range": "インフラ・トラフィック量によってネットワーク性能に影響しうる",
+     "unit": "—",
+     "scope": "サーバー",
+     "src": "S-25",
+     "bold": true
+    },
+    {
+     "id": "NPW-007",
+     "name": "Windows での Edge の扱い",
+     "default": "—",
+     "range": "ネットワーク保護は Microsoft Edge を監視しない 。Edge と IE 以外のプロセスに対してネットワーク保護が検査・強制を行う",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-25",
+     "bold": true
+    },
+    {
+     "id": "NPW-008",
+     "name": "Edge での Web 脅威保護・カスタムインジケーター・WCF",
+     "default": "—",
+     "range": "SmartScreen が有効であること が条件",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-25",
+     "bold": true
+    },
+    {
+     "id": "NPW-009",
+     "name": "非 Microsoft ブラウザーでの各機能",
+     "default": "—",
+     "range": "ネットワーク保護がブロックモード であること",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-25",
+     "bold": true
+    },
+    {
+     "id": "NPW-010",
+     "name": "非ブラウザープロセスでの WCF",
+     "default": "—",
+     "range": "非サポート （Web 脅威保護とカスタムインジケーターはブロックモードで対応）",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-25",
+     "bold": false
+    },
+    {
+     "id": "NPW-011",
+     "name": "カスタムインジケーターの IP 表記",
+     "default": "—",
+     "range": "単一 IP のみ。CIDR ブロックや IP レンジは不可",
+     "unit": "—",
+     "scope": "テナント",
+     "src": "S-25／S-43",
+     "bold": true
+    },
+    {
+     "id": "NPW-012",
+     "name": "HTTP／HTTPS URL のブロック範囲",
+     "default": "—",
+     "range": "HTTP URL（フルパス含む）は任意のブラウザー・プロセス。 HTTPS の FQDN は非 Microsoft ブラウザーでも可だが、フルパス指定は Microsoft Edge のみ",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-25／S-26",
+     "bold": true
+    },
+    {
+     "id": "NPW-013",
+     "name": "非 Microsoft ブラウザーでの FQDN ブロックの前提",
+     "default": "—",
+     "range": "QUIC と Encrypted Client Hello の無効化が必要 （Chrome：QuicAllowed／EncryptedClientHelloEnabled、Firefox：DisableEncryptedClientHello／network.http.http3.enable）",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-25",
+     "bold": true
+    },
+    {
+     "id": "NPW-014",
+     "name": "HTTP/2 コネクション合流の FQDN",
+     "default": "—",
+     "range": "Microsoft Edge でのみブロックできる",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-25",
+     "bold": true
+    },
+    {
+     "id": "NPW-015",
+     "name": "ブロック対象ポート",
+     "default": "—",
+     "range": "80／443 に限らずすべてのポート",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-25",
+     "bold": true
+    },
+    {
+     "id": "NPW-016",
+     "name": "インジケーター・ポリシー反映の遅延",
+     "default": "—",
+     "range": "最大 2 時間 （通常はそれ未満）",
+     "unit": "時間",
+     "scope": "テナント",
+     "src": "S-25／S-26",
+     "bold": true
+    },
+    {
+     "id": "NPW-017",
+     "name": "ブロック判定のタイミング",
+     "default": "—",
+     "range": "TCP/IP の 3 ウェイハンドシェイク完了後 。DeviceNetworkEvents に ConnectionSuccess が記録されてもブロックされている場合がある",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-25／S-43",
+     "bold": true
+    },
+    {
+     "id": "NPW-018",
+     "name": "警告時のブロック解除期間",
+     "default": "—",
+     "range": "24 時間 （管理者が変更可能。SmartScreen クラウドサービスから配信）",
+     "unit": "時間",
+     "scope": "ユーザー",
+     "src": "S-25／S-26",
+     "bold": true
+    },
+    {
+     "id": "NPW-019",
+     "name": "警告をブロックへ変換する設定",
+     "default": "—",
+     "range": "非 Edge：Defender CSP の Configuration/EnableConvertWarnToBlock、または GPO「警告判定をブロックに変換する」／Edge：PreventSmartScreenPromptOverride",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-25",
+     "bold": false
+    },
+    {
+     "id": "NPW-020",
+     "name": "ユーザー通知に必要なレジストリ",
+     "default": "—",
+     "range": "HKLM\\Software\\Microsoft\\Windows Defender Security Center\\Virus and threat protection の FilesBlockedNotificationDisabled＝0",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-25／S-43",
+     "bold": false
+    },
+    {
+     "id": "NPW-021",
+     "name": "ネットワーク保護のイベント ID",
+     "default": "—",
+     "range": "5007（設定変更）、1125（監査モードで発火）、1126（ブロックモードで発火）",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-25",
+     "bold": false
+    },
+    {
+     "id": "NPW-022",
+     "name": "非同期検査の最適化",
+     "default": "既定でオン",
+     "range": "Set-MpPreference -AllowSwitchToAsyncInspection $true、または CSP Configuration/AllowSwitchToAsyncInspection、GPO「非同期検査を有効にする」",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-25",
+     "bold": false
+    },
+    {
+     "id": "NPW-023",
+     "name": "マルチセッション環境の制約",
+     "default": "—",
+     "range": "ネットワーク保護はデバイス全体の機能であり、ユーザーセッション単位で対象にできない",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-25",
+     "bold": true
+    },
+    {
+     "id": "NPW-024",
+     "name": "Web 保護の優先順位",
+     "default": "—",
+     "range": "カスタムインジケーター（許可→警告→ブロック）→ Web 脅威（SmartScreen Intel）→ Web コンテンツフィルター",
+     "unit": "—",
+     "scope": "テナント",
+     "src": "S-26",
+     "bold": false
+    },
+    {
+     "id": "NPW-025",
+     "name": "インジケーター同士の競合",
+     "default": "—",
+     "range": "常に「許可」が「ブロック」に優先する",
+     "unit": "—",
+     "scope": "テナント",
+     "src": "S-26",
+     "bold": true
+    },
+    {
+     "id": "NPW-026",
+     "name": "内部 IP アドレスのインジケーター",
+     "default": "—",
+     "range": "非サポート",
+     "unit": "—",
+     "scope": "テナント",
+     "src": "S-26",
+     "bold": false
+    },
+    {
+     "id": "NPW-027",
+     "name": "WCF の対応ブラウザー",
+     "default": "—",
+     "range": "Microsoft Edge、Google Chrome、Mozilla Firefox、Brave、Opera、Internet Explorer",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-27",
+     "bold": false
+    },
+    {
+     "id": "NPW-028",
+     "name": "WCF の対応 OS",
+     "default": "—",
+     "range": "Windows 11、Windows 10 1607 以降、Windows Server 2019 以降、macOS／Linux はネットワーク保護の対応状況に準ずる",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-27",
+     "bold": false
+    },
+    {
+     "id": "NPW-029",
+     "name": "WCF の親カテゴリ",
+     "default": "—",
+     "range": "成人向けコンテンツ、高帯域幅、法的責任、レジャー、未分類の 5 種",
+     "unit": "件",
+     "scope": "テナント",
+     "src": "S-27",
+     "bold": true
+    },
+    {
+     "id": "NPW-030",
+     "name": "WCF の複数ポリシー適用時の挙動",
+     "default": "—",
+     "range": "カテゴリごとにより制限の強いポリシーが適用される",
+     "unit": "—",
+     "scope": "テナント",
+     "src": "S-27",
+     "bold": true
+    },
+    {
+     "id": "NPW-031",
+     "name": "WCF：未分類カテゴリの内容",
+     "default": "—",
+     "range": "新規登録ドメイン（過去 30 日以内）とパークドメインのみ 。他のカテゴリ外のサイトすべてを含むわけではない。 ブロックは予期しない結果を招きうる",
+     "unit": "日",
+     "scope": "テナント",
+     "src": "S-27",
+     "bold": true
+    },
+    {
+     "id": "NPW-032",
+     "name": "WCF：リモートプロキシサイトの分類",
+     "default": "—",
+     "range": "Illegal Software に分類される",
+     "unit": "—",
+     "scope": "テナント",
+     "src": "S-27",
+     "bold": true
+    },
+    {
+     "id": "NPW-033",
+     "name": "WCF：ローカルプロキシアプリ環境での動作",
+     "default": "—",
+     "range": "動作しない プロセス名が隠蔽されるため（Fiddler 等）。Application Guard の分離セッションでも機能しない",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-27",
+     "bold": false
+    },
+    {
+     "id": "NPW-034",
+     "name": "WCF：Business Premium／Defender for Business のポリシー数",
+     "default": "—",
+     "range": "1 ポリシーのみ （スコープ指定も適用されない）",
+     "unit": "件",
+     "scope": "テナント",
+     "src": "S-27",
+     "bold": true
+    },
+    {
+     "id": "NPW-035",
+     "name": "WCF：カテゴリ異議申し立ての対応期間",
+     "default": "—",
+     "range": "1 営業日以内 にレビュー",
+     "unit": "営業日",
+     "scope": "テナント",
+     "src": "S-27",
+     "bold": true
+    },
+    {
+     "id": "NPW-036",
+     "name": "WCF のデータ保存場所",
+     "default": "—",
+     "range": "MDE のデータ処理設定で選択したリージョン。 当該リージョンのデータセンターから出ず、第三者とも共有されない",
+     "unit": "—",
+     "scope": "テナント",
+     "src": "S-27",
+     "bold": true
+    },
+    {
+     "id": "NPW-037",
+     "name": "ネットワーク保護のレピュテーション処理場所",
+     "default": "—",
+     "range": "選択したデータ保存場所の外で処理される可能性がある",
+     "unit": "—",
+     "scope": "テナント",
+     "src": "S-50",
+     "bold": true
+    },
+    {
+     "id": "NPW-038",
+     "name": "ブロック元の切り分け（ResponseCategory）",
+     "default": "—",
+     "range": "CustomPolicy＝WCF、CustomBlockList＝カスタムインジケーター、CasbPolicy＝Defender for Cloud Apps、Malicious／Phishing＝Web 脅威",
+     "unit": "—",
+     "scope": "テナント",
+     "src": "S-25／S-26",
+     "bold": false
+    },
+    {
+     "id": "NPW-039",
+     "name": "許可リストの通知",
+     "default": "—",
+     "range": "customAllowList は エンドポイントで通知を生成しない",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-25",
+     "bold": true
+    },
+    {
+     "id": "NPW-040",
+     "name": "非 Microsoft ブラウザーでのブロック表示",
+     "default": "—",
+     "range": "ブロックページは表示されず、「Secure Connection Failed」と Windows のトースト通知になる",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-26",
+     "bold": false
+    }
+   ]
+  },
+  {
+   "code": "DCA",
+   "name": "デバイスコントロール・制御されたフォルダーアクセス",
+   "rows": [
+    {
+     "id": "DCA-001",
+     "name": "デバイスコントロールの最小 AV クライアント",
+     "default": "—",
+     "range": "4.18.2103.3 以降（Windows 10／11）",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-29",
+     "bold": false
+    },
+    {
+     "id": "DCA-002",
+     "name": "サーバーでのデバイスコントロール",
+     "default": "—",
+     "range": "非サポート",
+     "unit": "—",
+     "scope": "サーバー",
+     "src": "S-29",
+     "bold": false
+    },
+    {
+     "id": "DCA-003",
+     "name": "制御できるデバイス種別",
+     "default": "—",
+     "range": "Windows ポータブルデバイス、リムーバブルメディア、CD/DVD、プリンター",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-29",
+     "bold": false
+    },
+    {
+     "id": "DCA-004",
+     "name": "「リムーバブルメディアデバイス」の定義",
+     "default": "—",
+     "range": "Windows 上でディスク（例 E:）を作成するデバイスのみ 。すべての USB デバイスが該当するわけではない",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-29",
+     "bold": true
+    },
+    {
+     "id": "DCA-005",
+     "name": "複数エントリを持つデバイスの扱い",
+     "default": "—",
+     "range": "1 つの物理デバイスが複数のデバイスマネージャーエントリを作る場合、 すべてのエントリにアクセスを許可する必要がある",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-29",
+     "bold": true
+    },
+    {
+     "id": "DCA-006",
+     "name": "4.18.2104 以降の追加機能",
+     "default": "—",
+     "range": "SerialNumberId、VID_PID、ファイルパスベースの GPO サポート、ComputerSid",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-29",
+     "bold": false
+    },
+    {
+     "id": "DCA-007",
+     "name": "4.18.2105 以降の追加機能",
+     "default": "—",
+     "range": "HardwareId／DeviceId／InstancePathId／FriendlyNameId／SerialNumberId のワイルドカード、特定マシン上の特定ユーザー、リムーバブル SSD／UAS 対応",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-29",
+     "bold": false
+    },
+    {
+     "id": "DCA-008",
+     "name": "4.18.2107 以降の追加機能",
+     "default": "—",
+     "range": "Windows ポータブルデバイス（WPD）対応、高度な捜索への AccountName 追加",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-29",
+     "bold": false
+    },
+    {
+     "id": "DCA-009",
+     "name": "4.18.2205 以降の既定適用範囲の変更",
+     "default": "—",
+     "range": "既定の適用範囲がプリンターへ拡大 。既定を Deny にするとプリンターもブロックされる",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-29",
+     "bold": true
+    },
+    {
+     "id": "DCA-010",
+     "name": "4.18.2207 以降の追加機能",
+     "default": "—",
+     "range": "ファイルのサポート、ネットワークおよび VPN 接続のサポート（社内ネットワーク未接続時のブロック等）",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-29",
+     "bold": false
+    },
+    {
+     "id": "DCA-011",
+     "name": "デバイスコントロールの監査イベント",
+     "default": "—",
+     "range": "高度な捜索の DeviceEvents、ActionType＝RemovableStoragePolicyTriggered",
+     "unit": "—",
+     "scope": "テナント",
+     "src": "S-29",
+     "bold": false
+    },
+    {
+     "id": "DCA-012",
+     "name": "デバイスインストール制限のイベント",
+     "default": "—",
+     "range": "ActionType＝PnPDeviceBlocked／PnPDeviceAllowed",
+     "unit": "—",
+     "scope": "テナント",
+     "src": "S-29",
+     "bold": false
+    },
+    {
+     "id": "DCA-013",
+     "name": "CFA の必須条件",
+     "default": "—",
+     "range": "Defender AV がアクティブモード かつリアルタイム保護が有効。パッシブ／EDR ブロックモード付きパッシブ／LPS／オフでは動作しない",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-28",
+     "bold": true
+    },
+    {
+     "id": "DCA-014",
+     "name": "CFA の対応 OS（中央管理）",
+     "default": "—",
+     "range": "Windows 10 以降の Pro／Enterprise、Windows Server 2012 R2 以降、Azure Local 23H2 以降。 Linux／macOS では利用不可",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-28",
+     "bold": true
+    },
+    {
+     "id": "DCA-015",
+     "name": "CFA の既定状態",
+     "default": "無効（コード 0）",
+     "range": "0＝無効、1＝有効（ブロック）、2＝監査、3＝ディスク変更のみブロック、4＝ディスク変更のみ監査",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-28",
+     "bold": false
+    },
+    {
+     "id": "DCA-016",
+     "name": "ConfigMgr で構成できない CFA モード",
+     "default": "—",
+     "range": "「ディスク変更のみブロック」「ディスク変更のみ監査」（Intune／CSP／GPO／PowerShell のみ）",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-28",
+     "bold": false
+    },
+    {
+     "id": "DCA-017",
+     "name": "CFA の既定保護フォルダー",
+     "default": "—",
+     "range": "ハードドライブのブートセクター、各ユーザー・システムアカウントの Documents／Favorites／Music／Pictures／Videos、Public の Documents／Music／Pictures／Videos",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-28",
+     "bold": false
+    },
+    {
+     "id": "DCA-018",
+     "name": "既定保護フォルダーの変更可否",
+     "default": "—",
+     "range": "変更不可 追加は可能（サブフォルダーも保護される）",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-28",
+     "bold": false
+    },
+    {
+     "id": "DCA-019",
+     "name": "CFA 保護フォルダーのパス表記",
+     "default": "—",
+     "range": "ネットワーク共有・マップされたドライブは可。 環境変数は使用できるがワイルドカードは不可 。ローカル共有パス（ループバック）ではなくローカルパスを指定",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-28",
+     "bold": true
+    },
+    {
+     "id": "DCA-020",
+     "name": "CFA 許可アプリのパス表記",
+     "default": "—",
+     "range": "環境変数とワイルドカードの両方が使用可能 （ワイルドカードはフォルダー部分のみ）。 ユーザー環境変数（%LOCALAPPDATA% 等）も使用できる",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-28",
+     "bold": true
+    },
+    {
+     "id": "DCA-021",
+     "name": "CFA とスクリプトエンジン",
+     "default": "—",
+     "range": "PowerShell 等のスクリプトエンジンは IoC の「許可」でも信頼されない 。CFA の許可アプリとして追加する以外に方法はない",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-28",
+     "bold": true
+    },
+    {
+     "id": "DCA-022",
+     "name": "CFA 許可アプリの有効化タイミング",
+     "default": "—",
+     "range": "アプリ／サービスの起動時のみ",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-28",
+     "bold": true
+    },
+    {
+     "id": "DCA-023",
+     "name": "CFA とネットワーク共有の性能",
+     "default": "—",
+     "range": "信頼されていないプロセスが共有へアクセスする際にネットワーク性能が大幅に低下しうる （ファイルサーバーへの問い合わせ多発）",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-28",
+     "bold": true
+    },
+    {
+     "id": "DCA-024",
+     "name": "CFA の自動信頼",
+     "default": "—",
+     "range": "Defender AV が普及度と評判に基づいて自動的に信頼する。 自動信頼されたアプリの一覧は Windows セキュリティアプリや PowerShell では表示されない",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-28",
+     "bold": true
+    }
+   ]
+  },
+  {
+   "code": "TMP",
+   "name": "改ざん防止・トラブルシューティングモード",
+   "rows": [
+    {
+     "id": "TMP-001",
+     "name": "改ざん防止が固定する設定",
+     "default": "—",
+     "range": "ウイルスと脅威の防止、リアルタイム保護、動作監視、IOAV を含む AV 保護、クラウド保護、セキュリティインテリジェンス更新、自動アクション、通知の表示、アーカイブのスキャン、 除外の変更・追加の禁止 、レジストリ経由の設定変更のブロック",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-30",
+     "bold": true
+    },
+    {
+     "id": "TMP-002",
+     "name": "管理ツール経由の変更",
+     "default": "—",
+     "range": "グループポリシーを含め、成功したように見えてもブロックされる",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-30",
+     "bold": true
+    },
+    {
+     "id": "TMP-003",
+     "name": "「制御された構成」への改称",
+     "default": "—",
+     "range": "管理エクスペリエンス上の「改ざん防止」は 「制御された構成」に改称済み 。 改称だけでは保護は有効にならず、Intune／MDE セキュリティ設定管理でポリシーを展開する必要がある",
+     "unit": "—",
+     "scope": "テナント",
+     "src": "S-30",
+     "bold": true
+    },
+    {
+     "id": "TMP-004",
+     "name": "ネットワークファイルのスキャン設定の固定",
+     "default": "—",
+     "range": "セキュリティインテリジェンス 1.383.1159.0（2023-03）以降、 「ネットワークファイルのスキャンを許可」は固定されなくなった （管理環境の既定は有効）",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-30",
+     "bold": true
+    },
+    {
+     "id": "TMP-005",
+     "name": "非 Microsoft 製品との干渉回避",
+     "default": "—",
+     "range": "セキュリティインテリジェンス 1.287.60.0（2019-02）以降の使用が推奨",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-30",
+     "bold": false
+    },
+    {
+     "id": "TMP-006",
+     "name": "Windows の改ざん防止モード",
+     "default": "—",
+     "range": "無効／有効",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-30",
+     "bold": false
+    },
+    {
+     "id": "TMP-007",
+     "name": "macOS の改ざん防止モード",
+     "default": "監査（インストール直後）",
+     "range": "無効／監査／ブロック（エージェントのアンインストールや MDE ファイルの変更をブロック。wdavdaemon の停止も失敗する）",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-30",
+     "bold": false
+    },
+    {
+     "id": "TMP-008",
+     "name": "Linux の改ざん防止モード",
+     "default": "—",
+     "range": "監査のみ（プレビュー） 。root による変更も検出・報告するがブロックしない",
+     "unit": "—",
+     "scope": "サーバー",
+     "src": "S-30",
+     "bold": true
+    },
+    {
+     "id": "TMP-009",
+     "name": "改ざん防止の対応 OS",
+     "default": "—",
+     "range": "Windows 10 以降（Enterprise マルチセッション含む）、Server 2016 以降、Server 1803 以降、統合ソリューションの Server 2012 R2、Azure Stack HCI 23H2 以降、macOS、対応 Linux（監査、プレビュー）",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-30",
+     "bold": false
+    },
+    {
+     "id": "TMP-010",
+     "name": "状態が UI に表示されない OS",
+     "default": "—",
+     "range": "統合ソリューションの Server 2012 R2、Server 2016、Windows 10 1709／1803／1809、Server 2019",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-30",
+     "bold": false
+    },
+    {
+     "id": "TMP-011",
+     "name": "Intune 管理時の要件",
+     "default": "—",
+     "range": "Intune ライセンス、Intune によるデバイス管理（ 共同管理デバイスは非サポート ）、Windows 10 1709 以降、プラットフォーム 4.18.1906.3 以降、エンジン 1.1.15500.X 以降、 DisableLocalAdminMerge を true に設定",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-30",
+     "bold": true
+    },
+    {
+     "id": "TMP-012",
+     "name": "Defender ポータル管理時の要件",
+     "default": "—",
+     "range": "プラットフォーム 4.18.2010.7 以降、エンジン 1.1.17600.5 以降、クラウド提供保護の有効化",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-30",
+     "bold": false
+    },
+    {
+     "id": "TMP-013",
+     "name": "改ざん防止有効化によるクラウド保護の自動有効化",
+     "default": "—",
+     "range": "プラットフォーム 4.18.2111.5（2021-11）以降、改ざん防止を有効にするとクラウド提供保護も自動的に有効化される",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-30",
+     "bold": true
+    },
+    {
+     "id": "TMP-014",
+     "name": "ConfigMgr 管理時の要件",
+     "default": "—",
+     "range": "テナントアタッチの構成",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-30",
+     "bold": false
+    },
+    {
+     "id": "TMP-015",
+     "name": "未オンボードデバイスでの表示",
+     "default": "—",
+     "range": "「適用外（Not applicable）」 と表示される",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-30",
+     "bold": true
+    },
+    {
+     "id": "TMP-016",
+     "name": "改ざん試行の検出クエリ",
+     "default": "—",
+     "range": "DeviceEvents の ActionType＝TamperingAttempt／AlertInfo の Title in (\"Tamper Protection bypass\", \"Tampering with the Microsoft Defender for Endpoint sensor\")",
+     "unit": "—",
+     "scope": "テナント",
+     "src": "S-30",
+     "bold": false
+    },
+    {
+     "id": "TMP-017",
+     "name": "トラブルシューティングモードの自動終了",
+     "default": "—",
+     "range": "4 時間",
+     "unit": "時間",
+     "scope": "端末",
+     "src": "S-31",
+     "bold": true
+    },
+    {
+     "id": "TMP-018",
+     "name": "デバイスあたりのクォータ",
+     "default": "—",
+     "range": "8 時間 ／リセットは 最初の有効化から 24 時間後",
+     "unit": "時間",
+     "scope": "端末",
+     "src": "S-31",
+     "bold": true
+    },
+    {
+     "id": "TMP-019",
+     "name": "開始までの所要時間",
+     "default": "—",
+     "range": "最大 15 分",
+     "unit": "分",
+     "scope": "端末",
+     "src": "S-31",
+     "bold": true
+    },
+    {
+     "id": "TMP-020",
+     "name": "トラブルシューティングモードの必要権限",
+     "default": "—",
+     "range": "Entra の セキュリティ管理者 、または統合 RBAC のカスタムロール（Core security settings (manage)＋Detection tuning (manage)）",
+     "unit": "—",
+     "scope": "テナント",
+     "src": "S-31",
+     "bold": true
+    },
+    {
+     "id": "TMP-021",
+     "name": "トラブルシューティングモードの最小プラットフォーム",
+     "default": "—",
+     "range": "4.18.2203（2022-03）以降。Server 2012 R2／2016 ではセンサー 10.8049.22439.1084 以降、プラットフォーム 4.18.2207.7 以降、エンジン 1.1.19500.2 以降",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-31",
+     "bold": false
+    },
+    {
+     "id": "TMP-022",
+     "name": "モード中の副作用",
+     "default": "—",
+     "range": "管理ポリシー経由の変更は期限切れまで反映されない。Defender AV のプラットフォーム更新も適用されない （終了後に Windows Update 実行時に適用）。Linux は非対応、macOS では改ざん防止を無効化できない",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-31",
+     "bold": true
+    }
+   ]
+  },
+  {
+   "code": "EDR",
+   "name": "EDR・テレメトリ",
+   "rows": [
+    {
+     "id": "EDR-001",
+     "name": "イベント／アクティビティデータの鮮度",
+     "default": "—",
+     "range": "センサーがクラウドへ送信した直後にほぼ即時で利用可能",
+     "unit": "—",
+     "scope": "テナント",
+     "src": "S-40",
+     "bold": false
+    },
+    {
+     "id": "EDR-002",
+     "name": "エンティティデータ（ユーザー・デバイス）の更新",
+     "default": "—",
+     "range": "1 時間ごと",
+     "unit": "時間",
+     "scope": "テナント",
+     "src": "S-40",
+     "bold": true
+    },
+    {
+     "id": "EDR-003",
+     "name": "集約レポートの報告間隔",
+     "default": "—",
+     "range": "1 時間 に延長される",
+     "unit": "時間",
+     "scope": "端末",
+     "src": "S-33",
+     "bold": true
+    },
+    {
+     "id": "EDR-004",
+     "name": "集約レポートの対応 OS",
+     "default": "—",
+     "range": "Windows 10（20H2／21H1／21H2）、Windows 11（22H2、Enterprise）、Server 2019 以降、Server 20H2 または Azure Stack HCI 23H2 以降、クライアントは Windows 24H 以降",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-33",
+     "bold": false
+    },
+    {
+     "id": "EDR-005",
+     "name": "集約レポート有効化後の反映",
+     "default": "—",
+     "range": "最大 7 日 で利用可能になる",
+     "unit": "日",
+     "scope": "テナント",
+     "src": "S-33",
+     "bold": true
+    },
+    {
+     "id": "EDR-006",
+     "name": "集約レポート無効化後の反映",
+     "default": "—",
+     "range": "数時間。 収集済みデータはすべて保持される",
+     "unit": "時間",
+     "scope": "テナント",
+     "src": "S-33",
+     "bold": true
+    },
+    {
+     "id": "EDR-007",
+     "name": "集約レポートの対応アクション種別",
+     "default": "—",
+     "range": "FileCreated／FileRenamed／FileModified／ProcessCreated／ConnectionSuccess／ConnectionFailed／LogonSuccess／LogonFailed の各 AggregatedReport（ 8 種 ）",
+     "unit": "件",
+     "scope": "テナント",
+     "src": "S-33",
+     "bold": true
+    },
+    {
+     "id": "EDR-008",
+     "name": "集約レポートの副作用",
+     "default": "—",
+     "range": "SIEM／ストレージへストリーミングしている場合はストレージコストが増加しうる。既存のカスタム検出ルールとクエリが影響を受ける可能性がある",
+     "unit": "—",
+     "scope": "テナント",
+     "src": "S-33",
+     "bold": true
+    },
+    {
+     "id": "EDR-009",
+     "name": "カスタムデータ収集の対応テーブル",
+     "default": "—",
+     "range": "DeviceCustomProcessEvents、DeviceCustomImageLoadEvents、DeviceCustomFileEvents、DeviceCustomNetworkEvents、DeviceCustomScriptEvents（ 5 種 ）",
+     "unit": "件",
+     "scope": "テナント",
+     "src": "S-34",
+     "bold": true
+    },
+    {
+     "id": "EDR-010",
+     "name": "カスタムデータ収集の上限",
+     "default": "—",
+     "range": "1 ルール・1 デバイスあたり 75,000 イベント／24 時間のローリングウィンドウ （GA 時に 25,000 から引き上げ）",
+     "unit": "イベント",
+     "scope": "デバイス",
+     "src": "S-34／S-61",
+     "bold": true
+    },
+    {
+     "id": "EDR-011",
+     "name": "上限到達時の挙動",
+     "default": "—",
+     "range": "当該ルールの収集が停止 し、24 時間ウィンドウのリセットまで再開しない。同一デバイス上の他のルールは継続",
+     "unit": "—",
+     "scope": "デバイス",
+     "src": "S-34",
+     "bold": true
+    },
+    {
+     "id": "EDR-012",
+     "name": "カスタムデータ収集のデバイス指定",
+     "default": "—",
+     "range": "動的タグのみ （手動タグは非サポート）。Asset Rule Management での事前構成が必要",
+     "unit": "—",
+     "scope": "テナント",
+     "src": "S-34",
+     "bold": true
+    },
+    {
+     "id": "EDR-013",
+     "name": "カスタムデータ収集ルールの配信時間",
+     "default": "—",
+     "range": "20 分〜1 時間",
+     "unit": "分",
+     "scope": "テナント",
+     "src": "S-34",
+     "bold": true
+    },
+    {
+     "id": "EDR-014",
+     "name": "カスタムデータ収集の前提",
+     "default": "—",
+     "range": "接続済みの Microsoft Sentinel ワークスペースが必須",
+     "unit": "—",
+     "scope": "テナント",
+     "src": "S-34",
+     "bold": true
+    },
+    {
+     "id": "EDR-015",
+     "name": "スコープされたデバイスグループ内への相関制限",
+     "default": "—",
+     "range": "有効にするとデバイスグループをまたぐアラートが単一インシデントとみなされなくなる。 推奨されない 。変更は将来の相関のみに影響",
+     "unit": "—",
+     "scope": "テナント",
+     "src": "S-50",
+     "bold": true
+    },
+    {
+     "id": "EDR-016",
+     "name": "アラートの自動解決",
+     "default": "—",
+     "range": "脅威が見つからなかった／修復されたアラートを自動解決。 デバイスのリスクレベル計算に影響しうる 。手動で状態変更した場合は上書きしない",
+     "unit": "—",
+     "scope": "テナント",
+     "src": "S-50",
+     "bold": true
+    },
+    {
+     "id": "EDR-017",
+     "name": "「ファイルの許可またはブロック」の要件",
+     "default": "—",
+     "range": "Defender AV がアクティブなマルウェア対策 であること、クラウドベースの保護が有効であること",
+     "unit": "—",
+     "scope": "テナント",
+     "src": "S-50",
+     "bold": true
+    },
+    {
+     "id": "EDR-018",
+     "name": "重複デバイスレコードの非表示",
+     "default": "既定でオン",
+     "range": "ホスト名と最終確認時刻で照合。デバイスインベントリ・脆弱性管理ページ・マシンデータ API から隠す。 グローバル検索・高度な捜索・アラート・インシデントには表示される",
+     "unit": "—",
+     "scope": "テナント",
+     "src": "S-50",
+     "bold": true
+    },
+    {
+     "id": "EDR-019",
+     "name": "カスタムネットワークインジケーターの要件",
+     "default": "—",
+     "range": "Windows 10 1709 以降または Windows 11",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-50",
+     "bold": false
+    },
+    {
+     "id": "EDR-020",
+     "name": "検疫ファイルのダウンロード",
+     "default": "既定でオン",
+     "range": "検疫ファイルを安全かつ準拠した場所にバックアップし、ファイルページから直接ダウンロードできる",
+     "unit": "—",
+     "scope": "テナント",
+     "src": "S-50",
+     "bold": false
+    },
+    {
+     "id": "EDR-021",
+     "name": "Skype for Business 統合の適用範囲",
+     "default": "—",
+     "range": "デバイス分離時に Outlook・Skype の通信を許可する選択肢を提供。 分離モードのデバイスにのみ適用",
+     "unit": "—",
+     "scope": "テナント",
+     "src": "S-50",
+     "bold": true
+    },
+    {
+     "id": "EDR-022",
+     "name": "Defender for Cloud Apps 統合のデータ保存先",
+     "default": "—",
+     "range": "転送データは Defender for Cloud Apps と同じ場所 に保存・処理される",
+     "unit": "—",
+     "scope": "テナント",
+     "src": "S-50",
+     "bold": true
+    },
+    {
+     "id": "EDR-023",
+     "name": "Purview へのエンドポイントアラート共有",
+     "default": "—",
+     "range": "転送データは Office 365 データと同じ場所 に保存される",
+     "unit": "—",
+     "scope": "テナント",
+     "src": "S-50",
+     "bold": true
+    },
+    {
+     "id": "EDR-024",
+     "name": "Intune 接続の要件",
+     "default": "—",
+     "range": "Intune 側と MDE 側の両方で有効化が必要 。Intune 管理かつ Entra 参加済みの Windows デバイスが必要",
+     "unit": "—",
+     "scope": "テナント",
+     "src": "S-50",
+     "bold": true
+    }
+   ]
+  },
+  {
+   "code": "AIR",
+   "name": "自動調査・自動化レベル",
+   "rows": [
+    {
+     "id": "AIR-001",
+     "name": "AIR の提供形態変更",
+     "default": "—",
+     "range": "2026-09-01 をもって、独立した調査エクスペリエンスとしての実行と手動トリガーが提供されなくなる 。検出・応答能力は既定の AV 保護スタックに含まれ自動実行される",
+     "unit": "—",
+     "scope": "テナント",
+     "src": "S-35／S-36",
+     "bold": true
+    },
+    {
+     "id": "AIR-002",
+     "name": "AIR の AV 前提",
+     "default": "—",
+     "range": "Defender AV がパッシブまたはアクティブで動作していること 。無効・アンインストール時は正しく機能しない",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-35",
+     "bold": true
+    },
+    {
+     "id": "AIR-003",
+     "name": "AIR の対応 OS",
+     "default": "—",
+     "range": "Server 2012 R2／2016（プレビュー）、Server 2019 以降、Windows 10 1709（KB4493441）以降、1803（KB4493464）以降、Windows 11、Azure Stack HCI 23H2 以降",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-35",
+     "bold": false
+    },
+    {
+     "id": "AIR-004",
+     "name": "Server 2012 R2／2016 での AIR",
+     "default": "—",
+     "range": "統合エージェントのインストールが必要",
+     "unit": "—",
+     "scope": "サーバー",
+     "src": "S-35",
+     "bold": false
+    },
+    {
+     "id": "AIR-005",
+     "name": "調査範囲の自動拡大と承認閾値",
+     "default": "—",
+     "range": "同一エンティティで 10 台以上 のデバイスが見つかると、拡大アクションに 承認が必要 になる",
+     "unit": "台",
+     "scope": "テナント",
+     "src": "S-35",
+     "bold": true
+    },
+    {
+     "id": "AIR-006",
+     "name": "判定（verdict）の種類",
+     "default": "—",
+     "range": "悪意あり（Malicious）／疑わしい（Suspicious）／脅威は見つからない（No threats found）",
+     "unit": "—",
+     "scope": "テナント",
+     "src": "S-35",
+     "bold": false
+    },
+    {
+     "id": "AIR-007",
+     "name": "自動化レベル：完全",
+     "default": "—",
+     "range": "悪意あると判断されたエンティティを自動修復。 2020-08-16 以降に作成されデバイスグループ未定義のテナントでは既定 。Defender for Business でも既定",
+     "unit": "—",
+     "scope": "デバイスグループ",
+     "src": "S-36",
+     "bold": true
+    },
+    {
+     "id": "AIR-008",
+     "name": "自動化レベル：半自動（すべてのフォルダー）",
+     "default": "—",
+     "range": "すべてのファイルの修復に承認が必要。 2020-08-16 より前に作成されデバイスグループ未定義のテナントでは既定",
+     "unit": "—",
+     "scope": "デバイスグループ",
+     "src": "S-36",
+     "bold": true
+    },
+    {
+     "id": "AIR-009",
+     "name": "保留中アクションのタイムアウト",
+     "default": "—",
+     "range": "7 日 。タイムアウトは 拒否と同じ挙動 になる",
+     "unit": "日",
+     "scope": "テナント",
+     "src": "S-36",
+     "bold": true
+    },
+    {
+     "id": "AIR-010",
+     "name": "自動化レベル：半自動（コアフォルダー）",
+     "default": "—",
+     "range": "OS ディレクトリ（\\windows\\* 等）のファイルの修復に承認が必要。それ以外は自動実行",
+     "unit": "—",
+     "scope": "デバイスグループ",
+     "src": "S-36",
+     "bold": false
+    },
+    {
+     "id": "AIR-011",
+     "name": "自動化レベル：半自動（一時フォルダー以外）",
+     "default": "—",
+     "range": "一時フォルダー（\\users\\*\\appdata\\local\\temp\\*、\\windows\\temp\\*、\\users\\*\\downloads\\*、\\program files\\ 等）以外の修復に承認が必要",
+     "unit": "—",
+     "scope": "デバイスグループ",
+     "src": "S-36",
+     "bold": false
+    },
+    {
+     "id": "AIR-012",
+     "name": "自動化レベル：自動応答なし",
+     "default": "—",
+     "range": "自動調査を実行しない。 公式は推奨しない （セキュリティ態勢を下げるため）",
+     "unit": "—",
+     "scope": "デバイスグループ",
+     "src": "S-36",
+     "bold": true
+    },
+    {
+     "id": "AIR-013",
+     "name": "完全自動化の効果（公式データ）",
+     "default": "—",
+     "range": "低い自動化レベルの顧客より 高信頼度のマルウェアサンプルの除去が 40% 多かった",
+     "unit": "%",
+     "scope": "テナント",
+     "src": "S-36",
+     "bold": true
+    },
+    {
+     "id": "AIR-014",
+     "name": "既存設定の扱い",
+     "default": "—",
+     "range": "自動化レベルを設定済みのデバイスグループは、新しい既定設定によって変更されない",
+     "unit": "—",
+     "scope": "デバイスグループ",
+     "src": "S-36",
+     "bold": true
+    }
+   ]
+  },
+  {
+   "code": "RSP",
+   "name": "応答アクション・ライブ応答",
+   "rows": [
+    {
+     "id": "RSP-001",
+     "name": "デバイスの応答アクション一覧",
+     "default": "—",
+     "range": "タグの管理、自動調査の開始、ライブ応答セッション、調査パッケージの収集、ウイルス対策スキャン、アプリ実行の制限、デバイスの分離、デバイスの封じ込め、脅威エキスパートへの相談、アクションセンター",
+     "unit": "—",
+     "scope": "デバイス",
+     "src": "S-37",
+     "bold": false
+    },
+    {
+     "id": "RSP-002",
+     "name": "Defender for Business の制約",
+     "default": "—",
+     "range": "「ファイルの停止と検疫」は現時点で含まれない",
+     "unit": "—",
+     "scope": "テナント",
+     "src": "S-37",
+     "bold": true
+    },
+    {
+     "id": "RSP-003",
+     "name": "調査パッケージの内容（Windows）",
+     "default": "—",
+     "range": "Autoruns、インストール済みプログラム、ネットワーク接続、Prefetch、プロセス、スケジュールタスク、セキュリティイベントログ、サービス、SMB セッション、システム情報、Temp ディレクトリ、ユーザーとグループ、WdSupportLogs、CollectionSummaryReport.xls",
+     "unit": "—",
+     "scope": "デバイス",
+     "src": "S-37",
+     "bold": false
+    },
+    {
+     "id": "RSP-004",
+     "name": "pfirewall.log の前提",
+     "default": "—",
+     "range": "%windir%\\system32\\logfiles\\firewall\\pfirewall.log に存在すること",
+     "unit": "—",
+     "scope": "デバイス",
+     "src": "S-37",
+     "bold": false
+    },
+    {
+     "id": "RSP-005",
+     "name": "WdSupportLogs が作成される条件",
+     "default": "—",
+     "range": "Windows 10 1709 以降かつ 2020-02 の更新ロールアップ適用済み",
+     "unit": "—",
+     "scope": "デバイス",
+     "src": "S-37",
+     "bold": false
+    },
+    {
+     "id": "RSP-006",
+     "name": "調査パッケージ収集が失敗する条件",
+     "default": "—",
+     "range": "バッテリー残量が少ない、または従量制課金接続",
+     "unit": "—",
+     "scope": "デバイス",
+     "src": "S-37",
+     "bold": true
+    },
+    {
+     "id": "RSP-007",
+     "name": "リモート AV スキャンの macOS／Linux 最小バージョン",
+     "default": "—",
+     "range": "クライアント 101.98.84 以降",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-37",
+     "bold": false
+    },
+    {
+     "id": "RSP-008",
+     "name": "応答アクションからのスキャン時の CPU 上限",
+     "default": "50",
+     "range": "ScanAvgCPULoadFactor が適用され、未構成なら既定の 50%",
+     "unit": "%",
+     "scope": "デバイス",
+     "src": "S-37",
+     "bold": false
+    },
+    {
+     "id": "RSP-009",
+     "name": "アプリ実行の制限：対応 OS",
+     "default": "—",
+     "range": "Windows 10 1709 以降、Windows 11、Windows Server 2019 以降",
+     "unit": "—",
+     "scope": "デバイス",
+     "src": "S-37",
+     "bold": false
+    },
+    {
+     "id": "RSP-010",
+     "name": "アプリ実行の制限：動作",
+     "default": "—",
+     "range": "Microsoft 発行の証明書で署名されたファイルのみ実行を許可する コード整合性ポリシーを適用。組織が Defender AV を使用していることが条件",
+     "unit": "—",
+     "scope": "デバイス",
+     "src": "S-37",
+     "bold": true
+    },
+    {
+     "id": "RSP-011",
+     "name": "アプリ制限の通知",
+     "default": "—",
+     "range": "Windows Server 2016／2012 R2 では通知が表示されない",
+     "unit": "—",
+     "scope": "デバイス",
+     "src": "S-37",
+     "bold": true
+    },
+    {
+     "id": "RSP-012",
+     "name": "完全分離の対応 OS",
+     "default": "—",
+     "range": "Windows 11、Windows 10 1703 以降、Windows Server 2012 R2 以降、Azure Stack HCI 23H2 以降",
+     "unit": "—",
+     "scope": "デバイス",
+     "src": "S-37",
+     "bold": false
+    },
+    {
+     "id": "RSP-013",
+     "name": "選択的分離の対応 OS",
+     "default": "—",
+     "range": "Windows 11、Windows 10 1703 以降、Server 2012 R2 以降、Azure Stack HCI 23H2 以降、 および macOS",
+     "unit": "—",
+     "scope": "デバイス",
+     "src": "S-37",
+     "bold": true
+    },
+    {
+     "id": "RSP-014",
+     "name": "デバイス分離の自動解除",
+     "default": "—",
+     "range": "7 日後に自動的に解除される",
+     "unit": "日",
+     "scope": "デバイス",
+     "src": "S-37",
+     "bold": true
+    },
+    {
+     "id": "RSP-015",
+     "name": "オフライン時の分離再試行",
+     "default": "—",
+     "range": "最大 3 日間 再試行。その間に再接続しなければ再発行が必要",
+     "unit": "日",
+     "scope": "デバイス",
+     "src": "S-37",
+     "bold": true
+    },
+    {
+     "id": "RSP-016",
+     "name": "分離に必要なロール",
+     "default": "—",
+     "range": "最低限「Active remediation actions」と、デバイスグループ設定に基づくアクセス権",
+     "unit": "—",
+     "scope": "テナント",
+     "src": "S-37",
+     "bold": false
+    },
+    {
+     "id": "RSP-017",
+     "name": "Web プロキシ環境での分離",
+     "default": "—",
+     "range": "デバイスが分離から復帰できない場合がある 。選択的分離の使用が推奨（除外設定は不要）",
+     "unit": "—",
+     "scope": "デバイス",
+     "src": "S-37",
+     "bold": true
+    },
+    {
+     "id": "RSP-018",
+     "name": "フル VPN トンネル環境での分離",
+     "default": "—",
+     "range": "分離後に MDE クラウドサービスへ到達できない 。スプリットトンネル VPN が推奨",
+     "unit": "—",
+     "scope": "デバイス",
+     "src": "S-37",
+     "bold": true
+    },
+    {
+     "id": "RSP-019",
+     "name": "macOS／Linux 分離での除外",
+     "default": "—",
+     "range": "非サポート メール・メッセージングアプリ等の除外はできない",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-37",
+     "bold": false
+    },
+    {
+     "id": "RSP-020",
+     "name": "Linux で分離が解除される操作",
+     "default": "—",
+     "range": "管理者が iptable ルールを変更・追加すると分離から外れる",
+     "unit": "—",
+     "scope": "サーバー",
+     "src": "S-37",
+     "bold": true
+    },
+    {
+     "id": "RSP-021",
+     "name": "Hyper-V ホストの分離",
+     "default": "—",
+     "range": "すべての子仮想マシンのネットワークトラフィックがブロックされる",
+     "unit": "—",
+     "scope": "サーバー",
+     "src": "S-37",
+     "bold": true
+    },
+    {
+     "id": "RSP-022",
+     "name": "強制解除スクリプトの有効期限",
+     "default": "—",
+     "range": "3 日 。当該デバイス専用",
+     "unit": "日",
+     "scope": "デバイス",
+     "src": "S-37",
+     "bold": true
+    },
+    {
+     "id": "RSP-023",
+     "name": "強制解除の対応 OS",
+     "default": "—",
+     "range": "Windows 10 21H2／22H2（KB5023773）、Windows 11 21H2（KB5023774）、22H2（KB5023778）",
+     "unit": "—",
+     "scope": "デバイス",
+     "src": "S-37",
+     "bold": false
+    },
+    {
+     "id": "RSP-024",
+     "name": "分離通知の表示範囲",
+     "default": "—",
+     "range": "Windows 以外のプラットフォームでは表示されない",
+     "unit": "—",
+     "scope": "デバイス",
+     "src": "S-37",
+     "bold": true
+    },
+    {
+     "id": "RSP-025",
+     "name": "自動デバイス分離（プレビュー）の対象",
+     "default": "—",
+     "range": "エンドユーザーのワークステーションのみ （オンボード済み・MDE 管理下）。時間制限付きで自動的に取り消される",
+     "unit": "—",
+     "scope": "デバイス",
+     "src": "S-37",
+     "bold": true
+    },
+    {
+     "id": "RSP-026",
+     "name": "分離除外ルールと自動攻撃中断",
+     "default": "—",
+     "range": "分離の除外ルールが定義されている場合、自動攻撃中断は既定で選択的分離を使用する",
+     "unit": "—",
+     "scope": "テナント",
+     "src": "S-37",
+     "bold": true
+    },
+    {
+     "id": "RSP-027",
+     "name": "封じ込めの対応 OS",
+     "default": "—",
+     "range": "オンボード済みの Windows 10 および Windows Server 2019 以降（IP 封じ込めは Windows 10／11、Server 2012 R2／2016 でも対応）",
+     "unit": "—",
+     "scope": "デバイス",
+     "src": "S-37",
+     "bold": false
+    },
+    {
+     "id": "RSP-028",
+     "name": "同時封じ込めの推奨上限",
+     "default": "—",
+     "range": "100 台 （超過するとオンボード済みデバイスの性能問題を招きうる）",
+     "unit": "台",
+     "scope": "テナント",
+     "src": "S-37",
+     "bold": true
+    },
+    {
+     "id": "RSP-029",
+     "name": "封じ込め情報の伝播時間",
+     "default": "—",
+     "range": "最大 5 分 （IP 変更時の新 IP ブロック・旧 IP 解除も同様）",
+     "unit": "分",
+     "scope": "テナント",
+     "src": "S-37",
+     "bold": true
+    },
+    {
+     "id": "RSP-030",
+     "name": "封じ込めが機能しない場合の確認点",
+     "default": "—",
+     "range": "オンボード済みデバイスで Base Filtering Engine（BFE）サービス が有効か",
+     "unit": "—",
+     "scope": "デバイス",
+     "src": "S-37",
+     "bold": true
+    },
+    {
+     "id": "RSP-031",
+     "name": "重要資産の封じ込め対象",
+     "default": "—",
+     "range": "ドメインコントローラー、DNS サーバー、DHCP サーバー等。 特定のポートと通信方向だけをブロックする",
+     "unit": "—",
+     "scope": "テナント",
+     "src": "S-37",
+     "bold": true
+    },
+    {
+     "id": "RSP-032",
+     "name": "選択的応答アクション：制限できる能力",
+     "default": "—",
+     "range": "基本応答（AV スキャン、ファイル収集、調査パッケージ）／高度な応答（分離、アプリ制限、修復の要求）／ライブ応答／デバイス保護（AIR）",
+     "unit": "—",
+     "scope": "デバイス",
+     "src": "S-38",
+     "bold": false
+    },
+    {
+     "id": "RSP-033",
+     "name": "選択的応答アクション：必要な Sense バージョン",
+     "default": "—",
+     "range": "10.8798 以降 ＋OS 別 KB（Server 2025＝KB5063878、2022＝KB5063880、2019＝KB5063877、Win10 22H2＝KB5062649、Win11 23H2＝KB5062663、24H2＝KB5062660、25H2＝全ビルド）",
+     "unit": "—",
+     "scope": "デバイス",
+     "src": "S-38",
+     "bold": true
+    },
+    {
+     "id": "RSP-034",
+     "name": "選択的応答アクション：有効化",
+     "default": "—",
+     "range": "高度な機能の「オンボーディング中の制限付きセキュリティ操作を許可する」をオンにする",
+     "unit": "—",
+     "scope": "テナント",
+     "src": "S-38",
+     "bold": false
+    },
+    {
+     "id": "RSP-035",
+     "name": "制限付きモードのスクリプト実行",
+     "default": "—",
+     "range": "不可 ライブ応答を許可していてもスクリプト実行は設計上無効 。「すべて許可した制限付きモード」は「完全機能」と同等ではない",
+     "unit": "—",
+     "scope": "デバイス",
+     "src": "S-38",
+     "bold": true
+    },
+    {
+     "id": "RSP-036",
+     "name": "制限付きモードの設定変更",
+     "default": "—",
+     "range": "変更不可 オフボードして新しいパッケージで再オンボードする（ デバイス ID と履歴データは保持される ）",
+     "unit": "—",
+     "scope": "デバイス",
+     "src": "S-38",
+     "bold": true
+    },
+    {
+     "id": "RSP-037",
+     "name": "制限付きモードの確認方法",
+     "default": "—",
+     "range": "デバイスインベントリの「セキュリティ操作」（Full／Restricted）、デバイスページのタグ、高度な捜索の RestrictedDeviceSecurityOperations",
+     "unit": "—",
+     "scope": "テナント",
+     "src": "S-38",
+     "bold": false
+    },
+    {
+     "id": "RSP-038",
+     "name": "制限付きモードと検出機能",
+     "default": "—",
+     "range": "検出・アラート・センサーカバレッジには影響しない 。パブリック API 経由でも制限された操作はブロックされる",
+     "unit": "—",
+     "scope": "デバイス",
+     "src": "S-38",
+     "bold": true
+    },
+    {
+     "id": "RSP-039",
+     "name": "ライブ応答の対応 OS（Windows）",
+     "default": "—",
+     "range": "Windows 11、Windows 10 1909 以降（1903＝KB4515384、1809＝KB4537818、1803＝KB4537795、1709＝KB4537816）、Server 2022 以降、Server 2019、Server 2016／2012 R2（統合エージェント、KB5005292 推奨）、Azure Stack HCI 23H2 以降",
+     "unit": "—",
+     "scope": "デバイス",
+     "src": "S-39",
+     "bold": false
+    },
+    {
+     "id": "RSP-040",
+     "name": "ライブ応答の最小バージョン（macOS／Linux）",
+     "default": "—",
+     "range": "macOS 101.43.84 以降（Intel／ARM）／Linux 101.45.13 以降",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-39",
+     "bold": false
+    },
+    {
+     "id": "RSP-041",
+     "name": "ダウンレベルサーバーでのライブ応答の制約",
+     "default": "—",
+     "range": "静的プロキシ＋合理化接続でオンボードしたオフラインのダウンレベルサーバーでは期待どおり動作しない 。システムプロキシが推奨",
+     "unit": "—",
+     "scope": "サーバー",
+     "src": "S-39",
+     "bold": true
+    },
+    {
+     "id": "RSP-042",
+     "name": "ライブ応答の有効化権限",
+     "default": "—",
+     "range": "「ポータル設定の管理」権限（管理者を含む）",
+     "unit": "—",
+     "scope": "テナント",
+     "src": "S-39",
+     "bold": false
+    },
+    {
+     "id": "RSP-043",
+     "name": "署名検証の適用範囲",
+     "default": "—",
+     "range": "PowerShell スクリプトにのみ適用される",
+     "unit": "—",
+     "scope": "テナント",
+     "src": "S-39",
+     "bold": true
+    },
+    {
+     "id": "RSP-044",
+     "name": "ライブラリへのアップロード権限",
+     "default": "—",
+     "range": "ライブ応答セッションからのアップロードは 「セキュリティ設定の管理」権限が必要 （ライブラリ管理ページからは不要）",
+     "unit": "—",
+     "scope": "テナント",
+     "src": "S-39",
+     "bold": true
+    },
+    {
+     "id": "RSP-045",
+     "name": "同時ライブ応答セッション（テナント）",
+     "default": "—",
+     "range": "50 セッション",
+     "unit": "件",
+     "scope": "テナント",
+     "src": "S-39",
+     "bold": true
+    },
+    {
+     "id": "RSP-046",
+     "name": "1 ユーザーあたりの同時セッション",
+     "default": "—",
+     "range": "5 セッション",
+     "unit": "件",
+     "scope": "ユーザー",
+     "src": "S-39",
+     "bold": true
+    },
+    {
+     "id": "RSP-047",
+     "name": "1 デバイスあたりのセッション",
+     "default": "—",
+     "range": "同時に 1 セッションのみ",
+     "unit": "件",
+     "scope": "デバイス",
+     "src": "S-39",
+     "bold": true
+    },
+    {
+     "id": "RSP-048",
+     "name": "セッションの非アクティブタイムアウト",
+     "default": "—",
+     "range": "30 分",
+     "unit": "分",
+     "scope": "セッション",
+     "src": "S-39",
+     "bold": true
+    },
+    {
+     "id": "RSP-049",
+     "name": "個別コマンドの時間制限",
+     "default": "—",
+     "range": "10 分 （ getfile 、 findfile 、 run は 30 分 ）",
+     "unit": "分",
+     "scope": "セッション",
+     "src": "S-39",
+     "bold": true
+    },
+    {
+     "id": "RSP-050",
+     "name": "getfile のファイルサイズ上限",
+     "default": "—",
+     "range": "3 GB",
+     "unit": "GB",
+     "scope": "セッション",
+     "src": "S-39",
+     "bold": true
+    },
+    {
+     "id": "RSP-051",
+     "name": "fileinfo の上限",
+     "default": "—",
+     "range": "30 GB",
+     "unit": "GB",
+     "scope": "セッション",
+     "src": "S-39",
+     "bold": true
+    },
+    {
+     "id": "RSP-052",
+     "name": "ライブラリの上限",
+     "default": "—",
+     "range": "250 MB （ 米国政府クラウドでは既定 5 MB 。引き上げはサポートチケット）",
+     "unit": "MB",
+     "scope": "テナント",
+     "src": "S-39",
+     "bold": true
+    },
+    {
+     "id": "RSP-053",
+     "name": "putfile のファイルサイズ上限",
+     "default": "—",
+     "range": "Windows： 300 MB ／その他プラットフォーム： 10 MB",
+     "unit": "MB",
+     "scope": "セッション",
+     "src": "S-39",
+     "bold": true
+    },
+    {
+     "id": "RSP-054",
+     "name": "putfile で配置したファイルの扱い",
+     "default": "—",
+     "range": "作業フォルダーに保存され、 既定ではデバイスの再起動時に削除される",
+     "unit": "—",
+     "scope": "デバイス",
+     "src": "S-39",
+     "bold": true
+    },
+    {
+     "id": "RSP-055",
+     "name": "低帯域環境での getfile",
+     "default": "—",
+     "range": "サイズ上限内でもタイムアウトしうる。 大きなファイルは分割してダウンロードすることが推奨",
+     "unit": "—",
+     "scope": "セッション",
+     "src": "S-39",
+     "bold": true
+    },
+    {
+     "id": "RSP-056",
+     "name": "CTRL + C の効果",
+     "default": "—",
+     "range": "ポータル上のコマンドをキャンセルするだけで、エージェント側の処理は止まらない （remediate 等は継続しうる）",
+     "unit": "—",
+     "scope": "セッション",
+     "src": "S-39",
+     "bold": true
+    },
+    {
+     "id": "RSP-057",
+     "name": "ライブラリのファイル名文字",
+     "default": "—",
+     "range": "英数字と - 、 _ 、 . のみ",
+     "unit": "—",
+     "scope": "テナント",
+     "src": "S-39",
+     "bold": false
+    },
+    {
+     "id": "RSP-058",
+     "name": "デバイスページからのライブ応答と API",
+     "default": "—",
+     "range": "MachineActions API では参照できない",
+     "unit": "—",
+     "scope": "テナント",
+     "src": "S-39",
+     "bold": true
+    },
+    {
+     "id": "RSP-059",
+     "name": "ライブ応答の基本コマンド",
+     "default": "—",
+     "range": "cd、cls、connect、connections、dir、drivers、fg、fileinfo、findfile、getfile、help、jobs、persistence、processes、registry、scheduledtasks、services、startupfolders、status、trace（ 20 種 ）",
+     "unit": "件",
+     "scope": "セッション",
+     "src": "S-39",
+     "bold": true
+    },
+    {
+     "id": "RSP-060",
+     "name": "Windows 専用の基本コマンド",
+     "default": "—",
+     "range": "connections、drivers、persistence、registry、scheduledtasks、services、startupfolders",
+     "unit": "—",
+     "scope": "セッション",
+     "src": "S-39",
+     "bold": false
+    },
+    {
+     "id": "RSP-061",
+     "name": "ライブ応答の高度なコマンド",
+     "default": "—",
+     "range": "analyze、collect、isolate、release、run、library、putfile、remediate、scan、undo（ 10 種 ）",
+     "unit": "件",
+     "scope": "セッション",
+     "src": "S-39",
+     "bold": true
+    },
+    {
+     "id": "RSP-062",
+     "name": "プラットフォーム別の高度コマンド",
+     "default": "—",
+     "range": "analyze／undo は Windows のみ、collect／scan は macOS・Linux のみ、isolate／release は macOS のみ、run／library／putfile／remediate は全プラットフォーム",
+     "unit": "—",
+     "scope": "セッション",
+     "src": "S-39",
+     "bold": false
+    },
+    {
+     "id": "RSP-063",
+     "name": "出力形式",
+     "default": "—",
+     "range": "-output json ／ -output table （表形式はスペースの都合で表示フィールドが少ない）。ファイルへのパイプも可能",
+     "unit": "—",
+     "scope": "セッション",
+     "src": "S-39",
+     "bold": false
+    }
+   ]
+  },
+  {
+   "code": "AHT",
+   "name": "高度な捜索・カスタム検出",
+   "rows": [
+    {
+     "id": "AHT-001",
+     "name": "日付範囲（クエリ可能期間）",
+     "default": "30 日",
+     "range": "ネイティブ Defender XDR データは 30 日 。Sentinel テーブルは構成済み Analytics 階層の保持期間に依存",
+     "unit": "日",
+     "scope": "テナント",
+     "src": "S-40",
+     "bold": true
+    },
+    {
+     "id": "AHT-002",
+     "name": "結果セットの最大行数",
+     "default": "—",
+     "range": "100,000 行",
+     "unit": "行",
+     "scope": "クエリ",
+     "src": "S-40",
+     "bold": true
+    },
+    {
+     "id": "AHT-003",
+     "name": "クエリのタイムアウト",
+     "default": "—",
+     "range": "10 分",
+     "unit": "分",
+     "scope": "クエリ",
+     "src": "S-40",
+     "bold": true
+    },
+    {
+     "id": "AHT-004",
+     "name": "CPU リソースクォータ",
+     "default": "テナントサイズに基づく",
+     "range": "15 分サイクル で更新。 10% 超で警告、100% でクエリがブロックされ次のサイクルまで解除されない",
+     "unit": "%",
+     "scope": "テナント",
+     "src": "S-40",
+     "bold": true
+    },
+    {
+     "id": "AHT-005",
+     "name": "結果サイズの上限",
+     "default": "—",
+     "range": "64 MB 。列数・データ型・フィールド長も影響する",
+     "unit": "MB",
+     "scope": "クエリ",
+     "src": "S-40",
+     "bold": true
+    },
+    {
+     "id": "AHT-006",
+     "name": "クォータの適用単位",
+     "default": "—",
+     "range": "手動実行のクエリとカスタム検出ルールによる実行に個別に適用される",
+     "unit": "—",
+     "scope": "テナント",
+     "src": "S-40",
+     "bold": true
+    },
+    {
+     "id": "AHT-007",
+     "name": "API 経由の高度な捜索",
+     "default": "—",
+     "range": "別のクォータとパラメーターが適用される",
+     "unit": "—",
+     "scope": "テナント",
+     "src": "S-40",
+     "bold": true
+    },
+    {
+     "id": "AHT-008",
+     "name": "タイムゾーン",
+     "default": "UTC",
+     "range": "クエリは UTC で記述し、結果は設定したタイムゾーンへ変換して表示される",
+     "unit": "—",
+     "scope": "テナント",
+     "src": "S-40",
+     "bold": false
+    },
+    {
+     "id": "AHT-009",
+     "name": "Sentinel データレイクのデータ",
+     "default": "—",
+     "range": "高度な捜索からは参照できない （データレイク探索を使用する）",
+     "unit": "—",
+     "scope": "テナント",
+     "src": "S-40",
+     "bold": true
+    },
+    {
+     "id": "AHT-010",
+     "name": "クエリリソースレポートの対象期間",
+     "default": "—",
+     "range": "過去 30 日 。既定表示は過去 1 日、リソース使用量順",
+     "unit": "日",
+     "scope": "テナント",
+     "src": "S-41",
+     "bold": true
+    },
+    {
+     "id": "AHT-011",
+     "name": "クエリリソースレポートの可視範囲",
+     "default": "—",
+     "range": "全ユーザー・全インターフェイスを見られるのは Entra の Security Reader 以上 。それ以外は自分のクエリとカスタム検出のみ",
+     "unit": "—",
+     "scope": "テナント",
+     "src": "S-41",
+     "bold": true
+    },
+    {
+     "id": "AHT-012",
+     "name": "リソース使用量の表示",
+     "default": "—",
+     "range": "Low／Medium／High の 3 段階。状態は完了／失敗／スロットル",
+     "unit": "—",
+     "scope": "テナント",
+     "src": "S-41",
+     "bold": false
+    },
+    {
+     "id": "AHT-013",
+     "name": "カスタム検出の管理権限",
+     "default": "—",
+     "range": "「セキュリティ設定（管理）」、Entra のセキュリティ管理者、またはセキュリティオペレーター（ RBAC がオフの場合のみ。オンなら MDE の「セキュリティ設定の管理」が別途必要 ）",
+     "unit": "—",
+     "scope": "テナント",
+     "src": "S-42",
+     "bold": true
+    },
+    {
+     "id": "AHT-014",
+     "name": "Sentinel データ対象時の権限",
+     "default": "—",
+     "range": "Microsoft Sentinel 共同作成者以上",
+     "unit": "—",
+     "scope": "テナント",
+     "src": "S-42",
+     "bold": false
+    },
+    {
+     "id": "AHT-015",
+     "name": "スコープとユーザー権限",
+     "default": "—",
+     "range": "スコープ内のデバイスに対する権限がなければルールを作成・編集できない",
+     "unit": "—",
+     "scope": "テナント",
+     "src": "S-42",
+     "bold": true
+    },
+    {
+     "id": "AHT-016",
+     "name": "1 回の実行あたりのアラート上限",
+     "default": "—",
+     "range": "150 アラート",
+     "unit": "件",
+     "scope": "ルール",
+     "src": "S-42",
+     "bold": true
+    },
+    {
+     "id": "AHT-017",
+     "name": "実行頻度の選択肢",
+     "default": "—",
+     "range": "24 時間ごと／12 時間ごと／3 時間ごと／1 時間ごと／継続的（NRT）／カスタム（Sentinel データのみ）",
+     "unit": "—",
+     "scope": "ルール",
+     "src": "S-42",
+     "bold": false
+    },
+    {
+     "id": "AHT-018",
+     "name": "ルックバック（Defender XDR データ）",
+     "default": "—",
+     "range": "24 時間ごと＝ 30 日 、12 時間ごと＝ 48 時間 、3 時間ごと＝ 12 時間 、1 時間ごと＝ 4 時間",
+     "unit": "—",
+     "scope": "ルール",
+     "src": "S-42",
+     "bold": true
+    },
+    {
+     "id": "AHT-019",
+     "name": "カスタム頻度の範囲（Sentinel データのみ）",
+     "default": "—",
+     "range": "5 分〜14 日",
+     "unit": "—",
+     "scope": "ルール",
+     "src": "S-42",
+     "bold": true
+    },
+    {
+     "id": "AHT-020",
+     "name": "Sentinel データのみ対象時のルックバック",
+     "default": "—",
+     "range": "1 時間より高頻度＝ 48 時間未満 、1 日より高頻度＝ 最大 14 日 、1 日以下＝ 最大 30 日",
+     "unit": "—",
+     "scope": "ルール",
+     "src": "S-42",
+     "bold": true
+    },
+    {
+     "id": "AHT-021",
+     "name": "新規ルール保存時の初回実行範囲",
+     "default": "—",
+     "range": "過去 30 日 分のデータ",
+     "unit": "日",
+     "scope": "ルール",
+     "src": "S-42",
+     "bold": true
+    },
+    {
+     "id": "AHT-022",
+     "name": "継続的（NRT）で実行できるクエリの条件",
+     "default": "—",
+     "range": "参照テーブルが 1 つ、サポートされる KQL 機能のみ、 join／union／externaldata を使用しない 、コメント行を含まない",
+     "unit": "—",
+     "scope": "ルール",
+     "src": "S-42",
+     "bold": true
+    },
+    {
+     "id": "AHT-023",
+     "name": "NRT 対応列の制約",
+     "default": "—",
+     "range": "一般提供済みの列のみが対応する",
+     "unit": "—",
+     "scope": "ルール",
+     "src": "S-42",
+     "bold": true
+    },
+    {
+     "id": "AHT-024",
+     "name": "動的タイトル・説明で参照できる列数",
+     "default": "—",
+     "range": "各フィールドで最大 3 列",
+     "unit": "列",
+     "scope": "ルール",
+     "src": "S-42",
+     "bold": true
+    },
+    {
+     "id": "AHT-025",
+     "name": "カスタム詳細のキー・値の組数",
+     "default": "—",
+     "range": "1 ルールあたり最大 20 組",
+     "unit": "組",
+     "scope": "ルール",
+     "src": "S-42",
+     "bold": true
+    },
+    {
+     "id": "AHT-026",
+     "name": "カスタム詳細の合計サイズ",
+     "default": "—",
+     "range": "1 アラートあたり 4 KB 。超過すると カスタム詳細の配列全体がアラートから削除される",
+     "unit": "KB",
+     "scope": "アラート",
+     "src": "S-42",
+     "bold": true
+    }
+   ]
+  },
+  {
+   "code": "IOC",
+   "name": "インジケーター",
+   "rows": [
+    {
+     "id": "IOC-001",
+     "name": "テナントあたりのインジケーター上限",
+     "default": "—",
+     "range": "15,000 件。引き上げはサポートされない",
+     "unit": "件",
+     "scope": "テナント",
+     "src": "S-43",
+     "bold": true
+    },
+    {
+     "id": "IOC-002",
+     "name": "ファイルインジケーターのアクション",
+     "default": "—",
+     "range": "Allow／Audit／Warn／Block execution／Block and remediate",
+     "unit": "—",
+     "scope": "テナント",
+     "src": "S-43",
+     "bold": false
+    },
+    {
+     "id": "IOC-003",
+     "name": "IP・URL／ドメインのアクション",
+     "default": "—",
+     "range": "Allow／Audit／Warn／Block execution（ Block and remediate は非サポート ）",
+     "unit": "—",
+     "scope": "テナント",
+     "src": "S-43／S-44",
+     "bold": true
+    },
+    {
+     "id": "IOC-004",
+     "name": "証明書インジケーターのアクション",
+     "default": "—",
+     "range": "Allow／Block and remediate。形式は .CER または .PEM",
+     "unit": "—",
+     "scope": "テナント",
+     "src": "S-43",
+     "bold": false
+    },
+    {
+     "id": "IOC-005",
+     "name": "IPv4／IPv6 の記述",
+     "default": "—",
+     "range": "IPv4 はドット区切り 4 組、IPv6 は 8 セグメントすべて 。 ワイルドカード・レンジ・CIDR は非サポート",
+     "unit": "—",
+     "scope": "テナント",
+     "src": "S-43／S-44",
+     "bold": true
+    },
+    {
+     "id": "IOC-006",
+     "name": "ドメイン指定の一致範囲",
+     "default": "—",
+     "range": "contoso.com は sub.contoso.com や anything.sub.contoso.com にも一致する",
+     "unit": "—",
+     "scope": "テナント",
+     "src": "S-43",
+     "bold": false
+    },
+    {
+     "id": "IOC-007",
+     "name": "URL パス指定の一致範囲",
+     "default": "—",
+     "range": "HTTPS の URL パスは Microsoft Edge でのみ一致。HTTP の URL パスはどのブラウザーでも一致",
+     "unit": "—",
+     "scope": "テナント",
+     "src": "S-43",
+     "bold": true
+    },
+    {
+     "id": "IOC-008",
+     "name": "IoC をサポートする検出エンジン",
+     "default": "—",
+     "range": "MDE のクラウド検出エンジン、AIR エンジン、エンドポイント防止エンジン（Defender AV）",
+     "unit": "—",
+     "scope": "テナント",
+     "src": "S-43",
+     "bold": false
+    },
+    {
+     "id": "IOC-009",
+     "name": "パッシブモードでのインジケーター",
+     "default": "—",
+     "range": "非サポート",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-43",
+     "bold": false
+    },
+    {
+     "id": "IOC-010",
+     "name": "ファイル・証明書インジケーターと AV 除外",
+     "default": "—",
+     "range": "Defender AV に定義された除外をブロックしない",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-43",
+     "bold": true
+    },
+    {
+     "id": "IOC-011",
+     "name": "EnableFileHashComputation",
+     "default": "無効",
+     "range": "ファイルスキャン時にハッシュを計算し、信頼済みアプリに属するハッシュへの IoC 強制を可能にする。 グループポリシーで手動有効化。既定は無効",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-43",
+     "bold": true
+    },
+    {
+     "id": "IOC-012",
+     "name": "CSV インポートのバッチ上限",
+     "default": "—",
+     "range": "1 バッチあたり 500 インジケーター",
+     "unit": "件",
+     "scope": "テナント",
+     "src": "S-44",
+     "bold": true
+    },
+    {
+     "id": "IOC-013",
+     "name": "CSV の必須パラメーター",
+     "default": "—",
+     "range": "indicatorType、indicatorValue、action、title、description",
+     "unit": "—",
+     "scope": "テナント",
+     "src": "S-44",
+     "bold": false
+    },
+    {
+     "id": "IOC-014",
+     "name": "有効期限の書式",
+     "default": "—",
+     "range": "expirationTime＝YYYY-MM-DDTHH:MM:SS.0Z。 期限を過ぎるとインジケーターは削除される",
+     "unit": "—",
+     "scope": "テナント",
+     "src": "S-44",
+     "bold": true
+    },
+    {
+     "id": "IOC-015",
+     "name": "カテゴリ指定の記法",
+     "default": "—",
+     "range": "パスカルケース で記述し、Defender ポータルで利用可能なカテゴリのみ受け付けられる",
+     "unit": "—",
+     "scope": "テナント",
+     "src": "S-44",
+     "bold": true
+    },
+    {
+     "id": "IOC-016",
+     "name": "アラート生成の挙動",
+     "default": "—",
+     "range": "Block／Warn は 情報レベルの汎用アラートのみ （カスタムタイトル・重大度は発火しない）。Allow はアラートなし。Audit は指定した重大度で生成",
+     "unit": "—",
+     "scope": "テナント",
+     "src": "S-43",
+     "bold": true
+    }
+   ]
+  },
+  {
+   "code": "DVM",
+   "name": "脆弱性管理・デバイス検出",
+   "rows": [
+    {
+     "id": "DVM-001",
+     "name": "デバイス検出のモード",
+     "default": "標準スキャン",
+     "range": "標準スキャン（能動）／基本スキャン（受動）",
+     "unit": "—",
+     "scope": "テナント",
+     "src": "S-46",
+     "bold": false
+    },
+    {
+     "id": "DVM-002",
+     "name": "標準スキャンの頻度",
+     "default": "—",
+     "range": "デバイスの特性が変化したときにスキャン。 通常は 3 週間に 1 回以下",
+     "unit": "週",
+     "scope": "デバイス",
+     "src": "S-46",
+     "bold": true
+    },
+    {
+     "id": "DVM-003",
+     "name": "標準スキャンのトラフィック量",
+     "default": "—",
+     "range": "1 回の試行あたり最大 50 KB",
+     "unit": "KB",
+     "scope": "デバイス",
+     "src": "S-46",
+     "bold": true
+    },
+    {
+     "id": "DVM-004",
+     "name": "標準スキャンの実行ファイル",
+     "default": "—",
+     "range": "Microsoft 署名の PowerShell スクリプト（C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Downloads\\*.ps）",
+     "unit": "—",
+     "scope": "デバイス",
+     "src": "S-46",
+     "bold": false
+    },
+    {
+     "id": "DVM-005",
+     "name": "基本スキャンの実行バイナリ",
+     "default": "—",
+     "range": "SenseNDR.exe（受動収集。 スキャンによるネットワークトラフィックは発生しない ）",
+     "unit": "—",
+     "scope": "デバイス",
+     "src": "S-46",
+     "bold": true
+    },
+    {
+     "id": "DVM-006",
+     "name": "除外できるスキャン",
+     "default": "—",
+     "range": "標準（能動）スキャンのみ。受動検出は除外できない",
+     "unit": "—",
+     "scope": "テナント",
+     "src": "S-46",
+     "bold": true
+    },
+    {
+     "id": "DVM-007",
+     "name": "オンボード済みデバイスの扱い",
+     "default": "—",
+     "range": "能動スキャンの対象にならない （未管理・不明なデバイスのみ）",
+     "unit": "—",
+     "scope": "テナント",
+     "src": "S-46",
+     "bold": true
+    },
+    {
+     "id": "DVM-008",
+     "name": "デバイス検出の対応 OS",
+     "default": "—",
+     "range": "Windows 10 1809 以降、Windows 11、Windows Server 2019 以降、Azure Stack HCI 23H2 以降",
+     "unit": "—",
+     "scope": "デバイス",
+     "src": "S-46",
+     "bold": false
+    },
+    {
+     "id": "DVM-009",
+     "name": "基本スキャンのみ対応プロトコル",
+     "default": "—",
+     "range": "CDP、DHCPv6、IP ヘッダー、LLDP、MNDP、MSSQL、SSDP、TCP（SYN ヘッダー）、UDP ヘッダー",
+     "unit": "—",
+     "scope": "テナント",
+     "src": "S-46",
+     "bold": false
+    },
+    {
+     "id": "DVM-010",
+     "name": "標準スキャンのみ対応プロトコル",
+     "default": "—",
+     "range": "AFP、FTP、HTTP、HTTPS、ICMP、IphoneSync、IPP、LDAP、NBSS、PJL、RDP、RPC、SIP、SLP、SMB、SMTP、SNMP、SSH、Telnet、UPNP、VNC、WinRM",
+     "unit": "—",
+     "scope": "テナント",
+     "src": "S-46",
+     "bold": false
+    },
+    {
+     "id": "DVM-011",
+     "name": "両モードで対応するプロトコル",
+     "default": "—",
+     "range": "ARP、DHCP、LLMNR、mDNS、NBNS、WSD",
+     "unit": "—",
+     "scope": "テナント",
+     "src": "S-46",
+     "bold": false
+    },
+    {
+     "id": "DVM-012",
+     "name": "企業ネットワークの判定",
+     "default": "—",
+     "range": "大多数のデバイスが 同じネットワーク名・既定ゲートウェイ・DHCP サーバーアドレス に接続していると報告した場合",
+     "unit": "—",
+     "scope": "テナント",
+     "src": "S-46",
+     "bold": true
+    },
+    {
+     "id": "DVM-013",
+     "name": "企業ネットワーク外のデバイス",
+     "default": "—",
+     "range": "検出されずインベントリにも表示されない 。プライベートネットワークのデバイスも表示・能動スキャンの対象外",
+     "unit": "—",
+     "scope": "テナント",
+     "src": "S-46",
+     "bold": true
+    },
+    {
+     "id": "DVM-014",
+     "name": "認証済みネットワークスキャンのプロトコル",
+     "default": "—",
+     "range": "SNMP（読み取り専用） 。SNMPv2 と SNMPv3 に対応",
+     "unit": "—",
+     "scope": "テナント",
+     "src": "S-46",
+     "bold": true
+    },
+    {
+     "id": "DVM-015",
+     "name": "Windows 認証済みスキャンの非推奨化",
+     "default": "—",
+     "range": "2025-12-18 に非推奨。公式は「no longer supported」と記載",
+     "unit": "—",
+     "scope": "テナント",
+     "src": "S-46／S-45",
+     "bold": true
+    },
+    {
+     "id": "DVM-016",
+     "name": "IoT／OT デバイスの検出",
+     "default": "—",
+     "range": "Defender ポータルでの Defender for IoT のオンボードが必要",
+     "unit": "—",
+     "scope": "テナント",
+     "src": "S-46",
+     "bold": true
+    },
+    {
+     "id": "DVM-017",
+     "name": "IoT デバイスの脆弱性評価",
+     "default": "—",
+     "range": "Enterprise IoT Security ライセンス（M365 E5 経由またはスタンドアロン）が必要",
+     "unit": "—",
+     "scope": "テナント",
+     "src": "S-46",
+     "bold": false
+    },
+    {
+     "id": "DVM-018",
+     "name": "デバイス検出の設定場所",
+     "default": "—",
+     "range": "システム > 設定 > デバイス検出（検出モード、監視対象ネットワーク、除外、認証済みスキャン、Enterprise IoT）",
+     "unit": "—",
+     "scope": "テナント",
+     "src": "S-46",
+     "bold": false
+    },
+    {
+     "id": "DVM-019",
+     "name": "脆弱性管理の UI 配置",
+     "default": "—",
+     "range": "Defender ポータルの 「Exposure management」配下 へ移動",
+     "unit": "—",
+     "scope": "テナント",
+     "src": "S-45／S-61",
+     "bold": true
+    },
+    {
+     "id": "DVM-020",
+     "name": "スタンドアロン版での「脆弱なアプリのブロック」",
+     "default": "—",
+     "range": "Defender AV がアクティブモードで構成されている必要がある",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-45",
+     "bold": true
+    },
+    {
+     "id": "DVM-021",
+     "name": "Defender for Servers Plan 1／Plan 2 の DVM 機能差",
+     "default": "—",
+     "range": "Plan 1 はコア機能のみ。 プレミアム機能（ベースライン評価、脆弱アプリのブロック、ブラウザー拡張、証明書、ネットワーク共有分析、ハードウェア・ファームウェア）は Plan 2 のみ",
+     "unit": "—",
+     "scope": "サーバー",
+     "src": "S-45",
+     "bold": true
+    },
+    {
+     "id": "DVM-022",
+     "name": "政府クラウドで利用できない DVM 機能",
+     "default": "—",
+     "range": "不正確性の報告（Report inaccuracy）、CVE サポートの要求（Request CVE support）",
+     "unit": "—",
+     "scope": "テナント",
+     "src": "S-60",
+     "bold": true
+    }
+   ]
+  },
+  {
+   "code": "MGT",
+   "name": "構成管理・RBAC・API・政府クラウド",
+   "rows": [
+    {
+     "id": "MGT-001",
+     "name": "テナントあたりのデバイスグループ数",
+     "default": "—",
+     "range": "2,000 グループ",
+     "unit": "件",
+     "scope": "テナント",
+     "src": "S-47",
+     "bold": true
+    },
+    {
+     "id": "MGT-002",
+     "name": "デバイスグループの一致条件",
+     "default": "—",
+     "range": "デバイス名、ドメイン、タグ、OS プラットフォーム。 指定したすべての条件に一致するデバイス が対象",
+     "unit": "—",
+     "scope": "テナント",
+     "src": "S-47",
+     "bold": true
+    },
+    {
+     "id": "MGT-003",
+     "name": "条件あたりの値の行数",
+     "default": "—",
+     "range": "タグ・デバイス名・ドメインの各プロパティについて 最大 10 行 。同一条件種別の行間は OR",
+     "unit": "行",
+     "scope": "テナント",
+     "src": "S-47",
+     "bold": true
+    },
+    {
+     "id": "MGT-004",
+     "name": "グループのランクと一致",
+     "default": "—",
+     "range": "ランク 1 が最上位。 複数グループに一致するデバイスは最上位ランクのグループにのみ追加される",
+     "unit": "—",
+     "scope": "テナント",
+     "src": "S-47",
+     "bold": true
+    },
+    {
+     "id": "MGT-005",
+     "name": "Ungrouped devices（既定）グループ",
+     "default": "—",
+     "range": "ランク変更と削除はできない 。修復レベルとアクセス可能な Entra グループは変更できる",
+     "unit": "—",
+     "scope": "テナント",
+     "src": "S-47",
+     "bold": true
+    },
+    {
+     "id": "MGT-006",
+     "name": "デバイスグループの既定アクセス",
+     "default": "—",
+     "range": "Entra グループを割り当てない限り、ポータルにアクセスできるすべてのユーザーから参照できる",
+     "unit": "—",
+     "scope": "テナント",
+     "src": "S-47",
+     "bold": true
+    },
+    {
+     "id": "MGT-007",
+     "name": "プレビュー表示件数",
+     "default": "—",
+     "range": "最大 10 台",
+     "unit": "台",
+     "scope": "テナント",
+     "src": "S-47",
+     "bold": true
+    },
+    {
+     "id": "MGT-008",
+     "name": "グループ設定の反映時間",
+     "default": "—",
+     "range": "数分。 環境によっては数時間 （フィルター選択肢への反映など）",
+     "unit": "—",
+     "scope": "テナント",
+     "src": "S-47",
+     "bold": true
+    },
+    {
+     "id": "MGT-009",
+     "name": "グループ削除時の副作用",
+     "default": "—",
+     "range": "メール通知ルールから削除される。 そのグループが唯一の対象だった場合は通知ルール自体が削除される",
+     "unit": "—",
+     "scope": "テナント",
+     "src": "S-47",
+     "bold": true
+    },
+    {
+     "id": "MGT-010",
+     "name": "デバイスタグのレジストリパス",
+     "default": "—",
+     "range": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows Advanced Threat Protection\\DeviceTagging\\ の REG_SZ 値 Group",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-48",
+     "bold": false
+    },
+    {
+     "id": "MGT-011",
+     "name": "レジストリタグの最大長",
+     "default": "—",
+     "range": "200 文字",
+     "unit": "文字",
+     "scope": "端末",
+     "src": "S-48",
+     "bold": true
+    },
+    {
+     "id": "MGT-012",
+     "name": "レジストリタグの同期頻度",
+     "default": "—",
+     "range": "1 日 1 回 。即時反映にはデバイスの再起動が必要",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-48",
+     "bold": true
+    },
+    {
+     "id": "MGT-013",
+     "name": "タグ削除の方法",
+     "default": "—",
+     "range": "Group キー自体を削除するのではなく、値のデータをクリアする",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-48",
+     "bold": true
+    },
+    {
+     "id": "MGT-014",
+     "name": "動的タグの更新頻度",
+     "default": "—",
+     "range": "約 1 時間ごと",
+     "unit": "時間",
+     "scope": "テナント",
+     "src": "S-48",
+     "bold": true
+    },
+    {
+     "id": "MGT-015",
+     "name": "Intune カスタムプロファイルの OMA-URI",
+     "default": "—",
+     "range": "./Device/Vendor/MSFT/WindowsAdvancedThreatProtection/DeviceTagging/Group（データ型 String）",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-48",
+     "bold": false
+    },
+    {
+     "id": "MGT-016",
+     "name": "タグ名の制約",
+     "default": "—",
+     "range": "かっこやカンマを含むタグ名ではフィルターが機能しない場合がある 。既存タグ一覧にはポータルで作成したタグのみ表示される",
+     "unit": "—",
+     "scope": "テナント",
+     "src": "S-48",
+     "bold": true
+    },
+    {
+     "id": "MGT-017",
+     "name": "URBAC への移行",
+     "default": "—",
+     "range": "2025-02-16 以降、新規の MDE 顧客は URBAC のみ利用可能 。既存顧客は現行ロールを維持",
+     "unit": "—",
+     "scope": "テナント",
+     "src": "S-49",
+     "bold": true
+    },
+    {
+     "id": "MGT-018",
+     "name": "RBAC の権限オプション",
+     "default": "—",
+     "range": "データの表示／アクティブな修復アクション／セキュリティベースライン／アラートの調査／ポータルシステム設定の管理／セキュリティセンターのセキュリティ設定の管理／ライブ応答（基本・高度）",
+     "unit": "—",
+     "scope": "テナント",
+     "src": "S-49",
+     "bold": false
+    },
+    {
+     "id": "MGT-019",
+     "name": "「ポータルシステム設定の管理」の制約",
+     "default": "—",
+     "range": "MDE 管理者（既定）ロールでのみ利用できる",
+     "unit": "—",
+     "scope": "テナント",
+     "src": "S-49",
+     "bold": true
+    },
+    {
+     "id": "MGT-020",
+     "name": "「アラートの調査」で可能なダウンロード",
+     "default": "—",
+     "range": "ポータブル実行可能（PE）ファイルのみ",
+     "unit": "—",
+     "scope": "テナント",
+     "src": "S-49",
+     "bold": true
+    },
+    {
+     "id": "MGT-021",
+     "name": "ロールの割り当て先",
+     "default": "—",
+     "range": "Entra のセキュリティグループ。 ロール作成後にデバイスグループを作成し、ロールへ割り当ててアクセスを付与する",
+     "unit": "—",
+     "scope": "テナント",
+     "src": "S-49",
+     "bold": true
+    },
+    {
+     "id": "MGT-022",
+     "name": "セキュリティ設定管理の非サポート OS",
+     "default": "—",
+     "range": "非サポート Windows Server Core 2016 以前、32 ビット版 Windows",
+     "unit": "—",
+     "scope": "デバイス",
+     "src": "S-51",
+     "bold": true
+    },
+    {
+     "id": "MGT-023",
+     "name": "セキュリティ設定管理の最小エージェント（Linux／macOS）",
+     "default": "—",
+     "range": "Linux 101.23052.0009 以降／macOS 101.23052.0004 以降",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-51",
+     "bold": false
+    },
+    {
+     "id": "MGT-024",
+     "name": "合成デバイス ID の扱い",
+     "default": "—",
+     "range": "完全登録されていないデバイスに作成される。 Entra ID のクォータに対して完全登録と同様にカウントされる",
+     "unit": "—",
+     "scope": "テナント",
+     "src": "S-51",
+     "bold": true
+    },
+    {
+     "id": "MGT-025",
+     "name": "セキュリティ設定管理の登録所要時間",
+     "default": "—",
+     "range": "多くは数分。 場合により最大 24 時間",
+     "unit": "時間",
+     "scope": "デバイス",
+     "src": "S-51",
+     "bold": true
+    },
+    {
+     "id": "MGT-026",
+     "name": "適用スコープのタグ",
+     "default": "—",
+     "range": "MDE-Management。 2025-07-03 以降、動的資産ルールで定義可能（プレビュー）",
+     "unit": "—",
+     "scope": "テナント",
+     "src": "S-51",
+     "bold": true
+    },
+    {
+     "id": "MGT-027",
+     "name": "廃止されたシステムラベル",
+     "default": "—",
+     "range": "MDEManaged／MDEJoined は 2023-09-25 以降サポートされず、新規登録デバイスには付与されない",
+     "unit": "—",
+     "scope": "テナント",
+     "src": "S-51",
+     "bold": true
+    },
+    {
+     "id": "MGT-028",
+     "name": "セキュリティ設定管理でサポートされないプロファイル",
+     "default": "—",
+     "range": "Device Control（Intune 管理デバイスのみ）、「Windows 10 and later」プラットフォームのプロファイル",
+     "unit": "—",
+     "scope": "テナント",
+     "src": "S-51",
+     "bold": true
+    },
+    {
+     "id": "MGT-029",
+     "name": "API のエンドポイント（商用）",
+     "default": "—",
+     "range": "https://api.security.microsoft.com/api/...（OAuth 2.0 認証）",
+     "unit": "—",
+     "scope": "テナント",
+     "src": "S-52／S-53",
+     "bold": false
+    },
+    {
+     "id": "MGT-030",
+     "name": "API のレート制限（List machines）",
+     "default": "—",
+     "range": "100 コール／分、1,500 コール／時 。最大ページサイズ 10,000（$top の最大も 10,000）",
+     "unit": "回",
+     "scope": "テナント",
+     "src": "S-53",
+     "bold": true
+    },
+    {
+     "id": "MGT-031",
+     "name": "API のポータル／エンドポイント（政府クラウド）",
+     "default": "—",
+     "range": "GCC：security.microsoft.com／api-gcc.securitycenter.microsoft.us、GCC High：security.microsoft.us／api-gov.securitycenter.microsoft.us、DoD：security.apps.mil／api-gov.securitycenter.microsoft.us",
+     "unit": "—",
+     "scope": "テナント",
+     "src": "S-60",
+     "bold": false
+    },
+    {
+     "id": "MGT-032",
+     "name": "政府クラウドで利用できない機能",
+     "default": "—",
+     "range": "Microsoft Threat Experts、Defender for IoT エンタープライズ IoT セキュリティ （GCC／GCC High／DoD のいずれも）",
+     "unit": "—",
+     "scope": "テナント",
+     "src": "S-60",
+     "bold": true
+    }
+   ]
+  },
+  {
+   "code": "XPF",
+   "name": "macOS／Linux／モバイル固有設定",
+   "rows": [
+    {
+     "id": "XPF-001",
+     "name": "macOS：構成プロファイルのドメイン",
+     "default": "—",
+     "range": "com.microsoft.wdav（ 誤ると設定が認識されない ）",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-58",
+     "bold": true
+    },
+    {
+     "id": "XPF-002",
+     "name": "macOS：AV の適用レベル",
+     "default": "real_time",
+     "range": "real_time（既定）／on_demand／passive。バージョン 101.10.72 以降",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-58",
+     "bold": false
+    },
+    {
+     "id": "XPF-003",
+     "name": "macOS：動作監視",
+     "default": "enabled",
+     "range": "disabled／enabled（既定）。 リアルタイム保護が有効な場合のみ適用 。バージョン 101.24042.0002 以降",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-58",
+     "bold": true
+    },
+    {
+     "id": "XPF-004",
+     "name": "macOS：ファイルハッシュ計算",
+     "default": "false",
+     "range": "false（既定）／true。スクリプトと Mach-O のみ対象。 性能に影響しうる",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-58",
+     "bold": true
+    },
+    {
+     "id": "XPF-005",
+     "name": "macOS：定義更新後のスキャン",
+     "default": "true",
+     "range": "true（既定）／false",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-58",
+     "bold": false
+    },
+    {
+     "id": "XPF-006",
+     "name": "macOS：アーカイブのスキャン（オンデマンド）",
+     "default": "true",
+     "range": "true（既定）／false",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-58",
+     "bold": false
+    },
+    {
+     "id": "XPF-007",
+     "name": "macOS：オンデマンドスキャンの並列度",
+     "default": "2",
+     "range": "1〜64",
+     "unit": "スレッド",
+     "scope": "端末",
+     "src": "S-58",
+     "bold": false
+    },
+    {
+     "id": "XPF-008",
+     "name": "macOS：除外のマージポリシー",
+     "default": "merge",
+     "range": "merge（既定）／admin_only（ ローカルユーザーの除外定義を禁止できる ）",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-58",
+     "bold": true
+    },
+    {
+     "id": "XPF-009",
+     "name": "macOS：除外の種類",
+     "default": "—",
+     "range": "excludedPath／excludedFileExtension／excludedFileName。 パスはシンボリックリンクではなくハードリンクである必要がある",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-58",
+     "bold": true
+    },
+    {
+     "id": "XPF-010",
+     "name": "macOS：ワイルドカードの挙動",
+     "default": "—",
+     "range": "* は任意の文字数に一致するが パス内では 1 フォルダーのみ置換 （/var/*/*.log は /var/log/system.log に一致するが /var/log/nested/system.log には一致しない）。? は単一文字",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-58",
+     "bold": true
+    },
+    {
+     "id": "XPF-011",
+     "name": "macOS：脅威種別設定",
+     "default": "audit",
+     "range": "キー＝potentially_unwanted_application／archive_bomb、値＝audit（既定）／block／off",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-58",
+     "bold": false
+    },
+    {
+     "id": "XPF-012",
+     "name": "macOS：推奨構成の脅威種別",
+     "default": "—",
+     "range": "PUA を block、アーカイブボムを audit",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-58",
+     "bold": true
+    },
+    {
+     "id": "XPF-013",
+     "name": "macOS：禁止できるユーザー操作",
+     "default": "—",
+     "range": "disallowedThreatActions＝allow（脅威の許可）／restore（検疫からの復元）",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-58",
+     "bold": false
+    },
+    {
+     "id": "XPF-014",
+     "name": "macOS：スキャン履歴の保持日数",
+     "default": "90",
+     "range": "1〜180 日。バージョン 101.07.23 以降",
+     "unit": "日",
+     "scope": "端末",
+     "src": "S-58",
+     "bold": false
+    },
+    {
+     "id": "XPF-015",
+     "name": "macOS：スキャン履歴の最大件数",
+     "default": "10,000",
+     "range": "5,000〜15,000 件",
+     "unit": "件",
+     "scope": "端末",
+     "src": "S-58",
+     "bold": false
+    },
+    {
+     "id": "XPF-016",
+     "name": "macOS：クラウド提供保護",
+     "default": "true",
+     "range": "true（既定）／false",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-58",
+     "bold": false
+    },
+    {
+     "id": "XPF-017",
+     "name": "macOS：診断収集レベル",
+     "default": "optional",
+     "range": "optional（既定）／required",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-58",
+     "bold": false
+    },
+    {
+     "id": "XPF-018",
+     "name": "macOS：クラウドブロックレベル",
+     "default": "normal",
+     "range": "normal（既定）／moderate／high／high_plus／zero_tolerance。バージョン 101.56.62 以降",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-58",
+     "bold": false
+    },
+    {
+     "id": "XPF-019",
+     "name": "macOS：自動サンプル送信",
+     "default": "safe",
+     "range": "none／safe（既定）／all",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-58",
+     "bold": false
+    },
+    {
+     "id": "XPF-020",
+     "name": "macOS：定義更新が古いとみなす日数",
+     "default": "7",
+     "range": "1〜30 日",
+     "unit": "日",
+     "scope": "端末",
+     "src": "S-58",
+     "bold": false
+    },
+    {
+     "id": "XPF-021",
+     "name": "macOS：定義更新のチェック間隔",
+     "default": "28,800（8 時間）",
+     "range": "60〜86,400 秒。 短すぎる値は不要な更新チェックを招く",
+     "unit": "秒",
+     "scope": "端末",
+     "src": "S-58",
+     "bold": true
+    },
+    {
+     "id": "XPF-022",
+     "name": "macOS：プロキシ設定",
+     "default": "—",
+     "range": "proxy キー（http://server:port または https://server:port）。未設定ならシステム全体のプロキシを使用。 mdatp connectivity test で検証",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-58",
+     "bold": false
+    },
+    {
+     "id": "XPF-023",
+     "name": "macOS：タグの制約",
+     "default": "—",
+     "range": "タグ種別は GROUP のみ。 1 種別につき 1 値、同一プロファイル内での重複は不可",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-58",
+     "bold": true
+    },
+    {
+     "id": "XPF-024",
+     "name": "macOS：改ざん防止の適用レベル",
+     "default": "—",
+     "range": "disabled／audit／block",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-58",
+     "bold": false
+    },
+    {
+     "id": "XPF-025",
+     "name": "macOS：改ざん防止の除外指定",
+     "default": "—",
+     "range": "path／teamId／signingId のいずれか（または組み合わせ）が必須。args で絞り込み可。 path にワイルドカードは使用できず、args は大文字小文字を区別して完全一致",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-58／S-30",
+     "bold": true
+    },
+    {
+     "id": "XPF-026",
+     "name": "macOS：プロファイルの検証コマンド",
+     "default": "—",
+     "range": "plutil -lint com.microsoft.wdav.plist（正常なら OK・終了コード 0）",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-58",
+     "bold": false
+    },
+    {
+     "id": "XPF-027",
+     "name": "Linux：AV の適用レベル",
+     "default": "passive",
+     "range": "real_time／audit（プレビュー）／on_demand／passive（ 既定 ）",
+     "unit": "—",
+     "scope": "サーバー",
+     "src": "S-56",
+     "bold": true
+    },
+    {
+     "id": "XPF-028",
+     "name": "Linux：オンデマンドスキャンの並列度",
+     "default": "2",
+     "range": "1〜64",
+     "unit": "スレッド",
+     "scope": "サーバー",
+     "src": "S-56",
+     "bold": false
+    },
+    {
+     "id": "XPF-029",
+     "name": "Linux：スキャン履歴の保持／最大件数",
+     "default": "90 日／10,000 件",
+     "range": "保持 1〜180 日、履歴 5,000〜15,000 件",
+     "unit": "日／件",
+     "scope": "サーバー",
+     "src": "S-56",
+     "bold": false
+    },
+    {
+     "id": "XPF-030",
+     "name": "Linux：クラウドブロックレベル／診断レベル",
+     "default": "normal／required",
+     "range": "ブロックレベル：normal（既定）／moderate／high／high_plus／zero_tolerance。診断レベル：optional／required（既定）",
+     "unit": "—",
+     "scope": "サーバー",
+     "src": "S-56",
+     "bold": false
+    },
+    {
+     "id": "XPF-031",
+     "name": "Linux：スケジュールスキャン（プレビュー）",
+     "default": "disabled",
+     "range": "曜日 0（無効、既定）／1〜7／8（毎日）、スキャン種別 quick（既定）／full、時刻 0〜1440（週次既定 120＝午前 2 時）、開始時刻のランダム化 0〜23",
+     "unit": "—",
+     "scope": "サーバー",
+     "src": "S-56",
+     "bold": false
+    },
+    {
+     "id": "XPF-032",
+     "name": "Linux：ネットワーク保護の適用レベル",
+     "default": "disabled",
+     "range": "disabled（既定）／audit／block",
+     "unit": "—",
+     "scope": "サーバー",
+     "src": "S-56",
+     "bold": false
+    },
+    {
+     "id": "XPF-033",
+     "name": "Linux：eBPF センサー",
+     "default": "既定で有効",
+     "range": "エージェント 101.23082.0006 以降で全顧客に既定有効。アプリケーション間の競合可能性を低減する",
+     "unit": "—",
+     "scope": "サーバー",
+     "src": "S-56",
+     "bold": false
+    },
+    {
+     "id": "XPF-034",
+     "name": "モバイル：非サポートのインジケーター種別",
+     "default": "—",
+     "range": "非サポート ファイルと IP のインジケーター （URL／ドメインのみ対応）",
+     "unit": "—",
+     "scope": "端末",
+     "src": "S-59",
+     "bold": true
+    }
+   ]
+  }
+ ]
+}

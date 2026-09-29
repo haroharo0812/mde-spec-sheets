@@ -1,0 +1,1534 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第I編 技術仕様書 — Microsoft Defender for Endpoint</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="doc">
+
+<nav class="nav">
+  <a href="index.html">表紙・構成</a>
+  <a href="01_technical_spec.html" class="current">第I編 技術仕様書</a>
+  <a href="02_parameter_sheet.html">第II編 パラメータシート</a>
+  <a href="03_source_list.html">別冊 出典一覧表</a>
+</nav>
+
+<div class="docmeta">
+  <p class="kicker">DOCUMENT I / TECHNICAL SPECIFICATION</p>
+  <h1>Microsoft Defender for Endpoint<br>技術仕様書</h1>
+  <table>
+    <tr><th>文書番号</th><td>MDE-SPEC-2026-01（v1.0）</td></tr>
+    <tr><th>作成日</th><td>2026-09-19</td></tr>
+    <tr><th>構成</th><td>全 26 章</td></tr>
+    <tr><th>調査対象</th><td>Microsoft Defender for Endpoint Plan 1／Plan 2、Microsoft Defender Vulnerability Management（コア／アドオン）、Microsoft Defender Antivirus、攻撃面の減少、EDR、応答アクション、高度な捜索、構成管理、API、各 OS（Windows／Windows Server／macOS／Linux／iOS／Android）</td></tr>
+    <tr><th>出典</th><td>Microsoft 公式ドキュメント 61 件（すべて Microsoft Learn／参照日 2026-09-19）。別冊 出典一覧表の S-01〜S-61 に対応</td></tr>
+    <tr><th>凡例</th><td><span class="tag ok">既定で有効</span>　<span class="tag na">非サポート／不可</span>　<span class="tag dt">未確認</span> 公式ドキュメントで原文を確認できなかった値</td></tr>
+  </table>
+</div>
+
+<div class="toc">
+<h2>目次</h2>
+<ol>
+<li><a href="#c1">本書の目的・適用範囲・表記規約</a></li>
+<li><a href="#c2">製品概要とサービス構成</a></li>
+<li><a href="#c3">ライセンス体系とプラン差分</a></li>
+<li><a href="#c4">対応 OS・ハードウェア要件</a></li>
+<li><a href="#c5">データの保存場所・保持期間・プライバシー</a></li>
+<li><a href="#c6">アーキテクチャ選定と配置方式</a></li>
+<li><a href="#c7">ネットワーク要件（標準／合理化接続）</a></li>
+<li><a href="#c8">プロキシ構成</a></li>
+<li><a href="#c9">オンボーディングとオフボーディング</a></li>
+<li><a href="#c10">Windows Server とダウンレベル OS</a></li>
+<li><a href="#c11">次世代保護と Defender Antivirus の動作モード</a></li>
+<li><a href="#c12">クラウド保護・サンプル送信・ブロックレベル</a></li>
+<li><a href="#c13">スキャン設定とパフォーマンス</a></li>
+<li><a href="#c14">除外の設計</a></li>
+<li><a href="#c15">攻撃面の減少（ASR）ルール</a></li>
+<li><a href="#c16">ネットワーク保護と Web 保護</a></li>
+<li><a href="#c17">デバイスコントロールと制御されたフォルダーアクセス</a></li>
+<li><a href="#c18">改ざん防止とトラブルシューティングモード</a></li>
+<li><a href="#c19">EDR とテレメトリ制御</a></li>
+<li><a href="#c20">自動調査と修復（AIR）と自動化レベル</a></li>
+<li><a href="#c21">応答アクション</a></li>
+<li><a href="#c22">高度な捜索とカスタム検出</a></li>
+<li><a href="#c23">インジケーター（IoC）管理</a></li>
+<li><a href="#c24">脆弱性管理とデバイス検出</a></li>
+<li><a href="#c25">構成管理・RBAC・API・政府クラウド</a></li>
+<li><a href="#c26">ライフサイクル・制約事項・未確認事項</a></li>
+</ol>
+</div>
+
+<h2 id="c1">第1章　本書の目的・適用範囲・表記規約</h2>
+
+<h3>1.1 目的</h3>
+<p>本書は、Microsoft Defender for Endpoint（以下 MDE）を企業環境へ導入・運用する際に必要となる仕様上の事実を、設計判断に使える粒度で整理したものである。第II編パラメータシートが「値」を一覧で提示するのに対し、本書は「その値が何に効くのか」「どの前提条件が崩れると機能しないのか」という構造と依存関係を叙述形式で示す。</p>
+
+<h3>1.2 適用範囲</h3>
+<p>対象は商用クラウド（Commercial）のテナントを基本とし、米国政府機関向けクラウド（GCC／GCC High／DoD）との差分は第25章で扱う。Microsoft Defender for Business（中小企業向け）および Microsoft Defender for Servers（Defender for Cloud の提供形態）は、MDE との境界を示す目的で必要な範囲のみ記載する。</p>
+
+<h3>1.3 表記規約</h3>
+<ul>
+<li>数値・既定値・上限は、すべて Microsoft Learn の該当ページ（別冊 出典一覧表 S-01〜S-61）に記載があるものだけを採用した。公式の記載を確認できなかった項目は <span class="tag dt">未確認</span> として明示し、推測値で埋めていない。</li>
+<li>製品名は原則として公式表記に従う。「Microsoft Defender ポータル」は <code>security.microsoft.com</code> を指す。</li>
+<li>本文中の <code>S-nn</code> は別冊の出典 ID である。</li>
+<li>プレビュー段階の機能は「（プレビュー）」を付記した。プレビュー機能は商用リリース前に大幅に変更される可能性がある旨が公式ドキュメントに明記されている。</li>
+</ul>
+
+<div class="note">
+<p><strong>本書の前提となる構造</strong>：MDE は単一の製品ではなく、<strong>クラウド側のサービス</strong>（Microsoft Defender ポータル、検出・相関エンジン、コマンド＆コントロール）と、<strong>端末側の 2 つのコンポーネント</strong>（EDR センサー＝<code>MsSense.exe</code>／Sense サービス、および Microsoft Defender Antivirus＝<code>MsMpEng.exe</code>／WinDefend サービス）の組み合わせで動作する。多くの機能制約は「Defender Antivirus がアクティブモードか否か」に起因するため、第11章の状態マトリクスが本書全体の前提となる（S-15）。</p>
+</div>
+
+<h2 id="c2">第2章　製品概要とサービス構成</h2>
+
+<h3>2.1 位置づけ</h3>
+<p>MDE は Microsoft Defender（XDR）のエンドポイント柱として位置づけられ、エンドポイントのシグナルを統合ポータルへ送り、ID・メール・クラウドワークロードのアラートと相関させてインシデントを構成する（S-02）。公式に挙げられている統合先は Intune、Microsoft Defender for Cloud、Defender for Cloud Apps、Defender for Identity、Defender for Office 365、Defender Vulnerability Management、Microsoft Sentinel、Microsoft 脅威インテリジェンスである。</p>
+
+<h3>2.2 機能群</h3>
+<p>公式に列挙されている能力は、エンドポイントの検出と対応（EDR）、自律型保護（自動攻撃中断・予測シールド）、ランサムウェア防止を含む次世代保護、攻撃面の減少、脆弱性管理、エンドポイント攻撃通知、および既存ワークフロー統合のための API である（S-02）。</p>
+
+<h3>2.3 導入の推奨順序</h3>
+<p>公式ドキュメントは、オンボーディング（＝EDR の有効化）を起点に、以下の順序で能力を構成することを推奨している（S-07）。</p>
+<table class="tbl">
+<thead><tr><th style="width:60px">順序</th><th style="width:250px">能力</th><th>要点</th></tr></thead>
+<tbody>
+<tr><td class="num">1</td><td>エンドポイントの検出と対応（EDR）</td><td>デバイスのオンボーディングにより有効化される。以降の機能はこの上に構成する</td></tr>
+<tr><td class="num">2</td><td>Defender Vulnerability Management</td><td>EDR の知見と脆弱性を相関させ、インシデント調査時の文脈を与える</td></tr>
+<tr><td class="num">3</td><td>次世代保護（NGP）</td><td>クラウド提供保護、常時スキャン、専用の保護更新</td></tr>
+<tr><td class="num">4</td><td>攻撃面の減少（ASR）</td><td>ASR ルール、ネットワーク保護、Web 保護、デバイスコントロール等</td></tr>
+<tr><td>—</td><td>自動調査と修復（AIR）</td><td>順序指定なし。<strong>2026-09-01 以降、独立した調査エクスペリエンスとしては提供されない</strong>（第20章）</td></tr>
+<tr><td>—</td><td>Defender for Identity の DC 直接有効化</td><td>ドメインコントローラーを MDE にオンボード済みの場合、DC 上で直接 Defender for Identity 機能を有効化できる（専用センサー不要）</td></tr>
+<tr><td>—</td><td>Defender Experts</td><td>マネージドハンティングサービス</td></tr>
+</tbody>
+</table>
+
+<h3>2.4 他製品との併存</h3>
+<p>複数のセキュリティ製品を併用する場合、公式は相互の除外設定（MDE のプロセスを他製品の除外リストへ、他製品を MDE の除外リストへ）を求めている（S-06／S-07）。MDE 側で除外すべきプロセスの一覧は Windows／macOS／Linux 別に公式に提示されている（S-12、第14章）。</p>
+
+<h2 id="c3">第3章　ライセンス体系とプラン差分</h2>
+
+<h3>3.1 クライアント向けプラン</h3>
+<p>MDE は Plan 1、Plan 2、および Microsoft Defender for Business の形で提供される。Microsoft 365 E5 および Microsoft 365 E5 Security には Plan 2 が含まれ、Plan 1 は単体購入のほか Microsoft 365 E3 に含まれる（S-02／S-03）。</p>
+
+<h4>3.1.1 Plan 1 に含まれる能力</h4>
+<ul>
+<li><strong>次世代保護</strong>：動作ベース／ヒューリスティック／リアルタイムのマルウェア対策、クラウド提供保護、保護・製品更新</li>
+<li><strong>手動応答アクション</strong>：デバイスに対する「ウイルス対策スキャンの実行」「デバイスの分離」、ファイルに対する「ブロック／許可インジケーターの追加」</li>
+<li><strong>攻撃面の減少</strong>：ASR ルール、ランサムウェア軽減（制御されたフォルダーアクセス）、デバイスコントロール、Web 保護（Web 脅威保護＋Web コンテンツフィルター）、ネットワーク保護、ネットワークファイアウォール、アプリケーション制御</li>
+<li><strong>集中管理</strong>：Microsoft Defender ポータル、RBAC、レポート、API</li>
+</ul>
+
+<h4>3.1.2 Plan 2 でのみ提供される主な能力</h4>
+<table class="tbl">
+<thead><tr><th style="width:300px">機能</th><th style="width:110px">要件</th><th>出典上の記載</th></tr></thead>
+<tbody>
+<tr><td>EDR in block mode</td><td>Plan 2</td><td>「EDR in block mode is available in Defender for Endpoint Plan 2」「Defender for Endpoint Plan 2 licenses are required」（S-32）</td></tr>
+<tr><td>改ざん防止（Tamper protection）</td><td>Plan 2</td><td>クラウド保護に依存する機能の表で「Microsoft Defender for Endpoint Plan 2」と明記（S-17）</td></tr>
+<tr><td>緊急シグネチャ更新</td><td>Plan 2</td><td>同上（S-17）</td></tr>
+<tr><td>インジケーター（IoC）</td><td>Plan 2</td><td>同上（S-17）。ただし Plan 1 でも「ファイルのブロック／許可インジケーターの追加」は手動応答アクションとして提供される（S-03）</td></tr>
+<tr><td>自動調査と修復（AIR）</td><td>Plan 2／Defender for Business</td><td>「your subscription must include Defender for Endpoint or Defender for Business」（S-35）</td></tr>
+<tr><td>ライブ応答、調査パッケージ収集、アプリ実行の制限、封じ込め ほか</td><td>Plan 2</td><td>「Your subscription must include Defender for Endpoint Plan 2 to have all of the response actions described in this article」（S-37）</td></tr>
+<tr><td>高度な捜索（Advanced hunting）</td><td>Plan 2 相当</td><td>「Advanced hunting capabilities are not included in Defender for Business」（S-52）</td></tr>
+<tr><td>Defender Vulnerability Management コア機能</td><td>Plan 2</td><td>デバイス検出／インベントリ／脆弱性評価／構成評価／リスクベース優先順位付け／修復追跡／継続監視／ソフトウェアインベントリ／利用状況分析（S-45）</td></tr>
+</tbody>
+</table>
+<p>クラウド保護、ブロックアットファーストサイト、ASR ルール、クラウドメタデータ照合は Plan 1／Plan 2 の双方で提供される（S-17）。</p>
+
+<h4>3.1.3 Defender Vulnerability Management アドオン／スタンドアロン</h4>
+<p>プレミアム機能（セキュリティベースライン評価、脆弱なアプリのブロック、ブラウザー拡張機能の評価、デジタル証明書の評価、ネットワーク共有分析、ハードウェア・ファームウェア評価）は Plan 2 に含まれず、<strong>Defender Vulnerability Management アドオン</strong>または<strong>スタンドアロン</strong>が必要である（S-45）。サーバーについては Defender for Servers Plan 2 でプレミアム機能が利用できる一方、<strong>クライアントデバイスにはアドオンライセンスが別途必要</strong>と明記されている。なお Defender Vulnerability Management は Defender for Business 顧客には提供されない。</p>
+
+<h3>3.2 サーバーライセンス</h3>
+<div class="warn">
+<p><strong>Plan 1／Plan 2 にサーバーライセンスは含まれない。</strong>サーバーをオンボードするには、次のいずれかが必要である（S-01／S-10／S-55）。</p>
+<ul style="margin-bottom:0">
+<li>Microsoft Defender for Servers Plan 1 または Plan 2（Defender for Cloud の提供）</li>
+<li>Microsoft Defender for Endpoint Server（サーバー向け MDE）</li>
+<li>Microsoft Defender for Business servers（中小企業のみ）</li>
+</ul>
+</div>
+<p>公式は多くの組織に対し <strong>Defender for Servers Plan 2</strong> を推奨しており、理由としてエージェントレスのマシンスキャン、ファイル整合性監視、Just-in-Time VM アクセス、規制コンプライアンス評価、Defender Vulnerability Management のプレミアム機能、Microsoft クラウドセキュリティベンチマークに基づく OS 構成評価、および<strong>保護対象マシンあたり 1 日 500 MB のデータ取り込み特典</strong>を挙げている（S-10）。Defender for Cloud は対応する Azure VM および Azure Arc 対応マシンへ MDE 拡張機能を自動オンボードするため、マシンごとのオンボーディングスクリプトは不要である。</p>
+
+<h3>3.3 デバイス台数の扱い</h3>
+<p>macOS の前提条件ページに「ライセンスされたユーザーは最大 <strong>5 台</strong>の同時デバイスで Microsoft Defender for Endpoint を使用できる」と明記されている（S-57）。CSP 経由で購入した場合、同ページに列挙されたボリュームライセンス契約は不要である。</p>
+
+<h3>3.4 セキュリティ設定管理と Intune ライセンス</h3>
+<p>Intune は MDE の一部ではなく、すべてのサブスクリプションに含まれるわけではない旨が、多数の構成手順ページで繰り返し明記されている（S-17／S-18／S-22 ほか）。また <strong>Defender for Servers 経由でのみ MDE にアクセスしている組織がセキュリティ設定管理を使う場合、有効な MDE ユーザーサブスクリプションライセンスが最低 1 つ必要</strong>である（S-18）。
+</p>
+
+<h2 id="c4">第4章　対応 OS・ハードウェア要件</h2>
+
+<h3>4.1 Windows クライアント・サーバー</h3>
+<p>公式にサポートが明記されている Windows は次のとおり（S-01）。</p>
+<ul>
+<li>Windows 10／11 の Enterprise、IoT Enterprise、Education、Pro、Pro Education（Windows on Arm を含む）</li>
+<li>Windows Enterprise LTSC 2016 以降／Windows Enterprise マルチセッション</li>
+<li><strong>Windows 7 SP1 Pro／Enterprise</strong>：Defender 展開ツールでオンボードする場合に限る</li>
+<li><strong>Windows 8.1 Pro／Enterprise</strong>：Log Analytics／Microsoft Monitoring Agent（MMA）でオンボードする場合に限る</li>
+<li>Windows Server 2012 R2 以降（Server Core を含む）、Windows Server 半期チャネル 1803 以降</li>
+<li><strong>Windows Server 2008 R2 SP1</strong>：Defender 展開ツールでオンボードする場合に限る</li>
+<li>Windows 365 クラウド PC、Azure Virtual Desktop（上記 OS を実行するもの）</li>
+<li>Azure Local ノード（Azure Stack HCI OS バージョン 23H2 以降）</li>
+</ul>
+<div class="note">
+<p><strong>OS サポート終了後の扱い</strong>：公式は「OS のサポート終了後も Windows の使用は継続できるが、OS 自体の品質更新・新機能・セキュリティ更新は提供されない。ただし <strong>MDE で保護されているデバイスは既存のチャネルを通じて製品更新を受け取り続け、検出・保護能力は最新に保たれる</strong>」と明記している（S-01）。</p>
+</div>
+<p>非サポートとして明記されているのは、Windows CE や Windows 10 Mobile などモバイル版 Windows のエンドポイントである。また <strong>Windows 11 24H2 Home からサポート対象エディションへアップグレードしたデバイス</strong>は、オンボード前に <code>DISM /online /Add-Capability /CapabilityName:Microsoft.Windows.Sense.Client~~~~</code> の実行が必要になる場合がある。仮想環境では Windows 10 Enterprise LTSC 2019 以降の使用が推奨されており、Windows 10 Enterprise 2016 LTSB の VM は非 Microsoft の仮想化基盤でパフォーマンス問題が起きうる（S-01）。</p>
+
+<h3>4.2 ハードウェア要件</h3>
+<p>Windows デバイスにおける MDE の最小ハードウェア要件は「OS 自体の要件と同じであり、追加要件ではない」と明記されたうえで、コア数 2 以上（4 推奨）、メモリ 1 GB 以上（4 GB 推奨）が示されている（S-01）。</p>
+
+<h3>4.3 IP スタック</h3>
+<p><strong>IPv4 スタックが有効であることが必須</strong>である。IPv6 のみの構成を採る場合は、DNS64／NAT64 などの動的な IPv6/IPv4 移行機構を追加し、エンドツーエンドの接続性を確保する必要がある（S-01）。プロキシ構成ページでも「IPv6 のみのトラフィック向けに構成されたデバイスは非サポート」と再掲されている（S-13）。</p>
+
+<h3>4.4 macOS</h3>
+<p>サポート対象は<strong>直近 3 つのメジャーリリース</strong>で、2026-09 時点では macOS 27（Golden Gate）、26（Tahoe）、15.0.1（Sequoia）。ベータ版は非サポートだが、新リリースは初日からサポートされる。プロセッサは x64 と ARM64、ディスク空き容量は 1 GB（S-57）。</p>
+<p>macOS 版は 2 つのシステム拡張を使用する：<code>com.microsoft.wdav.epsext</code>（Endpoint Security Extension＝リアルタイム保護。ファイル・プロセス・システムイベントを監視）と <code>com.microsoft.wdav.netext</code>（Network Extension＝ネットワーク保護、Web コンテンツフィルター、カスタムインジケーターを担う）。macOS Big Sur（11）以降はシステム拡張に明示的な承認が必要であり、企業展開では MDM 構成プロファイルで事前承認する（S-57）。System Integrity Protection（SIP）は有効のまま運用することが推奨されている。プロキシは PAC／WPAD／静的のいずれかを使用でき、<strong>認証プロキシと SSL 検査は非サポート</strong>である。</p>
+
+<h3>4.5 Linux</h3>
+<p>システム要件は CPU 1 コア以上、ディスク 2 GB 以上、メモリ 1 GB 以上（高負荷ワークロードではいずれも増強を推奨）。systemd が必要（S-55）。カーネルの最小要件は <code>3.10.0-327</code> 以降で、明示列挙された以外のディストリビューション／バージョンは非サポートである一方、サポート対象ディストリビューションに対しては<strong>カーネルバージョン非依存</strong>である。</p>
+<p>サポートされるディストリビューションは RHEL、CentOS、CentOS Stream、Ubuntu LTS／Pro、Debian、SLES、openSUSE Leap、Oracle Linux、Amazon Linux、Fedora、Rocky Linux、Alma Linux、Mariner（バージョンと ARM64 対応の別は第II編 <code>OSS</code> 区分に収録）。標準ベンダー提供のディストリビューションから派生したカスタム OS は「インストールも動作も可能だが、Microsoft の検証・保守済みサポートベースラインには含まれない」と位置づけられ、問題の再現をサポート対象の標準ディストリビューションで求められる場合がある（S-55）。</p>
+<div class="warn">
+<p><strong>Linux 固有の重大な制約</strong>（S-55）</p>
+<ul style="margin-bottom:0">
+<li><strong>他の Fanotify ベースのセキュリティ製品との併用は非サポート</strong>であり、システムハングを含む予測不能な動作を招く可能性がある。ブロッキングモードで Fanotify を使うアプリは <code>mdatp health</code> の <code>conflicting_applications</code> に現れる。併用が避けられない場合はウイルス対策の適用レベルを <code>passive</code> にする。<strong>例外</strong>として、RHEL および Fedora 上の <code>FAPolicyD</code> はアクティブモードとの併用がサポートされる。</li>
+<li><strong>PAC、WPAD、認証プロキシは非サポート</strong>。静的プロキシまたは透過プロキシのみ。<strong>SSL 検査／傍受プロキシも非サポート</strong>であり、傍受証明書をグローバルストアに追加しても傍受は許容されない。</li>
+<li>デバイス分離には <code>iptables</code> と <code>ip6tables</code>（または <code>-nft</code> 版）が必要。カーネル 5.x 未満では <code>CONFIG_NETFILTER</code>／<code>CONFIG_IP_NF_IPTABLES</code>／<code>CONFIG_IP_NF_MATCH_OWNER</code>、5.x 以降では <code>CONFIG_NETFILTER_XT_MATCH_OWNER</code> が必要（S-37）。</li>
+<li>インストール時に <code>mdatp</code> ユーザーがランダムな UID／GID で作成される。値を統制したい場合は事前に <code>/usr/sbin/nologin</code> シェルで作成しておく。</li>
+<li><strong>Amazon Linux 2（ARM64）のサポートは 2026-10-31 に終了</strong>。最終サポートバージョンは <code>101.25122.0004</code>。AMD64／x86_64 は影響を受けない。</li>
+<li>NFS v3 のマウントポイントをスキャンするには <code>no_root_squash</code> エクスポートオプションが必要。</li>
+</ul>
+</div>
+
+<h3>4.6 iOS／Android（モバイル脅威防御）</h3>
+<p>モバイルでは、Web 保護（アンチフィッシング、安全でないネットワーク接続のブロック、URL／ドメインのカスタムインジケーター。<strong>ファイルと IP のインジケーターは現時点で非サポート</strong>）、マルウェア保護（Android のみ）、ジェイルブレイク検出（iOS のみ）、ルート検出（Android、プレビュー）、脆弱性管理、ネットワーク保護、統合アラート、条件付きアクセス／条件付き起動、プライバシー制御、Microsoft Tunnel 統合が提供される（S-59）。</p>
+<p>展開には Microsoft Intune が必要である。サポートされる Android の登録シナリオは、個人所有の仕事用プロファイル、個人所有の個人用プロファイル、法人所有の仕事用プロファイル（COPE）、法人所有の完全管理（COBO）、MAM。<strong>非サポート</strong>は、法人所有の個人用プロファイル、法人所有の専用デバイス（COSU／キオスク・共有）、AOSP。iOS では専用／共有／キオスクの登録が非サポートである。Android のデバイス管理者（Device Administrator）管理は 2024-12-31 に終了済み。iOS のユーザー登録では、脆弱性管理の対象が管理者がプッシュした業務アプリに限られる一方、Web 保護はデバイスレベルで全アプリのトラフィックを走査する（S-59）。</p>
+<p>展開・構成支援について、公式は「製品のライセンスが 150 以上ある場合は FastTrack 特典を利用できる」と案内している（S-59）。</p>
+
+<h3>4.7 Defender Antivirus の前提</h3>
+<p>MDE エージェントはファイルのスキャンと情報提供を Microsoft Defender Antivirus に依存する。そのため<strong>Defender Antivirus がアクティブなマルウェア対策でない場合でも、セキュリティインテリジェンス更新は構成しなければならない</strong>（S-01）。組織がグループポリシー等で Defender Antivirus を無効化している場合、オンボード対象デバイスをそのポリシーの適用対象外にする必要がある。非 Microsoft のマルウェア対策クライアントを使用し、かつ MDM または Configuration Manager（Current Branch）を使う場合は、<strong>Defender Antivirus の ELAM（Early Launch Antimalware）ドライバーが有効であること</strong>を確認する必要がある（S-01）。</p>
+
+<h3>4.8 ブラウザー要件</h3>
+<p>Microsoft Defender ポータルへのアクセスは、Microsoft Edge、Internet Explorer 11、または HTML5 準拠の Web ブラウザーでサポートされる（S-01）。</p>
+
+<h2 id="c5">第5章　データの保存場所・保持期間・プライバシー</h2>
+
+<h3>5.1 収集されるデータ</h3>
+<p>MDE は構成済みデバイスから情報を収集し、サービス専用かつ顧客ごとに分離されたテナントに格納する。公式に列挙されている収集項目は、ファイルデータ（ファイル名・サイズ・ハッシュ）、プロセスデータ（実行中プロセス・ハッシュ）、レジストリデータ、ネットワーク接続データ（ホスト IP・ポート）、デバイス詳細（識別子・名前・OS バージョン）、および脆弱性管理のためのソフトウェアインベントリデータ（インストール済みアプリ、OS バージョン、ファームウェア、ハードウェア構成要素等）である。<strong>Microsoft は顧客データを広告に使用しない</strong>と明記されている（S-04）。</p>
+
+<h3>5.2 データの保存場所</h3>
+<div class="warn">
+<p>初回のオンボーディングウィザード実行時に、MDE 関連情報の保存先を<strong>欧州連合、英国、または米国</strong>のデータセンターから選択する。<strong>初回セットアップ後にデータ保存場所を変更することはできない</strong>（S-01）。移動が必要な場合はサポートに連絡してテナントをリセットする以外の方法がない（S-10）。</p>
+</div>
+<p>一方でデータストレージとプライバシーのページでは、MDE（Defender Vulnerability Management を含む）が稼働する Azure データセンターとして<strong>欧州連合、英国、米国、オーストラリア、スイス、インド、アラブ首長国連邦（UAE）</strong>が挙げられている（S-04）。顧客データは (a) プロビジョニング時に特定されたテナントの地理的位置、または (b) MDE が処理に利用するオンラインサービスのデータ保存規則で定義される地理的位置に格納されうる。</p>
+<p>災害復旧については、MDE の全コンポーネントが<strong>同一地理的境界内のペアリージョンへフェールオーバー</strong>するよう設計されており、データレジデンシー要件が維持される。ただし<strong>UAE では Azure Synapse ワークロードに依存する MDE コンポーネントがゾーン冗長のみのサポート</strong>であり、リージョン間の BCDR 機能が現時点で提供されない（S-04）。</p>
+
+<h3>5.3 保持期間</h3>
+<table class="tbl">
+<thead><tr><th style="width:280px">対象</th><th style="width:130px">保持期間</th><th>備考</th></tr></thead>
+<tbody>
+<tr><td>MDE のデータ（ポータル全体で参照可能）</td><td>180 日</td><td>ライセンスが猶予期間または停止モードの間もデータは保持され参照できる。期間終了後、<strong>契約終了または失効から遅くとも 180 日以内</strong>に復元不可能な形で消去される（S-04）</td></tr>
+<tr><td>高度な捜索（Advanced hunting）でのクエリ</td><td>30 日</td><td>ネイティブの Defender XDR データ。Sentinel ワークスペースをオンボードした場合、そのテーブルは構成済みの Analytics 階層の保持期間に従う（S-04／S-40）</td></tr>
+<tr><td>オフボード済みデバイスのデータ</td><td>最大 6 か月</td><td>「Data from the device, including reference to any of its alerts, is retained for up to six months」（S-08）</td></tr>
+<tr><td>非アクティブデバイスの MDE データ</td><td>最大 180 日</td><td>コンプライアンスとフォレンジックのために保持（S-04）</td></tr>
+</tbody>
+</table>
+
+<h4>5.3.1 Defender Vulnerability Management のインベントリ保持</h4>
+<p>脆弱性管理のインベントリエントリは、ソースに応じて <strong>7 日</strong>または <strong>31 日</strong>で失効する（S-04）。</p>
+<table class="tbl">
+<thead><tr><th style="width:300px">データソース</th><th style="width:170px">保持期間</th><th>備考</th></tr></thead>
+<tbody>
+<tr><td>Android アプリ／iOS アプリ</td><td>7 日または 31 日</td><td>ソースイベントのカテゴリに依存</td></tr>
+<tr><td>ブラウザー拡張機能<sup>*</sup></td><td>7 日</td><td>ユーザースコープかつ揮発性。更新がなければ短期間で失効</td></tr>
+<tr><td>証明書<sup>*</sup></td><td>最新レポートの最大 2 日前まで（フォールバックは 7 日）</td><td>証明書のレポートタイムスタンプに整合</td></tr>
+<tr><td>削除されたレジストリ製品</td><td>30 日</td><td>レジストリ上で削除マークが付いた後の猶予期間</td></tr>
+<tr><td>ファームウェアとハードウェア<sup>*</sup></td><td>31 日</td><td>31 日以内に報告がない、または非管理になった場合に失効</td></tr>
+<tr><td>Linux パッケージ</td><td>7 日（ユーザー／ファイルスキャン）／31 日（システムスコープ）</td><td>ソースイベントのカテゴリに依存</td></tr>
+<tr><td>ユーザー／ファイルスキャン由来のソフトウェアコンポーネント</td><td>7 日</td><td>一時的なファイル／ハンドルスキャン等</td></tr>
+<tr><td>ユーザースコープのファイルパス（USERS を含むパス）／レジストリキー（HKU）</td><td>7 日</td><td>ユーザープロファイル配下・ユーザー固有ハイブ</td></tr>
+<tr><td>既定（その他すべてのソース）</td><td>31 日</td><td>システムスコープで安定したソース</td></tr>
+</tbody>
+</table>
+<p><sup>*</sup> これらのデータソースは <strong>Plan 2 には含まれず</strong>、Defender Vulnerability Management アドオンまたはスタンドアロンが必要である（S-04）。</p>
+
+<h4>5.3.2 データの可視性（脆弱性管理）</h4>
+<p>デバイスまたは特定のソフトウェアがシグナルの送信を停止した場合、Defender Vulnerability Management は<strong>30 日連続</strong>で関連する脆弱性の表示を停止する。デバイスは 7 日間使用されない／再インストール・改名された／オフボードされた／シグナルを送信しない場合に「非アクティブ」となり、脆弱性のスナップショットは報告停止から<strong>最大 30 日</strong>表示され、<strong>30 日経過後</strong>は非アクティブとしてマークされ脆弱性が表示されなくなる。MDE 側は前述のとおり最大 180 日データを保持する（S-04）。アクティブなデバイス上の特定ソフトウェアが <strong>30 日連続</strong>でシグナルを送らない場合、当該ソフトウェアは削除または非アクティブとみなされ、脆弱性のフラグ付けが自動的に停止する。</p>
+
+<h3>5.4 データ共有</h3>
+<p>MDE（Defender Vulnerability Management を含む）は、顧客がライセンスしている次の Microsoft 製品間で顧客データを含むデータを共有する：Microsoft Defender、Defender for Cloud Apps、Microsoft Sentinel、Microsoft Tunnel for MAM（Android）、Defender for Cloud、Defender for Identity、Microsoft Security Exposure Management、Intune、Agent 365。<strong>GCC の顧客については、サービス提供の所在地に応じて政府クラウドと商用クラウドの間でデータ共有が発生する場合がある</strong>と明記されている（S-04）。</p>
+
+<h3>5.5 保持期間を延ばす手段</h3>
+<p>30 日を超えて Defender XDR のハンティングテーブルを保持するには、Microsoft Sentinel ワークスペースをオンボードし、テーブルの Analytics 階層の保持期間を構成する。あるいは Defender XDR ストリーミング API／MDE の Raw Data Streaming API で外部サービスへストリーミングする。ただし<strong>データ保持はストリーミング API を実装・有効化した初日から開始される</strong>（過去に遡らない）点に注意が必要である（S-40／S-54）。</p>
+
+<h3>5.6 ネットワーク保護の例外</h3>
+<p>カスタムネットワークインジケーターに関して、「ネットワーク保護はレピュテーションサービスを利用しており、その処理は <strong>MDE データ向けに選択した場所の外で行われる可能性がある</strong>」と明記されている（S-50）。データレジデンシー要件が厳しい環境では、この点を設計時に評価する必要がある。一方、Web コンテンツフィルターのデータは「MDE のデータ処理設定で選択したリージョンに保存され、当該リージョンのデータセンターから出ることはなく、データプロバイダーを含む第三者と共有されない」と明記されている（S-27）。</p>
+
+<h2 id="c6">第6章　アーキテクチャ選定と配置方式</h2>
+
+<h3>6.1 4 つのアーキテクチャ</h3>
+<p>公式は環境に応じて次の 4 アーキテクチャを提示している（S-05）。</p>
+<table class="tbl">
+<thead><tr><th style="width:200px">アーキテクチャ</th><th>説明</th></tr></thead>
+<tbody>
+<tr><td>クラウドネイティブ</td><td>オンプレミスの構成管理基盤がない、またはオンプレミス基盤を縮小したい企業向け。Microsoft Intune でクラウドからオンボード・構成・修復する</td></tr>
+<tr><td>共同管理（Co-management）</td><td>オンプレミスとクラウドの両方のワークロードを持つ組織向け。Configuration Manager と Intune を併用する</td></tr>
+<tr><td>オンプレミス</td><td>Configuration Manager や Active Directory Domain Services への投資を最大限活用しつつ、MDE のクラウド機能を利用する</td></tr>
+<tr><td>評価とローカルオンボーディング</td><td>既存の管理・展開ツールを持たない SOC の評価・パイロット向け。DMZ など管理基盤のない小規模環境にも使用</td></tr>
+</tbody>
+</table>
+
+<h3>6.2 OS 別の展開ツール</h3>
+<table class="tbl">
+<thead><tr><th style="width:230px">エンドポイント</th><th>展開ツール</th></tr></thead>
+<tbody>
+<tr><td>Windows クライアント</td><td>Defender 展開ツール／Intune・MDM／Configuration Manager／ローカルスクリプト（最大 10 台）／グループポリシー／非永続 VDI 用スクリプト／Azure Virtual Desktop。Windows 8.1 は System Center Endpoint Protection と MMA</td></tr>
+<tr><td>Windows Server（サーバープラン必須）</td><td>ローカルスクリプト／Defender for Cloud 統合／Configuration Manager／グループポリシー／VDI スクリプト／Defender 展開ツール（Windows Server 2008 R2 SP1）／SAP 向けガイダンス</td></tr>
+<tr><td>macOS</td><td>Intune／JAMF Pro／ローカルスクリプト（手動展開）／その他 MDM</td></tr>
+<tr><td>Linux サーバー（サーバープラン必須）</td><td>Defender 展開ツール（推奨）／インストーラースクリプト／Ansible／Chef／Puppet／SaltStack／手動展開／ゴールデンイメージ／カスタムパス／Defender for Cloud による直接オンボーディング／SAP 向けガイダンス</td></tr>
+<tr><td>Android</td><td>Microsoft Intune</td></tr>
+<tr><td>iOS</td><td>Microsoft Intune／Mobile Application Manager（MAM）</td></tr>
+</tbody>
+</table>
+<p>Intune や Configuration Manager で管理されていないデバイスに対しては、<strong>Defender for Endpoint セキュリティ設定管理</strong>を使って Intune から直接セキュリティ構成を受け取らせることができる（S-05、第25章）。</p>
+
+<h3>6.3 リングベースの展開</h3>
+<p>公式が例示する展開リングは、評価（リング 1：50 台）、パイロット（リング 2：次の 50〜100 台を本番環境で）、完全展開（リング 3：残りをより大きな増分で）である。各リングの終了条件として、デバイスがデバイスインベントリに表示されること、アラートがダッシュボードに表示されること、検出テストの実行、模擬攻撃の実行が挙げられている（S-06）。</p>
+<p>既存展開の更新検証について、Windows は <strong>Security Update Validation Program（SUVP）</strong>を用いて Patch Tuesday 前にテストすること、macOS と Linux は一部の端末を <strong>Beta チャネル</strong>で運用することが推奨されている。チャネルは Beta → Preview → Current の順で更新が到達する。<strong>初回インストール後にチャネルを変更するには製品の再インストールが必要</strong>（既存パッケージのアンインストール → チャネル再構成 → 新しい場所からのインストール）である（S-06）。</p>
+
+<h2 id="c7">第7章　ネットワーク要件（標準／合理化接続）</h2>
+
+<h3>7.1 2 つの接続方式</h3>
+<p>MDE には「標準（Standard）」と「合理化（Streamlined）」の 2 つの接続方式があり、オンボーディングパッケージのダウンロード時に選択する。合理化接続は、MDE のコアサービス向けトラフィックを単一の簡略化ドメインに集約する（S-11）。</p>
+<ul>
+<li>商用デバイス：<code>*.endpoint.security.microsoft.com</code></li>
+<li>米国政府機関デバイス（プレビュー）：<code>*.endpoint.security.microsoft.us</code></li>
+</ul>
+<p>この簡略化ドメインに集約されるのは、クラウド提供保護（MAPS）、マルウェアサンプル送信ストレージ、Auto-IR サンプルストレージ、MDE のコマンド＆コントロール、MDE のサイバーデータ・診断データである。</p>
+<div class="warn">
+<p><strong>合理化接続に関する 3 つの確定事項</strong>（S-11）</p>
+<ul style="margin-bottom:0">
+<li>合理化接続は<strong>機能やエンドユーザー体験を変えない</strong>。変わるのは接続に使う URL／IP だけである。</li>
+<li><strong>旧サービス URL を廃止する計画はない</strong>。標準接続でオンボードしたデバイスは動作し続ける。ただし将来のサービスに備え、簡略化ドメインへの接続性は確保しておくことが推奨されている。</li>
+<li>サービス接続は<strong>証明書ピン留めと TLS</strong>を使用しており、<strong>トラフィック検査（SSL インスペクション）は非サポート</strong>。接続はユーザー起点ではなくデバイス起点であるため、<strong>プロキシのユーザー認証を強制すると接続が壊れる</strong>。</li>
+</ul>
+</div>
+
+<h3>7.2 合理化接続の前提条件</h3>
+<p>Windows では <strong>SENSE バージョン 10.8040.*（2022-03-08）以降</strong>、Defender Antivirus は<strong>マルウェア対策クライアント 4.18.2211.5</strong>、<strong>エンジン 1.1.19900.2</strong>、<strong>セキュリティインテリジェンス 1.391.345.0</strong> が必要である。OS 別の必須 KB は第II編 <code>NET</code> 区分に収録した（S-11）。</p>
+<p>対応 OS は Windows 10 1809 以降、Windows 11、Windows Server 2019 以降、完全更新済みかつ最新統合ソリューション（MSI 導入）の Windows Server 2012 R2／2016、Azure Stack HCI OS 23H2 以降、macOS／Linux は MDE 製品バージョン <code>101.24022.*</code> 以降である。Windows 10 1607／1703／1709／1803 は合理化オンボーディングパッケージを利用できるが、<strong>より長い URL リストが必要</strong>である（S-11／S-12）。</p>
+<div class="warn">
+<p><strong>MMA エージェントで動作するデバイスは合理化接続に対応しない</strong>（Windows 7、Windows 8.1、Windows Server 2008 R2、統合エージェントへ移行していない Server 2012／2016）。これらは標準 URL セットを使い続ける必要がある（S-11）。</p>
+</div>
+
+<h3>7.3 静的 IP 範囲という選択肢</h3>
+<p>ホスト名解決やワイルドカードに対応できないネットワーク機器向けに、URL の代替として MDE 専用の静的 IP 範囲を使用できる。IP は Azure サービスタグで提供される（S-11／S-12）。</p>
+<table class="tbl">
+<thead><tr><th style="width:300px">サービスタグ</th><th>含まれる MDE サービス</th></tr></thead>
+<tbody>
+<tr><td><code>MicrosoftDefenderForEndpoint</code></td><td>クラウド提供保護（MAPS）、マルウェアサンプル送信ストレージ、Auto-IR サンプルストレージ、コマンド＆コントロール（応答アクション）、ネイティブ構成管理</td></tr>
+<tr><td><code>OneDsCollector</code></td><td>MDE のサイバーデータ・診断データ。<strong>このタグのトラフィックは MDE に限定されず、他の Microsoft サービスの診断データを含みうる</strong></td></tr>
+</tbody>
+</table>
+<div class="warn">
+<p><strong>IP 方式を採る場合、EDR サイバーデータサービス（OneDsCollector）は別途構成しなければならない。</strong>EDR サイバーデータは URL レベルでのみ集約されており、<code>MicrosoftDefenderForEndpoint</code> サービスタグの IP には含まれない。加えて SmartScreen、CRL、Windows Update などへの接続性は引き続き維持する必要がある（S-11／S-12）。</p>
+</div>
+
+<h3>7.4 合理化接続でも残る依存先</h3>
+<p>簡略化ドメインは「コアサービスの URL を置き換える」ものであり、OS やデプロイツールが必要とする補助サービスは置き換えない。公式が挙げる主な補助エンドポイントは次のとおり（S-12）。</p>
+<table class="tbl">
+<thead><tr><th style="width:200px">用途</th><th style="width:290px">URL</th><th style="width:70px">区分</th><th>対象 OS</th></tr></thead>
+<tbody>
+<tr><td>MDE コアサービス</td><td><code>*.endpoint.security.microsoft.com</code></td><td>必須</td><td>すべて</td></tr>
+<tr><td>Web／ネットワーク保護</td><td><code>*.smartscreen-prod.microsoft.com</code>／<code>*.smartscreen.microsoft.com</code></td><td>必須</td><td>すべて（カスタム URL／IP インジケーターに必須）</td></tr>
+<tr><td>SmartScreen アプリ実行チェック</td><td><code>*.smartscreen.microsoft.com</code>／<code>*.checkappexec.microsoft.com</code>／<code>*.urs.microsoft.com</code></td><td>任意</td><td>Windows</td></tr>
+<tr><td>IPv6 接続性プローブ</td><td><code>reflector.defender.microsoft.com</code></td><td>任意</td><td>すべて</td></tr>
+<tr><td>Linux 内部構成管理</td><td><code>https://config.edge.skype.com/config/v1</code></td><td>必須</td><td>Linux（URL 中の "skype" は後方互換のための遺物）</td></tr>
+<tr><td>Linux 製品リポジトリ</td><td><code>packages.microsoft.com</code></td><td>必須</td><td>Linux（別手段で配布する場合は任意）</td></tr>
+<tr><td>Linux 展開ツールのダウンロード</td><td><code>msdefender.download.prss.microsoft.com</code></td><td>必須</td><td>Linux（Defender 展開ツール使用時）</td></tr>
+<tr><td>セキュリティインテリジェンス／プラットフォーム更新</td><td><code>go.microsoft.com</code>／<code>definitionupdates.microsoft.com</code> ほか</td><td>必須</td><td>すべて（中央配布時は任意）</td></tr>
+<tr><td>Windows Update 経由の更新</td><td><code>*.update.microsoft.com</code>／<code>*.delivery.mp.microsoft.com</code>／<code>*.windowsupdate.com</code> ほか</td><td>必須</td><td>Windows（中央配布時は任意）</td></tr>
+<tr><td>証明書検証</td><td><code>www.microsoft.com/pkiops/*</code>／<code>www.microsoft.com/pki/*</code>／<code>ctldl.windowsupdate.com</code>／<code>crl.microsoft.com</code>（いずれもポート 80）</td><td>必須</td><td>Windows</td></tr>
+<tr><td>ライブ応答（プッシュ通知モデル）</td><td><code>login.microsoftonline.com</code>／<code>*.wns.windows.com</code>／<code>login.live.com</code></td><td>任意</td><td>Windows クライアント。<strong>プロキシ経由では利用できない</strong></td></tr>
+<tr><td>脆弱性管理ネットワークスキャナー</td><td><code>*.security.microsoft.com</code>／<code>*.blob.core.windows.net/networkscannerstable/*</code>／<code>login.windows.net</code></td><td>任意</td><td>Windows 8／Server 2012 以降</td></tr>
+</tbody>
+</table>
+<p>Defender ポータル自体へのアクセスにも URL 群（<code>security.microsoft.com</code>、<code>*.api.security.microsoft.com</code>、<code>*.securitycenter.windows.com</code>、Entra ID のサインイン用 URL、オンボーディングパッケージのダウンロードに使う <code>*.blob.core.windows.net</code> ほか）が必要だが、これらは全デバイスから到達可能である必要はない（S-12）。</p>
+
+<h3>7.5 接続性の検証</h3>
+<p>オンボーディング前の接続性確認には MDE クライアントアナライザー（Windows／Xplat）を使用する。合理化接続をテストするには、<code>mdeclientanalyzer.cmd -o &lt;オンボーディング cmd のパス&gt;</code>（パッケージのパラメーターを使用）または <code>mdeclientanalyzer.cmd -g &lt;GW_US|GW_EU|GW_UK&gt;</code>（テナントの地理に応じた指定）を実行する。<strong>未オンボードのデバイスに対しては既定で標準 URL セットに対してテストが行われる</strong>ため、上記スイッチが必要である（S-11）。</p>
+
+<h2 id="c8">第8章　プロキシ構成</h2>
+
+<h3>8.1 2 系統のプロキシ設定</h3>
+<p>公式は「MDE では <strong>EDR 用</strong>と <strong>Microsoft Defender Antivirus 用</strong>の 2 つの異なるプロキシ設定を構成する必要がある」と明記している。両者は独立して設定でき、必要な設定も異なる（S-13）。</p>
+<p>EDR センサーは <strong>WinHTTP</strong> を使用し、<code>LocalSystem</code> アカウントのシステムコンテキストで動作する。WinHTTP の設定はブラウザーの WinINet 設定とは独立しており、次の方法でのみプロキシを検出できる。</p>
+<ul>
+<li>自動検出：透過プロキシ、WPAD（この 2 つは特別な設定不要）</li>
+<li>手動の静的構成：レジストリベースの構成、<code>netsh</code> による WinHTTP 構成（安定したトポロジのデスクトップ向け）</li>
+</ul>
+
+<h3>8.2 EDR 用の静的プロキシ（レジストリ）</h3>
+<table class="tbl">
+<thead><tr><th style="width:280px">グループポリシー</th><th style="width:290px">レジストリキー</th><th>エントリと値</th></tr></thead>
+<tbody>
+<tr><td>接続済みユーザーエクスペリエンスとテレメトリサービスの認証済みプロキシの使用を構成する</td><td><code>HKLM\Software\Policies\Microsoft\Windows\DataCollection</code></td><td><code>DisableEnterpriseAuthProxy</code> = 1（REG_DWORD）</td></tr>
+<tr><td>接続済みユーザーエクスペリエンスとテレメトリを構成する</td><td><code>HKLM\Software\Policies\Microsoft\Windows\DataCollection</code></td><td><code>TelemetryProxyServer</code> = <code>servername:port</code> または <code>ip:port</code>（REG_SZ、例 <code>10.0.0.6:8080</code>）</td></tr>
+</tbody>
+</table>
+<p>完全にオフライン（OS が CRL や Windows Update に接続できない）のデバイスで <code>TelemetryProxyServer</code> を使う場合は、<code>HKLM\SOFTWARE\Policies\Microsoft\Windows Advanced Threat Protection</code> に <code>PreferStaticProxyForHttpRequest</code>（値 1）を追加する必要がある。この値は <code>MsSense.exe</code> のバージョン <code>10.8210.*</code> 以降、または <code>10.8049.*</code> 以降でのみ有効である（S-13）。</p>
+
+<h3>8.3 Defender Antivirus 用の静的プロキシ</h3>
+<p>グループポリシー「ネットワークに接続するためのプロキシサーバーを定義する」を有効化すると、<code>HKLM\Software\Policies\Microsoft\Windows Defender</code> に <code>ProxyServer</code>（REG_SZ、<code>&lt;server or ip&gt;:&lt;port&gt;</code> 形式、<code>http://</code> または <code>https://</code> が必要）が設定される。PowerShell では <code>Set-MpPreference</code> の <code>ProxyServer</code>／<code>ProxyPacUrl</code>／<code>ProxyBypass</code> で構成できる（S-13）。</p>
+<div class="warn">
+<p><strong>Defender Antivirus のプロキシに関する 3 つの落とし穴</strong>（S-13）</p>
+<ul style="margin-bottom:0">
+<li>クラウド提供保護はレジリエンシーのため<strong>最後に成功したプロキシをキャッシュする</strong>。プロキシで SSL 検査を行うと、セキュアなクラウド接続が壊れる。</li>
+<li>Defender Antivirus は <strong>Windows Update／Microsoft Update からの更新ダウンロードに静的プロキシを使用しない</strong>。システム全体のプロキシ、または構成された内部更新ソースを、保護更新のフォールバック順序に従って使用する。</li>
+<li>完全にオフラインのデバイスで静的プロキシを使う場合、<code>HKLM\SOFTWARE\Policies\Microsoft\Windows Defender\Spynet</code> に <code>SSLOptions</code>（DWORD 値 2）を追加する必要がある。</li>
+</ul>
+</div>
+<p>複数プロキシを扱う高度な構成では「プロキシ自動構成（.pac）を定義する」「プロキシサーバーをバイパスするアドレスを定義する」の各ポリシーを使用する。<code>netsh winhttp set proxy &lt;proxy&gt;:&lt;port&gt;</code> はシステム全体の静的プロキシを設定するため、<strong>WinHTTP を既定プロキシで使用するすべてのアプリケーションと Windows サービスに影響する</strong>点に注意する（S-13）。</p>
+
+<h3>8.4 フォワードプロキシ環境での可視性</h3>
+<p>フォワードプロキシをインターネットへのゲートウェイとして使用する場合、ネットワーク保護を用いて「フォワードプロキシの背後で発生した接続イベント」を調査できる（S-13）。</p>
+
+<h2 id="c9">第9章　オンボーディングとオフボーディング</h2>
+
+<h3>9.1 オンボーディングパッケージの取得</h3>
+<p>Microsoft Defender ポータルの <strong>システム &gt; 設定 &gt; エンドポイント &gt; デバイス管理 &gt; オンボーディング</strong>で、OS、接続タイプ（標準／合理化）、展開方法を選択してパッケージをダウンロードする（S-06）。Windows クライアント向けのローカルスクリプトパッケージは <code>GatewayWindowsDefenderATPOnboardingPackage.zip</code> で、中には <code>WindowsDefenderATPLocalOnboardingScript.cmd</code> が 1 つだけ含まれる（S-08）。</p>
+
+<h3>9.2 ローカルスクリプト方式の適用範囲</h3>
+<div class="warn">
+<p>ローカルスクリプトは<strong>「10 台以下」の限られたデバイスに対してのみ</strong>推奨される方式である（ポータル上の表記も「Local script (for up to 10 devices)」）。本番環境では Intune、グループポリシー、Configuration Manager 等を使用する（S-08）。</p>
+</div>
+
+<h3>9.3 サンプル収集設定</h3>
+<p>各デバイスのレジストリ <code>HKLM\SOFTWARE\Policies\Microsoft\Windows Advanced Threat Protection</code> にある <code>AllowSampleCollection</code>（DWORD）が、ポータルからの詳細分析要求時にサンプルを収集できるかを制御する。<code>0</code> はサンプル共有を許可しない、<code>1</code> はすべてのファイル種別の共有を許可する。<strong>レジストリキーが存在しない場合の既定値は 1</strong> である（S-08）。</p>
+
+<h3>9.4 Defender 展開ツール（DDT）</h3>
+<p>Defender 展開ツールは、前提条件の処理、旧ソリューションからの移行自動化、複雑なオンボーディングスクリプトの排除を目的とした軽量・自己更新型のアプリケーションである。対応 OS は Windows 7 SP1、Windows Server 2008 R2 SP1、Windows Server 2012 R2／2016／2019／2022／2025、Windows 10（1809 以降）、Windows 11（全バージョン）（S-09）。</p>
+<table class="tbl">
+<thead><tr><th style="width:210px">特徴</th><th>内容</th></tr></thead>
+<tbody>
+<tr><td>展開キーの入力</td><td>ツールの使用にはポータルのオンボーディングページで生成したキーの入力が必要。誤ったオンボーディングを防ぐガードレール</td></tr>
+<tr><td>カスタム有効期限</td><td>展開パッケージに有効期限を指定できる。<strong>最長 1 年</strong>。公式は「有効期間をできるだけ短くすること」を推奨</td></tr>
+<tr><td>パッケージの可視化</td><td><strong>設定 &gt; エンドポイント &gt; 展開パッケージ</strong>でアクティブ／期限切れ／非表示のパッケージを一覧できる</td></tr>
+<tr><td>パッシブモード対応</td><td>サーバー OS と Windows 7 では Defender Antivirus をパッシブモードに設定可能（<code>-Passive</code>）</td></tr>
+<tr><td>オフライン対応</td><td>接続が一時的に利用できない場合でもオンボーディング／オフボーディングが可能</td></tr>
+<tr><td>VDI 対応</td><td>同一ホスト名で削除・再作成されるデバイスをポータル上で単一デバイスとして扱える</td></tr>
+</tbody>
+</table>
+<p>前提条件として、ツール自体のダウンロード・更新元である <code>definitionupdates.microsoft.com</code> へのアクセスが必要である。<strong>同ドメインはコンテンツ配信基盤でホストされるため、他の MDE クラウドサービスと異なり静的・予測可能な IP 範囲を持たない</strong>（S-09）。Windows 7 SP1／Server 2008 R2 SP1 では x64 版であること、SHA-2 コード署名用の <code>KB4474419</code>、サービススタック更新 <code>KB4490628</code>、Server 2008 R2 では .NET 3.5 以上が追加要件となる。展開ツールのログは <code>C:\ProgramData\Microsoft\DefenderDeploymentTool\DefenderDeploymentTool-&lt;COMPUTERNAME&gt;.log</code> に出力され、終了コードは 0（成功）から 1000（未指定のエラー）まで公式に定義されている（第II編 <code>ONB</code> 区分）。</p>
+
+<h3>9.5 オフボーディング</h3>
+<div class="warn">
+<p><strong>オフボーディングパッケージはダウンロード日から 7 日で失効する。</strong>失効したパッケージをデバイスへ送っても拒否される。ダウンロード時に有効期限が通知され、ファイル名にも日付が含まれる（<code>WindowsDefenderATPOffboardingScript_valid_until_YYYY-MM-DD.cmd</code>）（S-08）。</p>
+</div>
+<p>オンボーディングポリシーとオフボーディングポリシーを同一デバイスに同時展開してはならない（予測不能な衝突が起きる）。オフボーディング後、デバイスはセンサーデータの送信を停止するが、<strong>アラートへの参照を含むデータは最大 6 か月保持される</strong>（S-08）。</p>
+
+<h3>9.6 デバイスの健全性状態</h3>
+<p>デバイスは「アクティブ」「非アクティブ」「構成ミス」に分類される（S-14）。</p>
+<table class="tbl">
+<thead><tr><th style="width:200px">状態</th><th>定義・原因</th></tr></thead>
+<tbody>
+<tr><td>非アクティブ（Inactive）</td><td><strong>7 日を超えて</strong>使用されていない、再インストール・改名された（旧エンティティが非アクティブとして残る）、オフボードされた（<strong>7 日後</strong>に非アクティブへ変化）、または<strong>7 日を超えて</strong>いずれのチャネルにもシグナルを送っていない</td></tr>
+<tr><td>構成ミス：通信障害（Impaired communications）</td><td>デバイスとサービス間の通信が限定的。WinHTTP による到達性とプロキシ構成、サービス URL への許可を確認する</td></tr>
+<tr><td>構成ミス：センサーデータなし（No sensor data）</td><td>サービスとの通信はあるが部分的なセンサーデータしか報告できない。インターネット接続、サービス URL、Windows 診断データサービスの自動起動、Defender Antivirus がポリシーで無効化されていないこと（ELAM ドライバー）を確認する</td></tr>
+</tbody>
+</table>
+<p>macOS デバイスが約 48 時間以上スリープした場合（週末など）、コマンド＆コントロールチャネルのデータは送られるがサイバーチャネルのデータは送られない。稼働後の最初の営業日に使用されればアクティブとして表示される（S-14）。</p>
+
+<h2 id="c10">第10章　Windows Server とダウンレベル OS</h2>
+
+<h3>10.1 サーバーオンボーディングの選択肢</h3>
+<p>Windows Server 2012 R2 以降、Windows Server 1803、Azure Stack HCI OS 23H2 以降では、ローカルスクリプト、Defender for Servers、Configuration Manager、グループポリシー、VDI スクリプト、Defender for Cloud 経由のオンボーディングが利用できる。Linux サーバーではインストーラースクリプト、Ansible、Chef、Puppet、SaltStack、手動展開、Defender for Cloud 直接オンボーディングが利用できる（S-10）。</p>
+
+<h3>10.2 Server 2016／2012 R2 の統合ソリューション</h3>
+<p>2022 年 4 月以前の実装では Microsoft Monitoring Agent（MMA）が必要だったが、統合ソリューションパッケージは依存関係とインストール手順を削減し、機能セットを大幅に拡張した。導入されるコンポーネントは次のとおり（S-10）。</p>
+<table class="tbl">
+<thead><tr><th style="width:260px">サーバーバージョン</th><th style="width:230px">Microsoft Defender Antivirus</th><th>EDR センサー</th></tr></thead>
+<tbody>
+<tr><td>Windows Server 2012 R2</td><td>インストールされる</td><td>インストールされる</td></tr>
+<tr><td>Windows Server 2016</td><td>組み込み</td><td>インストールされる</td></tr>
+<tr><td>Windows Server 2019 以降</td><td>組み込み</td><td>組み込み</td></tr>
+</tbody>
+</table>
+<p>前提条件として、2021-09-14 以降のサービススタック更新（SSU）と 2018-09-20 以降の最新累積更新（LCU）の適用、Defender Antivirus 機能の有効化と最新化が求められる。Windows Server 2016 では Defender Antivirus を<strong>機能としてインストールし、完全に更新してから</strong>インストールする必要がある（S-10）。</p>
+<div class="warn">
+<p><strong>統合ソリューションの既知の制限</strong>（S-10）</p>
+<ul style="margin-bottom:0">
+<li>新規インストール前に<strong>必ずポータルから最新のインストーラーパッケージをダウンロード</strong>する（インストールパッケージは毎月更新される）。インストール後の更新にはインストーラーの再実行は不要で、再実行するとオフボードを先に求められる。</li>
+<li>低速ディスクのマシンでは、サービスインストールのタイムアウトにより <code>Couldn't find c:\program files\windows defender\mpasdesc.dll, - 310 WinDefend</code> で失敗することがある。</li>
+<li>Windows Server 2016／2012 R2 の UI は基本操作のみ。ユーザー操作を前提とする機能は期待どおり動作しない可能性があり、<strong>管理対象サーバーでは UI を有効化しない／ユーザー操作を要求しない運用が推奨</strong>されている。</li>
+<li><strong>OS のインプレースアップグレードがサポートされるのは Windows 10／11 と Windows Server 2019 以降のみ。</strong>Windows Server 2016 以前では、OS アップグレード前に MDE をオフボードしアンインストールする必要がある。</li>
+<li>Configuration Manager で新ソリューションを自動展開するにはバージョン <strong>2207 以降</strong>が必要（2107＋ホットフィックスロールアップでも可能だが追加手順が必要）。</li>
+</ul>
+</div>
+<p>EDR センサーの定期更新は <strong>KB5005292</strong>（「Microsoft Defender for Endpoint update for EDR Sensor」）で提供され、WSUS／Configuration Manager のカタログではカテゴリ「Microsoft Defender for Endpoint」に現れる（S-10／S-19）。</p>
+
+<h3>10.3 サーバーにおける非 Microsoft ウイルス対策との併用</h3>
+<div class="warn">
+<p><strong>Defender Antivirus をパッシブモードにする場合、MDE へオンボードする前に <code>ForceDefenderPassiveMode</code> を設定しなければならない</strong>（S-15）。</p>
+<ul style="margin-bottom:0">
+<li>パス：<code>HKLM\SOFTWARE\Policies\Microsoft\Windows Advanced Threat Protection</code>／名前：<code>ForceDefenderPassiveMode</code>／型：<code>REG_DWORD</code>／値：<code>1</code></li>
+<li><strong>プラットフォームバージョン 4.18.2208.0 以降</strong>、サーバーが MDE にオンボードされている場合、<strong>改ざん防止はアクティブモードへの切り替えは許可するがパッシブモードへの切り替えは許可しない</strong>。いったんアクティブモードになると、<code>ForceDefenderPassiveMode</code> を 1 に設定しても戻せない。</li>
+<li>同バージョン以降、「Windows Defender を無効にする」グループポリシー設定は Windows Server 2012 R2 以降で Defender Antivirus を完全には無効化せず、<strong>パッシブモードに置く</strong>挙動に変わった。ただしオンボード前から当該ポリシーが適用済みであった場合は、無効のまま維持される。</li>
+</ul>
+</div>
+<p>Windows Server で非 Microsoft 製品を使う場合、Defender Antivirus は <code>Uninstall-WindowsFeature Windows-Defender</code>（Server 2016 では <code>Windows-Defender-Gui</code> も）でアンインストールできる。除去を完了するにはサーバーの再起動が必要である（S-15）。McAfee Endpoint Security／VirusScan Enterprise が動作するサーバーに MDE をインストールする場合、Defender Antivirus が削除・無効化されないよう McAfee 側プラットフォームの更新が必要になる場合がある（S-10）。</p>
+
+<h3>10.4 Defender for Cloud との統合</h3>
+<p>Defender for Cloud でサーバーを監視すると <strong>MDE テナントが自動的に作成される</strong>。データはプロビジョニング時に特定されたテナントの地理的位置（米国顧客は US、欧州顧客は EU、英国顧客は UK）に保存される。MDE を先に使用していた場合は、後から Defender for Cloud と統合しても、テナント作成時に指定した場所に保存される。<strong>構成後に保存場所を変更することはできない</strong>（S-10）。</p>
+<p>Office 365 GCC の顧客では、この統合によるサーバーエンドポイント監視は現時点で利用できない。また<strong>Defender for Cloud 経由でオンボードされた Linux サーバーは、初期構成として Defender Antivirus がパッシブモードで動作する</strong>（S-10）。</p>
+
+<h3>10.5 ダウンレベル OS（Windows 7 SP1／Server 2008 R2 SP1）</h3>
+<p>2026-05 に、Windows 7 SP1 および Windows Server 2008 R2 SP1 向けの「Defender エンドポイントセキュリティソリューション」が一般提供となった。Defender 展開ツールで導入する（S-61）。主な制限は次のとおり（S-09）。</p>
+<ul>
+<li>ウイルス対策のローカル UI は存在しない。ローカルで設定を管理するには PowerShell 5.1 以降が必要</li>
+<li>グループポリシーによる構成は、ドメインコントローラー上の中央ストアと更新済みテンプレートでサポート。ローカルグループポリシーで設定する場合は <code>WindowsDefender.admx/.adml</code> を新しいバージョン（Windows 11）へ手動更新する必要がある</li>
+<li>インストール先は <code>C:\Program Files\Microsoft Defender for Endpoint</code></li>
+<li><strong>Windows 7 では <code>-passive</code> でパッシブモードにできるが、その後 <code>ForceDefenderPassiveMode</code> レジストリでアクティブモードへ戻すことはできない</strong>。アクティブモードにするにはオフボードとアンインストールを行い、パッシブモードパラメーターなしで展開ツールを再実行する必要がある</li>
+</ul>
+
+<h2 id="c11">第11章　次世代保護と Defender Antivirus の動作モード</h2>
+
+<h3>11.1 3 つの状態</h3>
+<p>Microsoft Defender Antivirus は次の 3 状態のいずれかで動作する（S-15）。</p>
+<ul>
+<li><strong>アクティブモード</strong>：主たるウイルス対策アプリ。ファイルをスキャンし、脅威を修復し、検出情報を管理ツールへ報告する</li>
+<li><strong>パッシブモードまたは EDR ブロックモード</strong>：主たるウイルス対策アプリではない。ファイルは EDR によってスキャンされ、EDR ブロックモードが脅威を修復しうるが、Defender Antivirus 自体は修復しない</li>
+<li><strong>無効またはアンインストール</strong>：ファイルはスキャンされず、脅威は修復されない</li>
+</ul>
+<p>状態の確認は <code>Get-MpComputerStatus | select AMRunningMode</code> で行い、<code>Normal</code>／<code>Passive</code>／<code>EDR Block Mode</code> のいずれかが返る。</p>
+
+<h3>11.2 状態決定のマトリクス</h3>
+<table class="tbl">
+<thead><tr><th style="width:290px">ウイルス対策ソリューション</th><th style="width:120px">MDE へオンボード</th><th style="width:150px">Smart App Control</th><th>Defender Antivirus の状態</th></tr></thead>
+<tbody>
+<tr><td>Microsoft Defender Antivirus</td><td>はい</td><td>On／Evaluation／Off</td><td>アクティブモード</td></tr>
+<tr><td>Microsoft Defender Antivirus</td><td>いいえ</td><td>Off／Evaluation</td><td>アクティブモード</td></tr>
+<tr><td>Microsoft Defender Antivirus</td><td>いいえ</td><td>On</td><td>ハイブリッドモード</td></tr>
+<tr><td>非 Microsoft 製ウイルス対策</td><td>はい／いいえ</td><td>Evaluation／On</td><td>パッシブモード</td></tr>
+<tr><td>非 Microsoft 製ウイルス対策</td><td>いいえ</td><td>Off</td><td>無効</td></tr>
+</tbody>
+</table>
+<p>Windows 10／11 のクライアントでは非 Microsoft 製ウイルス対策を入れると<strong>自動的に</strong>無効モードへ移行する。一方 <strong>Windows Server（2012 R2 以降、1803 以降、Azure Stack HCI 23H2 以降）では自動的にパッシブモードへ移行しない</strong>ため、明示的な設定が必要である（S-15、第10章）。</p>
+
+<h3>11.3 パッシブモードの要件</h3>
+<p>パッシブモードで動作させるには、OS 要件（Windows 10 以降、Windows Server 2019 以降／1803 以降／Azure Stack HCI 23H2 以降、または統合ソリューションでオンボードした Server 2012 R2／2016）に加え、Defender Antivirus がインストールされていること、非 Microsoft 製ウイルス対策が主たる製品として導入されていること、MDE にオンボードされていること、そして<strong>Windows セキュリティセンターサービスが有効であること</strong>が必要である（S-15）。</p>
+<div class="warn">
+<p><strong>Windows クライアントで「Windows セキュリティセンターサービス」が無効化されていると、Defender Antivirus は非 Microsoft 製ウイルス対策のインストールを検出できず、アクティブのままとなる。</strong>その結果、2 つの製品が同時にアクティブ保護を提供しようとして競合し、パフォーマンスに影響する。この構成はサポートされない（S-15）。</p>
+</div>
+
+<h3>11.4 モード別の機能可否</h3>
+<table class="tbl">
+<thead><tr><th style="width:280px">保護機能</th><th style="width:110px">アクティブ</th><th style="width:150px">パッシブ</th><th>無効／アンインストール</th></tr></thead>
+<tbody>
+<tr><td>リアルタイム保護</td><td>動作</td><td>注 1 参照</td><td>不可</td></tr>
+<tr><td>クラウド提供保護</td><td>動作</td><td><strong>不可</strong></td><td>不可</td></tr>
+<tr><td>ネットワーク保護</td><td>動作</td><td><strong>不可</strong></td><td>不可</td></tr>
+<tr><td>ASR ルール</td><td>動作</td><td><strong>不可</strong></td><td>不可</td></tr>
+<tr><td>ファイルスキャンと検出情報</td><td>動作</td><td>動作（注 2）</td><td>不可</td></tr>
+<tr><td>脅威の修復</td><td>動作</td><td>注 3 参照</td><td>不可</td></tr>
+<tr><td>セキュリティインテリジェンス更新</td><td>動作</td><td>動作（注 4）</td><td>不可</td></tr>
+<tr><td>データ損失防止（Endpoint DLP）</td><td>動作</td><td>動作</td><td>不可</td></tr>
+<tr><td>制御されたフォルダーアクセス（CFA）</td><td>動作</td><td><strong>不可</strong></td><td>不可</td></tr>
+<tr><td>Web コンテンツフィルター</td><td>動作</td><td>注 5 参照</td><td>不可</td></tr>
+<tr><td>デバイスコントロール</td><td>動作</td><td>動作</td><td>不可</td></tr>
+<tr><td>PUA 保護</td><td>動作</td><td><strong>不可</strong></td><td>不可</td></tr>
+</tbody>
+</table>
+<ol>
+<li><strong>注 1</strong>：パッシブモードでは、Endpoint DLP が無効ならリアルタイム保護も動作監視も無効。Endpoint DLP が有効なら「DLP 固有の機能に限り」有効化されるが、<strong>ウイルス対策としてのブロックや強制は行わない</strong>。この場合、Defender Antivirus と MDE のバイナリを非 Microsoft 製品の除外リストに追加する必要がある。</li>
+<li><strong>注 2</strong>：パッシブモードでは<strong>スケジュールスキャンが実行されない</strong>（構成されていても無視される）。例外は、(a)「コンピューターの電源が入っていて未使用のときのみスケジュールスキャンを開始する」が「未構成または有効」の場合（タスクスケジューラのタスクが作成される）、(b)「キャッチアップクイックスキャンを有効にする」が有効の場合（既定 30 日ごとにキャッチアップクイックスキャンが継続）、(c)「セキュリティインテリジェンス更新後のスキャンを有効にする」が「未構成または有効」の場合（更新後にクイックスキャンが発生）。</li>
+<li><strong>注 3</strong>：パッシブモードでは脅威を修復しない。ただし<strong>EDR ブロックモードは修復できる</strong>。EDR ブロックモードが修復した場合、Defender Antivirus をソースとするアラートが表示されることがある。</li>
+<li><strong>注 4</strong>：<strong>セキュリティインテリジェンス更新のケイデンスは Windows Update の設定のみで制御される。</strong>Defender 固有の更新スケジューラー（日次／週次の時刻指定、間隔指定）はパッシブモードでは無視される。</li>
+<li><strong>注 5</strong>：パッシブモードでは Web コンテンツフィルターは <strong>Microsoft Edge でのみ</strong>動作する。</li>
+</ol>
+<div class="note">
+<p>公式は「パッシブモードや EDR ブロックモードで運用している場合、リアルタイム保護、クラウド提供保護、限定的な定期スキャンなどの機能を<strong>オフにしてはならない</strong>」と明記している。また <code>wscsvc</code>、<code>SecurityHealthService</code>、<code>MsSense</code>、<code>Sense</code>、<code>WinDefend</code>、<code>MsMpEng</code> の各サービス・プロセスを無効化・停止・変更してはならない（重大な不安定化を招く）（S-15）。<strong>EDR の応答アクションはパッシブモードでも常に動作する</strong>（EDR ブロックモードでない場合も含む）。</p>
+</div>
+
+<h3>11.5 EDR in block mode</h3>
+<p>EDR ブロックモードは、Defender Antivirus がパッシブモードのときに、EDR が検出した悪意のあるアーティファクト（主たる非 Microsoft 製品が見逃した可能性のあるもの）を修復する機能である（S-32）。</p>
+<table class="tbl">
+<thead><tr><th style="width:230px">要件</th><th>内容</th></tr></thead>
+<tbody>
+<tr><td>権限</td><td>Entra ID の全体管理者またはセキュリティ管理者ロール</td></tr>
+<tr><td>OS</td><td>Windows 11、Windows 10（全リリース）、Windows Server 2019 以降、Windows Server 1803 以降、Windows Server 2016／2012 R2（統合ソリューション）</td></tr>
+<tr><td>ライセンス</td><td>MDE Plan 2、かつデバイスがオンボード済みであること</td></tr>
+<tr><td>Defender Antivirus</td><td>インストール済みで、アクティブまたはパッシブモードで動作していること</td></tr>
+<tr><td>クラウド提供保護</td><td>有効であること</td></tr>
+<tr><td>プラットフォーム</td><td><code>4.18.2001.10</code> 以上（<code>Get-MpComputerStatus</code> の AMProductVersion）</td></tr>
+<tr><td>エンジン</td><td><code>1.1.16700.2</code> 以上（AMEngineVersion）</td></tr>
+</tbody>
+</table>
+<div class="warn">
+<p><strong>EDR ブロックモードはパッシブモードの制限を埋めるものではない。</strong>公式は「Defender Antivirus のリアルタイム保護がパッシブモードのとき、EDR ブロックモードはすべての保護を提供できない」と明記し、オンアクセススキャンを含むリアルタイム保護が利用できないこと、<strong>ネットワーク保護・ASR ルール・インジケーター（ファイルハッシュ、IP、URL、証明書）は Defender Antivirus がアクティブモードのときにのみ利用できる</strong>ことを挙げている。これらの機能は非 Microsoft 製ウイルス対策側に備わっていることが前提とされる（S-32）。</p>
+<p style="margin-bottom:0">また <strong>EDR ブロックモードは Defender Antivirus に定義された除外を尊重するが、MDE のインジケーターは尊重しない</strong>（S-32）。</p>
+</div>
+<p>プラットフォームバージョン <code>4.18.2202.X</code> 以降は Intune の CSP（<code>Configuration/PassiveRemediation</code>）で特定のデバイスグループを対象に設定できる。テナント全体の設定は引き続き Defender ポータルの<strong>設定 &gt; エンドポイント &gt; 全般 &gt; 高度な機能</strong>で行う。グループポリシーでは<strong>コンピューターの構成 &gt; 管理用テンプレート &gt; Windows コンポーネント &gt; Microsoft Defender Antivirus &gt; 機能 &gt; EDR ブロックモードを有効にする</strong>で構成する（S-32）。</p>
+
+<h2 id="c12">第12章　クラウド保護・サンプル送信・ブロックレベル</h2>
+
+<h3>12.1 クラウド保護（MAPS）</h3>
+<p>クラウド提供保護は Microsoft Advanced Protection Service（MAPS）とも呼ばれ、Intelligent Security Graph と機械学習モデルを用いて新規・新興の脅威をほぼ即時に識別する。<strong>クラウド保護は既定で有効</strong>だが、過去の組織ポリシーで無効化されている場合は再有効化が必要である（S-16／S-17）。</p>
+
+<h3>12.2 クラウド保護に依存する機能</h3>
+<table class="tbl">
+<thead><tr><th style="width:330px">機能</th><th>サブスクリプション要件</th></tr></thead>
+<tbody>
+<tr><td>クラウドのメタデータとの照合</td><td>MDE Plan 1 または Plan 2</td></tr>
+<tr><td>クラウド保護とサンプル送信</td><td>MDE Plan 1 または Plan 2</td></tr>
+<tr><td>ブロックアットファーストサイト</td><td>MDE Plan 1 または Plan 2</td></tr>
+<tr><td>ASR ルール（一部のルールが要求）</td><td>MDE Plan 1 または Plan 2</td></tr>
+<tr><td>改ざん防止</td><td>MDE Plan 2</td></tr>
+<tr><td>緊急シグネチャ更新</td><td>MDE Plan 2</td></tr>
+<tr><td>EDR in block mode</td><td>MDE Plan 2</td></tr>
+<tr><td>インジケーター（IoC）</td><td>MDE Plan 2</td></tr>
+</tbody>
+</table>
+
+<h3>12.3 クラウドブロックレベル</h3>
+<p>クラウド保護レベルは、Defender Antivirus が疑わしいファイルをどの程度積極的にブロック・スキャンするかを制御する。<strong>クラウド保護を有効にしてからレベルを設定する</strong>（S-17）。</p>
+<table class="tbl">
+<thead><tr><th style="width:150px">PowerShell 値</th><th style="width:170px">GPO 表記</th><th style="width:150px">ConfigMgr 表記</th><th>意味</th></tr></thead>
+<tbody>
+<tr><td><code>Default</code>（未構成）</td><td>既定のブロックレベル</td><td>Normal</td><td>正規ファイルの検出リスクを増やさずに強力な検出を提供</td></tr>
+<tr><td>（GPO のみ）</td><td>中程度のブロックレベル</td><td>—</td><td>高信頼度の検出にのみ中程度の保護を提供</td></tr>
+<tr><td><code>High</code></td><td>高ブロックレベル</td><td>High</td><td>クライアント性能を最適化しつつ未知のファイルを積極的にブロック。<strong>誤検知の可能性が増える</strong></td></tr>
+<tr><td><code>HighPlus</code></td><td>高＋ブロックレベル</td><td>High with extra protection</td><td>追加の保護措置を適用。<strong>クライアント性能に影響する可能性</strong>と誤検知の増加</td></tr>
+<tr><td><code>ZeroTolerance</code></td><td>ゼロトレランス</td><td>Block unknown programs</td><td>すべての未知の実行可能ファイルをブロック</td></tr>
+</tbody>
+</table>
+<div class="warn">
+<p><strong>RSOP（Resultant Set of Policy）の落とし穴</strong>：GPO で「既定のブロックレベル」を選択すると、RSOP は値 <code>0</code> を「無効」として読むため誤解を招く結果になる。<code>HKLM\SOFTWARE\Policies\Microsoft\Windows Defender\MpEngine</code> のレジストリキーの存在を確認するか、<code>GPresult</code> を使用すること（S-17）。</p>
+</div>
+<p>ASR ルールの一部（Adobe Reader の子プロセス、メール／Web メールからの実行可能ファイル、JavaScript／VBScript からのダウンロード実行）は、<strong>EDR アラートの生成に「High plus」または「Zero tolerance」、ユーザー通知ポップアップに「High」「High plus」「Zero tolerance」</strong>が必要である（S-24、第15章）。</p>
+
+<h3>12.4 サンプル送信</h3>
+<p>PowerShell では <code>Set-MpPreference -SubmitSamplesConsent</code> で設定し、<code>SendSafeSamples</code>（既定、値 1）または <code>SendAllSamples</code>（値 3）を指定する。GPO では「詳細な分析が必要な場合にファイルサンプルを送信する」で「安全なサンプルを送信」「すべてのサンプルを送信」を選ぶ（S-17）。</p>
+<div class="warn">
+<p><strong>「常にプロンプトを表示」はデバイスの保護状態を下げる。「送信しない」はデバイスの保護状態を下げたうえ、ブロックアットファーストサイトを無効化する</strong>（S-17）。</p>
+</div>
+<p>MAPS の参加レベルは <code>MAPSReporting</code> で設定し、<code>Advanced</code>（値 2）が推奨される。<strong>Windows 10／11 では「基本（Basic）」と「詳細（Advanced）」のレポートオプションに差はなく</strong>、いずれを選んでも同じレベルのクラウド保護となる。この区別はレガシーな扱いであり、共有される情報の種類や量も変わらないと明記されている（S-17）。</p>
+
+<h3>12.5 クラウドブロックタイムアウト（拡張クラウドチェック）</h3>
+<p>ブロックアットファーストサイトは、クラウドの判定を待つ間<strong>既定で 10 秒</strong>ファイルをブロックする。ここに<strong>最大 50 秒を追加</strong>でき、<strong>合計の最大タイムアウトは 60 秒</strong>となる（S-18）。</p>
+<ul>
+<li>PowerShell：<code>Set-MpPreference -CloudExtendedTimeout &lt;0-50&gt;</code></li>
+<li>Intune／Defender ポータル：ウイルス対策ポリシーの「Cloud Extended Timeout」を「構成済み」にし、0〜50 秒を指定</li>
+<li>Configuration Manager：クラウド保護サービス設定の「拡張クラウドチェックでブロックおよびスキャンする秒数」に 0〜50 を入力</li>
+<li>グループポリシー：<strong>MpEngine &gt; 拡張クラウドチェックを構成する</strong>で 0〜50 を指定</li>
+</ul>
+<p>前提として、ブロックアットファーストサイト、クラウド保護、自動サンプル送信が有効であること、Defender Antivirus が最新であることが必要である。Windows Server については、ConfigMgr／グループポリシー／PowerShell による直接構成でこの設定がサポートされ、Intune／Defender ポータルの手順は<strong>MDE セキュリティ設定管理</strong>を通じて適用される（S-18）。</p>
+
+<h2 id="c13">第13章　スキャン設定とパフォーマンス</h2>
+
+<h3>13.1 Windows のスキャンポリシーと既定値</h3>
+<p>グループポリシー <strong>コンピューターの構成 &gt; 管理用テンプレート &gt; Windows コンポーネント &gt; Microsoft Defender Antivirus</strong> 配下の主要なスキャン設定と、未構成時の既定値は次のとおり（S-20）。</p>
+<table class="tbl">
+<thead><tr><th style="width:330px">設定（ポリシー位置）</th><th style="width:130px">既定値</th><th>PowerShell パラメーター（<code>Set-MpPreference</code>）</th></tr></thead>
+<tbody>
+<tr><td>電子メールスキャン（Scan &gt; 電子メールスキャンを有効にする）</td><td>無効</td><td><code>-DisableEmailScanning</code></td></tr>
+<tr><td>スクリプトスキャン</td><td>有効</td><td>CSP <code>Defender/AllowScriptScanning</code></td></tr>
+<tr><td>再解析ポイントのスキャン</td><td>無効</td><td>（対応パラメーターなし）</td></tr>
+<tr><td>マップされたネットワークドライブのフルスキャン</td><td>無効</td><td><code>-DisableScanningMappedNetworkDrivesForFullScan</code></td></tr>
+<tr><td>アーカイブファイルのスキャン（.zip／.rar 等）</td><td>有効</td><td><code>-DisableArchiveScanning</code>（<strong>拡張子の除外リストがこの設定に優先する</strong>）</td></tr>
+<tr><td>ネットワーク上のファイルのスキャン</td><td>無効</td><td><code>-DisableScanningNetworkFiles</code></td></tr>
+<tr><td>パックされた実行可能ファイルのスキャン</td><td>有効</td><td>（Windows 11 の各 ADMX から削除済み）</td></tr>
+<tr><td>リムーバブルドライブのスキャン（フルスキャン時のみ）</td><td>無効</td><td><code>-DisableRemovableDriveScanning</code></td></tr>
+<tr><td>アーカイブ内をスキャンするサブフォルダーの深さ</td><td>0</td><td>（対応パラメーターなし）</td></tr>
+<tr><td><strong>スキャン中の最大 CPU 使用率（%）</strong></td><td><strong>50</strong></td><td><code>-ScanAvgCPULoadFactor</code></td></tr>
+<tr><td>スキャンするアーカイブファイルの最大サイズ（KB）</td><td>制限なし（0＝無制限）</td><td>（対応パラメーターなし）</td></tr>
+<tr><td>スケジュールスキャンの低 CPU 優先度</td><td>無効</td><td>（対応パラメーターなし）</td></tr>
+<tr><td>CPU スロットリングの種類</td><td>無効</td><td><code>-ThrottleForScheduledScanOnly</code></td></tr>
+<tr><td>クイックスキャン中に除外ファイル・ディレクトリをスキャン</td><td>無効</td><td>（対応パラメーターなし）</td></tr>
+</tbody>
+</table>
+<div class="note">
+<p><strong>最大 CPU 負荷（<code>ScanAvgCPULoadFactor</code>）はハードリミットではなく、平均で上限を超えないようスキャンエンジンに与えられるガイダンスである。手動スキャンはこの設定を無視し、CPU 制限なしで実行される</strong>（S-20）。一方、<strong>MDE の応答アクションからスキャンをトリガーした場合は <code>ScanAvgCPULoadFactor</code> が適用され、未構成なら既定の 50% が上限となる</strong>（S-37）。</p>
+</div>
+
+<h3>13.2 電子メールスキャンの制約</h3>
+<p>オンデマンド・スケジュールスキャンで対象となるメールファイル形式は <code>DBX</code>、<code>MBX</code>、<code>MIME</code> である。Outlook 2003 以前で使われた（アーカイブ種別が非 Unicode の）<code>PST</code> もスキャンされるが、<strong>PST 内で検出された脅威を修復することはできない</strong>。メール内で脅威が検出された場合、手動修復を支援するため「メールの件名」と「添付ファイル名」が表示される（S-20）。</p>
+
+<h3>13.3 ネットワークドライブの扱い</h3>
+<p>すべてのサポート対象 OS で、<strong>システムレベルでマップされたネットワークドライブのみがスキャン対象</strong>となる。ユーザーが自身の資格情報で手動マップしたユーザーレベルのドライブはスキャンされない（S-20）。なお、リアルタイム保護が有効な場合、ファイルはアクセス・実行前にスキャンされ、その対象には USB ドライブなどマウントされたリムーバブルメディア上のファイルが含まれる。スキャンを実行するデバイスでリアルタイム保護／オンアクセス保護が有効なら、ネットワーク共有も対象に含まれる。</p>
+
+<h3>13.4 Linux のスキャン設定</h3>
+<p>Linux 版のウイルス対策適用レベル（<code>enforcementLevel</code>）は <code>real_time</code>／<code>audit</code>（プレビュー）／<code>on_demand</code>／<code>passive</code> の 4 種で、<strong>既定は <code>passive</code></strong> である（S-56）。スケジュールスキャンは 2026-05 にプレビュー提供が開始され、時間帯（<code>timeOfDay</code> 0〜1440、週次の既定 120＝午前 2 時）、曜日（<code>dayOfWeek</code> 0＝無効、1〜7、8＝毎日）、スキャン種別（<code>quick</code>／<code>full</code>）、アイドル時実行、低優先度実行、開始時刻のランダム化（0〜23）などを指定できる。オンデマンドスキャンの並列度は <code>maximumOnDemandScanThreads</code> で既定 2、指定可能範囲 1〜64。スキャン結果の保持は <code>scanResultsRetentionDays</code> が既定 90 日（1〜180 日）、履歴の最大件数 <code>scanHistoryMaximumItems</code> が既定 10,000（5,000〜15,000）である（S-56）。</p>
+
+<h3>13.5 macOS のスキャン設定</h3>
+<p>macOS 版の <code>enforcementLevel</code> は <code>real_time</code>（既定）／<code>on_demand</code>／<code>passive</code> の 3 種で、Linux とは異なり<strong>既定がリアルタイム</strong>である。<code>maximumOnDemandScanThreads</code> は既定 2（1〜64）、スキャン履歴の保持は既定 90 日（1〜180 日）、履歴の最大件数は既定 10,000（5,000〜15,000）。セキュリティインテリジェンス更新のチェック間隔 <code>definitionUpdatesInterval</code> は既定 28,800 秒（8 時間）で、60 秒〜86,400 秒の範囲を取る。更新が古いとみなすまでの日数 <code>definitionUpdateDue</code> は既定 7 日（1〜30 日）である（S-58）。</p>
+
+<h3>13.6 macOS／Linux の脅威種別の扱い</h3>
+<p><code>threatTypeSettings</code> で脅威種別ごとの動作を指定する。キーは <code>potentially_unwanted_application</code>（PUA）と <code>archive_bomb</code>、値は <code>audit</code>（既定）／<code>block</code>／<code>off</code>。公式の推奨構成プロファイルでは <strong>PUA を <code>block</code>、アーカイブボムを <code>audit</code></strong> としている（S-58）。ユーザーによる上書きを禁じたい場合は <code>threatTypeSettingsMergePolicy</code> と <code>exclusionsMergePolicy</code> を <code>admin_only</code>（既定は <code>merge</code>）にする。ローカルユーザーが取れる操作を制限する <code>disallowedThreatActions</code> では <code>allow</code>（脅威の許可）と <code>restore</code>（検疫からの復元）を禁止できる。</p>
+
+<h2 id="c14">第14章　除外の設計</h2>
+
+<h3>14.1 除外の 2 系統</h3>
+<p>Defender Antivirus の除外は<strong>組み込み除外</strong>（OS ファイル向けに自動適用。セキュリティインテリジェンス更新を通じて配信・維持され、Windows セキュリティアプリの除外一覧には表示されない）と<strong>カスタム除外</strong>（ファイル・フォルダー、ファイル拡張子、プロセス、コンテキスト）に分かれる。Windows Server ではさらに、インストール済みサーバーロールに対する<strong>自動除外</strong>が適用される（S-21）。</p>
+
+<h3>14.2 除外が影響する範囲</h3>
+<div class="warn">
+<p><strong>除外は「スキャンをスキップする」以上の副作用を持つ</strong>（S-21）。</p>
+<ul style="margin-bottom:0">
+<li>除外はマルウェア保護、<strong>ファイル IoC、証明書 IoC</strong> など、ウイルス対策エンジンに依存する機能に直接影響する。</li>
+<li><strong>プロセス除外は、どのプラットフォームでも、ネットワーク保護と ASR ルールが当該プロセスのトラフィックを検査・強制することを妨げる。</strong></li>
+<li>除外は、スケジュールスキャン、オンデマンドスキャン、リアルタイム保護、PUA 検出に適用されるが、<strong>MDE のすべての機能には適用されない</strong>。除外したファイルでも EDR アラートは発生しうるし、動作ベース／ヒューリスティックの検出がポータルに現れうる。MDE 全体で除外したい場合は<strong>カスタムインジケーター</strong>を使う。</li>
+<li>マップされたネットワークドライブを除外してはならない。実際のネットワークパスを指定する。</li>
+<li>既定では、管理者によるローカルの除外変更（PowerShell／WMI を含む）は、GPO・ConfigMgr・Intune で展開された除外と<strong>マージ</strong>される。競合時はグループポリシーの除外が優先し、Windows セキュリティアプリに表示される。</li>
+</ul>
+</div>
+<p>ASR ルールごとに「Defender Antivirus のファイル・フォルダー除外を尊重するか」「グローバル ASR 除外を尊重するか」「ルール単位の ASR 除外を尊重するか」「ファイル IoC／証明書 IoC を尊重するか」が異なる。<strong>すべての ASR ルールは Defender Antivirus の<em>プロセス</em>除外を尊重する</strong>が、ファイル・フォルダー除外は一部のルールでしか効かない（S-23、第15章）。</p>
+
+<h3>14.3 ワイルドカードの解釈</h3>
+<p>Defender Antivirus のワイルドカード解釈は一般的なアプリと異なる（S-21）。</p>
+<ul>
+<li><strong>1 エントリあたり最大 6 個のワイルドカード</strong>を使用できる。</li>
+<li><strong>ドライブ文字の代わりにワイルドカードを使うことはできない。</strong></li>
+<li>ファイル名・拡張子中の <code>*</code> は任意の文字数に一致するが、<strong>エントリで最後に指定されたフォルダー内のファイルにのみ適用</strong>され、サブフォルダーには及ばない。</li>
+<li>フォルダーパス中の <code>*</code> は<strong>単一のフォルダー</strong>に一致する。入れ子の無名フォルダーには <code>\*\</code> を複数使う。名前付き＋ワイルドカードのフォルダーが一致した後は、そのサブフォルダーもすべて対象となる。</li>
+<li>環境変数は<strong>システム環境変数のみ</strong>（サービスが <code>LocalSystem</code> で動作するため）。<code>%APPDATA%</code>、<code>%LOCALAPPDATA%</code>、<code>%TEMP%</code>、<code>%TMP%</code>、<code>%USERPROFILE%</code> は<strong>ユーザーが期待する場所とは異なる場所</strong>（<code>C:\Windows\System32\config\systemprofile\...</code> や <code>C:\Windows\TEMP</code>）に解決される。</li>
+<li>ファイル除外とフォルダー除外を混在させると、<strong>一致したフォルダー内のファイル一致で評価が止まり、サブフォルダー内は探索されない</strong>。</li>
+<li>プロセス除外では、<strong>イメージ名（パスなし）指定ではワイルドカードを使用できない</strong>。フルパス指定でのみ使用できる。</li>
+</ul>
+
+<h3>14.4 コンテキスト除外</h3>
+<p>コンテキスト除外は、ファイル・フォルダー除外に適用条件を付けて「いつ除外を効かせるか」を絞り込む機能である。<strong>プラットフォーム 4.18.2205.7（2022-05）以降、エンジン 1.1.19300.2（2022-05）以降</strong>が必要で、<strong>Windows 専用</strong>（Linux／macOS では利用不可）、Windows セキュリティアプリは非対応である（S-21）。</p>
+<p>構文は <code>&lt;通常のファイル／フォルダー除外&gt;\:{キーワード1:値1,キーワード2:値2,...}</code> で、コロンの直前に必ずバックスラッシュが必要である。</p>
+<table class="tbl">
+<thead><tr><th style="width:230px">制限の種類</th><th style="width:130px">キーワード</th><th>値</th></tr></thead>
+<tbody>
+<tr><td>ファイル／フォルダーの別</td><td><code>PathType</code></td><td><code>file</code>／<code>folder</code></td></tr>
+<tr><td>スキャン種別</td><td><code>ScanType</code></td><td><code>quick</code>／<code>full</code></td></tr>
+<tr><td>スキャンのトリガー</td><td><code>ScanTrigger</code></td><td><code>OnDemand</code>／<code>OnAccess</code>／<code>BM</code>（動作監視）</td></tr>
+<tr><td>プロセス</td><td><code>Process</code></td><td><code>&lt;パス&gt;</code>（ワイルドカード可）</td></tr>
+</tbody>
+</table>
+<div class="warn">
+<p><strong>キーワードと値は大文字小文字を区別する</strong>（パスは区別しない）。同一除外内の複数の <code>ScanType</code>／<code>ScanTrigger</code>／<code>PathType</code> は <strong>AND</strong> 論理で評価されるため、<code>{ScanTrigger:OnAccess,ScanTrigger:OnDemand}</code> は<strong>決して成立せず、除外が適用されない</strong>。複数値を除外したい場合は複数のコンテキスト除外を作る。一方、複数の <code>Process</code> は <strong>OR</strong> 論理で評価される（S-21）。</p>
+<p style="margin-bottom:0">また公式は「<strong>コンテキスト除外は誤検知への信頼できる対処法ではない</strong>」と明記している。誤検知にはサンプル提出、または一時的な抑止としてカスタム「許可」インジケーターを使う。</p>
+</div>
+
+<h3>14.5 除外の保護と隠蔽</h3>
+<p>デバイス上の除外を保護する手段として、<strong>改ざん防止による除外の保護</strong>（第18章）に加え、<code>HideExclusionsFromLocalAdmins</code> と <code>HideExclusionsFromLocalUsers</code> がある。前者を有効にすると <code>Get-MpPreference</code> やレジストリエディターからも除外が見えなくなる（既存の除外が削除されるわけではない）。前者を有効にすると後者も暗黙的に有効となる（S-22）。</p>
+
+<h3>14.6 除外の検証</h3>
+<p>プラットフォーム <code>4.18.2111-5.0</code>（2021-12）以降では、<code>MpCmdRun.exe -CheckExclusion -Path &lt;パス&gt;</code> で特定のファイル／フォルダーが除外されているかを確認できる。<strong>「除外されている」という結果は、テストしたパスそのものが除外リストにあることを必ずしも意味しない</strong>（上位フォルダーの除外を継承している場合も同じ結果になる）点に注意する（S-22）。除外が機能しているかの確認には EICAR テストファイルを使用できるが、<strong>この方法ではプロセス除外を検証できない</strong>。</p>
+
+<h3>14.7 MDE 自身のプロセス除外</h3>
+<p>非 Microsoft 製のウイルス対策／EDR を併用する場合、MDE のクライアントプロセスを相手側で除外する必要がある。公式が列挙している主なプロセスは次のとおり（S-12）。</p>
+<ul>
+<li><strong>Windows（EDR）</strong>：<code>MsSense.exe</code>、<code>SenseCncProxy.exe</code>、<code>SenseSampleUploader.exe</code>、<code>SenseIR.exe</code>、<code>SenseCM.exe</code>、<code>SenseNdr.exe</code>、<code>SenseCE.exe</code>、<code>SenseTVM.exe</code>、<code>SenseTracer.exe</code>、<code>SenseDlpProcessor.exe</code>、および <code>DataCollection</code> フォルダー、レジストリパス <code>HKLM\SOFTWARE\Microsoft\Windows Advanced Threat Protection\*</code></li>
+<li><strong>Windows（ウイルス対策）</strong>：<code>MsMpEng.exe</code>、<code>NisSrv.exe</code>、<code>ConfigSecurityPolicy.exe</code>、<code>MpCmdRun.exe</code>、<code>MpDefenderCoreService.exe</code>、<code>MpCopyAccelerator.exe</code>、<code>mpextms.exe</code>（<code>Program Files\Windows Defender</code> と <code>ProgramData\...\Platform\4.18.*</code> の両方）</li>
+<li><strong>Windows（Endpoint DLP）</strong>：<code>MpDlpService.exe</code>、<code>MpDlpCmd.exe</code>、<code>MipDlp.exe</code>、<code>DlpUserAgent.exe</code></li>
+<li><strong>macOS</strong>：<code>wdavdaemon_enterprise</code>（EDR エンジン）、<code>wdavdaemon_unprivileged</code>（ウイルス対策エンジン）、<code>telemetryd_v1</code>、<code>Netext</code>、<code>Epsext</code>、<code>msupdate</code></li>
+<li><strong>Linux</strong>：<code>wdavdaemon</code>（コアデーモン。マルウェア対策と EDR の双方に FANotify を使用。旧 RHEL では TALPA）、<code>wdavdaemon enterprise</code>、<code>wdavdaemon unprivileged</code>、<code>crashpad_handler</code>、<code>mdatp</code>、<code>mde_netfilter</code>（ネットワーク保護と応答機能のパケットフィルター）</li>
+</ul>
+
+<h2 id="c15">第15章　攻撃面の減少（ASR）ルール</h2>
+
+<h3>15.1 前提条件</h3>
+<div class="warn">
+<p><strong>ASR ルールは Microsoft Defender Antivirus が主たるウイルス対策であることを要求する。</strong>具体的には、Defender Antivirus が<strong>アクティブモード</strong>でなければならず、パッシブモード、EDR ブロックモード付きパッシブモード、限定的な定期スキャン（LPS）、オフのいずれでも動作しない。加えて<strong>リアルタイム保護が有効</strong>であること、<strong>クラウド提供保護</strong>が有効であることが必要である（S-23）。</p>
+<p style="margin-bottom:0">さらに、Defender Antivirus のコンポーネントバージョンは<strong>最新から 2 バージョン以内（N-2）</strong>でなければならない（プラットフォーム更新・エンジン更新はいずれも毎月更新）。</p>
+</div>
+<p>ライセンス上は Microsoft 365 E5 を必須としないが、MDE における監視・分析・ワークフロー、および Defender XDR ポータルでのレポート・構成機能は E5 相当のサブスクリプションでのみ利用できる。E3 や Windows Professional では、各デバイスの Windows イベントビューアーに生成される ASR イベントを基に独自の監視・レポートを構築することになる（S-23）。</p>
+<p><strong>ASR ルールは Windows の機能であり、MDE にオンボードした Linux／macOS では利用できない</strong>。中央管理・レポート・アラートが利用できるのは Windows 10 以降の Pro／Enterprise、Windows Server 2012 R2 以降、Azure Local（Azure Stack HCI）23H2 以降である（S-23）。</p>
+
+<h3>15.2 5 つのモード</h3>
+<table class="tbl">
+<thead><tr><th style="width:190px">モード</th><th style="width:70px">コード</th><th>説明</th></tr></thead>
+<tbody>
+<tr><td>オフ／無効</td><td class="num">0</td><td>明示的に無効化。同一デバイスに異なるモードで同じルールが割り当てられた場合に<strong>競合の原因となりうる</strong></td></tr>
+<tr><td>ブロック／有効</td><td class="num">1</td><td>ブロックモードで有効</td></tr>
+<tr><td>監査（Audit）</td><td class="num">2</td><td>ブロックモードと同様に評価するがアクションを取らない。検出はイベント ID 1122／1125／1132／1134、高度な捜索（<code>ActionType endswith "Audited"</code>）、ASR ルールレポートで確認できる</td></tr>
+<tr><td>未構成</td><td class="num">5</td><td>明示的に有効化されていない状態。機能的には「無効」と同等だが、<strong>ルール競合の可能性がない</strong></td></tr>
+<tr><td>警告（Warn）</td><td class="num">6</td><td>ブロックモードと同様に動作するが、ユーザーが警告ポップアップで「ブロック解除」を選ぶと <strong>24 時間</strong>ブロックを回避できる。24 時間後は再度回避操作が必要</td></tr>
+</tbody>
+</table>
+<p>警告モードは <strong>Windows 10 1809（2018-11）以降</strong>でサポートされ、非対応バージョンでは実質的にブロックモードとして動作する（回避不可）。<strong>Configuration Manager では警告モードを利用できない</strong>。必要な Defender Antivirus のバージョンはプラットフォーム <code>4.18.2008.9</code>（2020-08）以降、エンジン <code>1.1.17400.5</code>（2020-08）以降である（S-23）。</p>
+<div class="warn">
+<p><strong>プラットフォームバージョン 4.18.26060 で挙動が変更された</strong>：警告モードの ASR ルールを上書きする「ブロック解除」オプションの使用に<strong>管理者の承認が必要</strong>になった。公式は「ブロック解除は一時的な抑止を意図したものであり、恒久的な除外の手段ではない。恒久的な除外が必要ならルール単位の除外を構成すること」と明記している（S-23）。</p>
+</div>
+<p>MDM とグループポリシーが同一デバイスへ異なる ASR ルール設定を適用した場合、<strong>既定ではグループポリシーが優先する</strong>。この挙動は <code>MDMWinsOverGP</code> ポリシー CSP で変更できるほか、「制御された構成（controlled configuration）」を使って競合自体を回避できる（S-23）。</p>
+
+<h3>15.3 ルールの分類</h3>
+<p>ASR ルールは<strong>標準保護ルール</strong>（大規模なテストなしにブロックモードで有効化することが推奨される 3 つ）と<strong>その他の ASR ルール</strong>（ブロック／警告へ移行する前に監査モードでのテストが必要）に分かれる（S-23）。標準保護ルールにも例外があり、(a)「WMI イベントサブスクリプションによる永続化のブロック」は Configuration Manager を使う環境では監査モードでの十分なテストが必要（ConfigMgr クライアントが WMI に強く依存するため）、(b)「LSASS からの資格情報窃取のブロック」は LSA 保護／Credential Guard を有効化している場合は冗長である。</p>
+
+<h3>15.4 全 18 ルールの一覧</h3>
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th style="width:300px">ルール名（Intune 表記）</th><th style="width:250px">GUID</th><th style="width:150px">分類</th><th>依存関係</th></tr></thead>
+<tbody>
+<tr class="grp"><td colspan="4">標準保護ルール（3 件）</td></tr>
+<tr><td>悪用された脆弱な署名付きドライバーの悪用をブロックする（Device）</td><td><code>56a863a9-875e-4185-98a7-b882c64b5ce5</code></td><td>Misc</td><td>なし（ドライバーの保存を防ぐ。既存ドライバーの読み込みは防がない）</td></tr>
+<tr><td>Windows ローカルセキュリティ機関サブシステムからの資格情報の窃取をブロックする</td><td><code>9e6c4e1f-7d60-472f-ba1a-a39ef669e4b2</code></td><td>横展開・資格情報窃取</td><td>Defender Antivirus。<strong>警告モード非対応</strong>／除外サポートが限定的</td></tr>
+<tr><td>WMI イベントサブスクリプションを使用した永続化をブロックする</td><td><code>e6db77e5-3df2-4cf1-b95a-636979351e5b</code></td><td>横展開・資格情報窃取</td><td>Defender Antivirus、RPC。除外サポートが限定的</td></tr>
+<tr class="grp"><td colspan="4">その他の ASR ルール（15 件）</td></tr>
+<tr><td>Adobe Reader による子プロセスの作成をブロックする</td><td><code>7674ba52-37eb-4a4f-a9a1-f0f9a1619a2c</code></td><td>生産性アプリ</td><td>Defender Antivirus。<strong>クラウド保護レベル要件あり</strong>／除外サポートが限定的</td></tr>
+<tr><td>すべての Office アプリケーションによる子プロセスの作成をブロックする</td><td><code>d4f940ab-401b-4efc-aadc-ad5f3c50688a</code></td><td>生産性アプリ</td><td>Defender Antivirus。<strong>Office が <code>%ProgramFiles%</code> 配下にインストールされている場合のみ適用</strong></td></tr>
+<tr><td>電子メールクライアントおよび Web メールからの実行可能なコンテンツをブロックする</td><td><code>be9ba2d9-53ea-4cdc-84e5-9b1eeee46550</code></td><td>メール</td><td>Defender Antivirus。<strong>クラウド保護レベル要件あり</strong></td></tr>
+<tr><td>普及率、経過期間、信頼リストの条件を満たさない限り実行可能ファイルの実行をブロックする</td><td><code>01443614-cd74-433a-b99e-2ecdc07bfc25</code></td><td>多形性脅威</td><td>Defender Antivirus、<strong>クラウド保護が必須</strong>／除外サポートが限定的</td></tr>
+<tr><td>難読化された可能性のあるスクリプトの実行をブロックする</td><td><code>5beb7efe-fd9a-4556-801d-275e5ffc04cc</code></td><td>スクリプト</td><td>Defender Antivirus、AMSI、<strong>クラウド保護が必須</strong>。PowerShell スクリプトに対応</td></tr>
+<tr><td>JavaScript または VBScript がダウンロードした実行可能コンテンツの起動をブロックする</td><td><code>d3e037e1-3eb8-44c8-a917-57927947596d</code></td><td>スクリプト</td><td>Defender Antivirus、AMSI。<strong>クラウド保護レベル要件あり</strong>／<strong>Intune 経由で Server 2012 R2・2016（統合ソリューション）へ展開する場合は非サポート</strong></td></tr>
+<tr><td>Office アプリケーションによる実行可能なコンテンツの作成をブロックする</td><td><code>3b576869-a4ec-4529-8536-b80a7769e899</code></td><td>生産性アプリ</td><td>Defender Antivirus、RPC。除外サポートが限定的。<strong>Office のインストール場所に依存しない</strong></td></tr>
+<tr><td>Office アプリケーションによる他のプロセスへのコード挿入をブロックする</td><td><code>75668c1f-73b5-4cf0-bb93-3ecf5cb7cc84</code></td><td>生産性アプリ</td><td>Defender Antivirus。<strong>警告モード非対応</strong>／Word・Excel・OneNote・PowerPoint が対象／<strong>設定反映に Microsoft 365 Apps の再起動が必要</strong>／BeyondTrust Privilege Guard、Heimdal security と非互換／<code>%ProgramFiles%</code> 配下の Office のみ</td></tr>
+<tr><td>Office 通信アプリケーションによる子プロセスの作成をブロックする</td><td><code>26190899-1602-49e8-8b27-eb1d0a1ce869</code></td><td>メール・生産性アプリ</td><td>Defender Antivirus。Outlook が対象。<code>%ProgramFiles%</code> 配下の Office のみ</td></tr>
+<tr><td>PSExec および WMI コマンドから作成されるプロセスをブロックする</td><td><code>d1e49aac-8f56-4280-b9ba-993a6d77406c</code></td><td>横展開・資格情報窃取</td><td>Defender Antivirus。<strong>Configuration Manager 利用環境では他の展開方法で有効化してはならない</strong></td></tr>
+<tr><td>セーフモードでのマシンの再起動をブロックする</td><td><code>33ddedf1-c6e0-47cb-833e-de6133960387</code></td><td>Misc</td><td>Defender Antivirus。<code>bcdedit</code>／<code>bootcfg</code> 等を抑止。Windows 回復環境からのセーフモードは引き続き手動で到達可能</td></tr>
+<tr><td>USB から実行される信頼されていない署名のないプロセスをブロックする</td><td><code>b2b3f03d-6a65-4f7b-a9c7-1c7ef74a9ba4</code></td><td>多形性脅威</td><td>Defender Antivirus。USB からのコピー自体は防がず、コピー後のディスクからの実行をブロックする</td></tr>
+<tr><td>コピーまたはなりすましされたシステムツールの使用をブロックする</td><td><code>c0033c00-d16d-4114-a5a0-dc9b3a7d2ceb</code></td><td>Misc</td><td>Defender Antivirus。<code>%windir%\System32</code>／<code>SysWOW64</code> の実行ファイルをシステムツールとみなし、同名ファイルが他の場所から実行されるとブロック（Microsoft 署名でも）。ヒューリスティックにより正規のサードパーティ実行ファイルを分類することもある</td></tr>
+<tr><td>サーバーの Web シェル作成をブロックする</td><td><code>a8f5898e-1dc8-49a9-9878-85004b8a61e6</code></td><td>Misc</td><td>Defender Antivirus。<strong>Exchange サーバーのみ</strong>。<strong>MDE で ASR を管理する場合、GPO 等で別途構成してはならない（未構成のままにする）</strong>／Intune 経由で Server 2012 R2・2016 へ展開する場合は非サポート</td></tr>
+<tr><td>Office マクロからの Win32 API 呼び出しをブロックする</td><td><code>92e97fa1-2edf-4476-bdd6-9dd0b4dddc7b</code></td><td>生産性アプリ</td><td>Defender Antivirus、AMSI</td></tr>
+<tr><td>ランサムウェアに対する高度な保護を使用する</td><td><code>c1db55ab-c21a-4637-bb3f-a12568109d35</code></td><td>多形性脅威</td><td>Defender Antivirus、<strong>クラウド保護が必須</strong>／除外サポートが限定的／Intune 経由で Server 2012 R2・2016 へ展開する場合は非サポート。<strong>評判が確立していないファイルもブロックする（時間経過で解消することが多い）</strong></td></tr>
+</tbody>
+</table>
+</div>
+<p>クラウド保護レベル要件がある 3 ルール（Adobe Reader、メール／Web メール、JavaScript／VBScript）については、<strong>EDR アラートは「High plus」または「Zero tolerance」でのみ生成され、ユーザー通知ポップアップは「High」「High plus」「Zero tolerance」でのみ生成される</strong>（S-24）。</p>
+
+<h3>15.5 OS サポートと展開方法</h3>
+<p>ルールごとの OS サポート（Windows 11 以降、Windows 10 の必要バージョン、Windows Server 2019 以降、Server 2016、Server 2012 R2）と、展開方法（Intune／Configuration Manager／MDM CSP／集中型グループポリシー）の対応可否は公式に表形式で提示されており、第II編 <code>ASR</code> 区分に収録した。Windows Server 2016 および 2012 R2 でサポートされる ASR ルールは、<strong>統合ソリューションパッケージでオンボードしていること</strong>が条件である（S-24）。<strong>Configuration Manager では 7 ルールが「n/a」</strong>であり、Intune・MDM CSP・グループポリシーはほぼ全ルールに対応する。ローカルデバイスでの PowerShell とグループポリシーによる構成は<strong>すべてのルールをサポートする</strong>。</p>
+
+<h3>15.6 除外の効き方</h3>
+<p>ASR ルールの除外には 3 系統がある（S-23）。</p>
+<ul>
+<li><strong>Defender Antivirus の除外</strong>：すべての ASR ルールが尊重するわけではない。ただし<strong>プロセス除外はすべての ASR ルールが尊重する</strong>。</li>
+<li><strong>グローバル ASR 除外</strong>：すべての ASR ルールに適用される。すべての構成方法でサポートされる。</li>
+<li><strong>ルール単位の ASR 除外</strong>：グループポリシー（および対応するレジストリ設定）、Intune のエンドポイントセキュリティポリシー、Defender ポータルのエンドポイントセキュリティポリシーでのみ構成できる。</li>
+</ul>
+<p>ほとんどの ASR ルールは IoC（ブロック対象ファイル・証明書）を尊重する。ファイル・フォルダー除外を尊重しないルールは、LSASS 資格情報窃取、WMI 永続化、Adobe Reader 子プロセス、Office の実行可能コンテンツ作成、Office のコード挿入、Office 通信アプリ子プロセス、PSExec／WMI の 7 ルールである。ファイル IoC・証明書 IoC を尊重しないルールは、LSASS 資格情報窃取、WMI 永続化、Office のコード挿入（証明書 IoC は Office マクロ Win32 API ルールも非対応）である（S-23）。</p>
+<div class="warn">
+<p><strong>除外は「アプリケーションまたはサービスの起動時にのみ有効になる」</strong>。すでに実行中の更新サービスに対して除外を追加しても、サービスを再起動するまで ASR ルールの検出が続く（S-23）。</p>
+</div>
+
+<h2 id="c16">第16章　ネットワーク保護と Web 保護</h2>
+
+<h3>16.1 ネットワーク保護の位置づけ</h3>
+<p>ネットワーク保護は Microsoft Defender SmartScreen の適用範囲を OS レベルへ拡張し、評判の低いドメイン／ホスト名への<strong>すべての送信 HTTP(S) トラフィック</strong>をブロックする。Microsoft Edge にある Web 保護機能を、他のブラウザーおよび非ブラウザーアプリケーションへ提供する役割を担う（S-25）。</p>
+<table class="tbl">
+<thead><tr><th style="width:230px">機能</th><th style="width:210px">Microsoft Edge</th><th style="width:220px">非 Microsoft ブラウザー</th><th>非ブラウザープロセス</th></tr></thead>
+<tbody>
+<tr><td>Web 脅威保護</td><td>SmartScreen が有効であること</td><td>ネットワーク保護がブロックモード</td><td>ネットワーク保護がブロックモード</td></tr>
+<tr><td>カスタムインジケーター</td><td>SmartScreen が有効であること</td><td>ネットワーク保護がブロックモード</td><td>ネットワーク保護がブロックモード</td></tr>
+<tr><td>Web コンテンツフィルター</td><td>SmartScreen が有効であること</td><td>ネットワーク保護がブロックモード</td><td><strong>非サポート</strong></td></tr>
+</tbody>
+</table>
+<p><strong>Windows ではネットワーク保護は Microsoft Edge を監視しない</strong>。Edge と Internet Explorer 以外のプロセスに対して、Web 保護のシナリオがネットワーク保護を利用する。Mac と Linux では Edge は Web 脅威保護のみを統合しており、カスタムインジケーターと Web コンテンツフィルターを Edge および他のブラウザーで機能させるには、<strong>ネットワーク保護をブロックモードで有効にする必要がある</strong>（S-25）。</p>
+
+<h3>16.2 要件</h3>
+<p>対応 OS は Windows 10／11（Pro または Enterprise）、Windows Server 2012 R2／2016／1803 以降、macOS 12（Monterey）以降、サポート対象の Linux である。<strong>Defender Antivirus がアクティブモードであり、リアルタイム保護が有効であること</strong>が必須で、さらに動作監視とクラウド提供保護も有効であることが求められる。Server 2012 R2／2016（統合ソリューション）ではプラットフォーム <code>4.18.2001.x.x</code> 以降が必要である（S-25）。</p>
+<p>Windows Server および Windows マルチセッションでは、PowerShell で追加の有効化が必要である：<code>Set-MpPreference -EnableNetworkProtection Enabled</code>、<code>-AllowNetworkProtectionOnWinServer 1</code>、<code>-AllowNetworkProtectionDownLevel 1</code>、<code>-AllowDatagramProcessingOnWinServer 1</code>。<strong>最後の設定はインフラやトラフィック量によってネットワーク性能に影響しうる</strong>と明記されている（S-25）。有効状態はレジストリ <code>HKLM\SOFTWARE\Policies\Microsoft\Windows Defender\Windows Defender Exploit Guard\Network Protection</code> の <code>EnableNetworkProtection</code>（0＝オフ、1＝オン、2＝監査）で確認できる。</p>
+
+<h3>16.3 既知の制限</h3>
+<div class="warn">
+<ul style="margin-bottom:0">
+<li>IP アドレスは TCP／HTTP／HTTPS(TLS) の 3 プロトコルすべてでサポートされるが、<strong>カスタムインジケーターでは単一 IP のみ（CIDR ブロックや IP レンジは不可）</strong>。</li>
+<li>HTTP URL（フルパス含む）は任意のブラウザー・プロセスでブロックできる。<strong>HTTPS の FQDN は非 Microsoft ブラウザーでブロックできるが、フルパスを指定したインジケーターは Microsoft Edge でのみブロックできる</strong>。</li>
+<li>非 Microsoft ブラウザーで FQDN をブロックするには、<strong>そのブラウザーで QUIC と Encrypted Client Hello を無効化する必要がある</strong>（Chrome は <code>QuicAllowed</code>／<code>EncryptedClientHelloEnabled</code>、Firefox は <code>DisableEncryptedClientHello</code>／<code>network.http.http3.enable</code>）。HTTP/2 のコネクション合流で読み込まれた FQDN は Edge でのみブロックできる。</li>
+<li><strong>ネットワーク保護は 80／443 に限らずすべてのポートの接続をブロックする。</strong></li>
+<li>インジケーター／ポリシーの追加から実際にブロックされるまで<strong>最大 2 時間</strong>（通常はそれ未満）の遅延がある。</li>
+<li>ブロック判定は <strong>TCP/IP の 3 ウェイハンドシェイク完了後</strong>に行われる。そのため <code>DeviceNetworkEvents</code> に <code>ConnectionSuccess</code> が記録されていてもブロックされている場合がある。</li>
+<li>Windows 10 Enterprise マルチセッションでは、<strong>ネットワーク保護はデバイス全体の機能であり、特定のユーザーセッションを対象にできない</strong>。ユーザーグループを分けたい場合はホストプールを分離する。</li>
+</ul>
+</div>
+
+<h3>16.4 ユーザー体験と警告の変換</h3>
+<p>URL の評判に応じて、(a) 既知の良好＝通知なしで許可、(b) 不明・不確実＝ブロックするが<strong>「ブロック解除」により 24 時間アクセスを許可</strong>、(c) 既知の悪性＝アクセス禁止、の 3 通りとなる。警告を回避不能なブロックへ変換するには、非 Edge ブラウザーでは Defender CSP の <code>Configuration/EnableConvertWarnToBlock</code>、または GPO の <strong>ネットワーク検査システム &gt; 警告判定をブロックに変換する</strong>を、Edge では <code>PreventSmartScreenPromptOverride</code> を使用する（S-25）。</p>
+<p>ユーザー通知を受け取るには、レジストリ <code>HKLM\Software\Microsoft\Windows Defender Security Center\Virus and threat protection\FilesBlockedNotificationDisabled</code> を <code>0</code> にする必要がある（S-25／S-43）。</p>
+
+<h3>16.5 Web 保護の優先順位</h3>
+<p>同一の URL／IP 要求に複数のポリシーが該当する場合、次の優先順位で決定される（上が優先）（S-26）。</p>
+<ol>
+<li><strong>カスタムインジケーター（IP／URL、Defender for Cloud Apps のポリシーを含む）</strong>：許可 → 警告 → ブロック の順</li>
+<li><strong>Web 脅威（マルウェア、フィッシング）</strong>：SmartScreen Intel</li>
+<li><strong>Web コンテンツフィルター（WCF）</strong></li>
+</ol>
+<table class="tbl">
+<thead><tr><th style="width:140px">カスタムインジケーター</th><th style="width:110px">Web 脅威</th><th style="width:90px">WCF</th><th style="width:150px">Defender for Cloud Apps</th><th>結果</th></tr></thead>
+<tbody>
+<tr><td>許可</td><td>ブロック</td><td>ブロック</td><td>ブロック</td><td>許可（Web 保護の上書き）</td></tr>
+<tr><td>許可</td><td>許可</td><td>ブロック</td><td>ブロック</td><td>許可（WCF の例外）</td></tr>
+<tr><td>警告</td><td>ブロック</td><td>ブロック</td><td>ブロック</td><td>警告（上書き）</td></tr>
+</tbody>
+</table>
+<p>インジケーター同士が競合した場合は<strong>常に「許可」が「ブロック」に優先する</strong>。<strong>内部 IP アドレスはカスタムインジケーターでサポートされない。</strong>警告ポリシーをユーザーが回避した場合、既定でそのユーザーに対し 24 時間サイトがブロック解除される（管理者が変更可能、SmartScreen クラウドサービスから配信される）（S-26）。</p>
+<p>ブロック元の切り分けには <code>ResponseCategory</code> を使う：<code>CustomPolicy</code>＝WCF、<code>CustomBlockList</code>＝カスタムインジケーター、<code>CasbPolicy</code>＝Defender for Cloud Apps、<code>Malicious</code>／<code>Phishing</code>＝Web 脅威。<code>customAllowList</code> はエンドポイントで通知を生成しない（S-25／S-26）。</p>
+
+<h3>16.6 Web コンテンツフィルター（WCF）</h3>
+<p>WCF はコンテンツカテゴリに基づいて Web サイトへのアクセスを追跡・制御する。ブロックしないカテゴリの URL は自動的に監査される。対応ブラウザーは Microsoft Edge、Google Chrome、Mozilla Firefox、Brave、Opera、Internet Explorer で、Edge では Windows Defender SmartScreen が、その他では<strong>ネットワーク保護</strong>がブロックを担う（S-27）。</p>
+<p>ブロック可能な親カテゴリは<strong>成人向けコンテンツ、高帯域幅、法的責任、レジャー、未分類</strong>の 5 つで、その下に子カテゴリが定義されている（一覧は第II編 <code>NPW</code> 区分）。</p>
+<div class="warn">
+<p><strong>WCF に関する確定事項</strong>（S-27）</p>
+<ul style="margin-bottom:0">
+<li>複数のポリシーが同一デバイスに適用される場合、<strong>カテゴリごとにより制限の強いポリシーが適用される</strong>（ポリシー 1 がカテゴリ 1・2 をブロック、ポリシー 2 がカテゴリ 3・4 をブロックなら、1〜4 すべてがブロックされる）。</li>
+<li>ポリシー作成から端末での強制まで<strong>最大 2 時間</strong>の遅延がある。</li>
+<li>「未分類」カテゴリに含まれるのは<strong>新規登録ドメイン（過去 30 日以内）とパークドメインのみ</strong>であり、他のカテゴリ外のサイトすべてを含むわけではない。<strong>「未分類」のブロックは予期しない結果を招きうる</strong>。</li>
+<li><strong>リモートプロキシサイトは「Illegal Software」に分類される</strong>（任意の宛先へトラフィックを転送しうるため）。</li>
+<li>WCF はプロセス名でブラウザーを識別するため、<strong>Fiddler のようなローカルプロキシアプリが介在すると動作しない</strong>。分離ブラウザーセッション（Microsoft Defender Application Guard）でも機能しない。</li>
+<li>非 Microsoft ブラウザーではフル URL が利用できないため、特定の Web アプリへのアクセスをブロックするにはログインページに対するカスタムブロックインジケーターの作成が必要になる場合がある。</li>
+<li><strong>Microsoft 365 Business Premium または Defender for Business では、Web コンテンツフィルターポリシーを 1 つしか定義できない。</strong></li>
+</ul>
+</div>
+<p>誤分類は Defender ポータルの<strong>レポート &gt; Web 保護 &gt; Web コンテンツフィルターのカテゴリ詳細 &gt; ドメイン</strong>から「カテゴリの異議申し立て」で申請でき、<strong>1 営業日以内</strong>にレビューされる。より迅速なブロック解除にはカスタム「許可」インジケーターを使用する（S-27）。</p>
+
+<h2 id="c17">第17章　デバイスコントロールと制御されたフォルダーアクセス</h2>
+
+<h3>17.1 デバイスコントロールの 3 系統</h3>
+<p>Microsoft のデバイス制御能力は、(1) <strong>Windows のデバイスコントロール</strong>（デバイスのインストール制限。デバイス ID／インスタンス ID／セットアップクラスでドライバーのインストールを許可・拒否し、デバイスマネージャー上でブロックする）、(2) <strong>MDE のデバイスコントロール</strong>（より細かいアクセス制御。デバイス・デバイス種別・操作（読み取り／書き込み／実行）・ユーザーグループ・ネットワーク上の場所・ファイル種別でポリシーを構成でき、クロスプラットフォーム）、(3) <strong>Endpoint DLP</strong>（機微情報に基づく制御と証跡収集）の 3 つに整理される（S-29）。</p>
+<div class="warn">
+<p><strong>Windows における「リムーバブルメディアデバイス」の定義</strong>：すべての USB デバイスがリムーバブルメディアデバイスではない。<strong>Windows 上でディスク（例：<code>E:</code>）を作成するデバイスだけ</strong>が MDE のデバイスコントロールの対象となる。MDE のデバイスコントロールが制限できるのは、Windows ポータブルデバイス、リムーバブルメディア、CD/DVD、プリンターに限られる（S-29）。</p>
+<p style="margin-bottom:0">また、1 つの物理デバイスが Windows デバイスマネージャーに複数のエントリ（リムーバブルメディアデバイスと Windows ポータブルデバイスなど）を作ることがある。デバイスを正しく機能させるには<strong>物理デバイスに関連するすべてのエントリに対してアクセスを許可する</strong>必要がある。</p>
+</div>
+
+<h3>17.2 前提条件とバージョン別の機能追加</h3>
+<p>MDE のデバイスコントロールは、マルウェア対策クライアント <code>4.18.2103.3</code> 以降の Windows 10／11 に適用できる。<strong>現時点でサーバーはサポートされない</strong>（S-29）。バージョンごとの機能追加は次のとおり。</p>
+<table class="tbl">
+<thead><tr><th style="width:170px">バージョン</th><th>追加機能</th></tr></thead>
+<tbody>
+<tr><td><code>4.18.2104</code> 以降</td><td><code>SerialNumberId</code>、<code>VID_PID</code>、ファイルパスベースの GPO サポート、<code>ComputerSid</code></td></tr>
+<tr><td><code>4.18.2105</code> 以降</td><td><code>HardwareId</code>／<code>DeviceId</code>／<code>InstancePathId</code>／<code>FriendlyNameId</code>／<code>SerialNumberId</code> のワイルドカード対応、特定マシン上の特定ユーザーの組み合わせ、リムーバブル SSD／UAS 対応</td></tr>
+<tr><td><code>4.18.2107</code> 以降</td><td>Windows ポータブルデバイス（WPD）対応、高度な捜索への <code>AccountName</code> 追加</td></tr>
+<tr><td><code>4.18.2205</code> 以降</td><td><strong>既定の適用範囲がプリンターへ拡大</strong>。既定を Deny に設定するとプリンターもブロックされるため、ストレージのみを管理したい場合はプリンターを許可するカスタムポリシーが必要</td></tr>
+<tr><td><code>4.18.2207</code> 以降</td><td>ファイルのサポート（リムーバブルストレージ上の特定ファイルへの読み書き実行のブロック）、ネットワークおよび VPN 接続のサポート（社内ネットワーク未接続時にリムーバブルストレージをブロック等）</td></tr>
+</tbody>
+</table>
+<p>BitLocker 暗号化状態に基づくアクセス制御（プレビュー）では、暗号化済み／平文の状態でデバイスへのアクセスを制御し、非暗号化デバイスに対する許可・監査の例外を作成できる。macOS ではデバイスコントロールが iOS デバイス、カメラ等のポータブルデバイス、USB などのリムーバブルメディアへのアクセスを制御でき、APFS 暗号化状態に基づく制御も可能である（S-29）。監査エントリを構成したポリシーのイベントは、高度な捜索で <code>ActionType == "RemovableStoragePolicyTriggered"</code>（デバイスコントロール）、<code>PnPDeviceBlocked</code>／<code>PnPDeviceAllowed</code>（デバイスインストール制限）として確認できる。</p>
+
+<h3>17.3 制御されたフォルダーアクセス（CFA）</h3>
+<p>CFA は保護されたフォルダー内のファイルを、信頼されたアプリだけが変更できるようにする ASR 系の機能である。3 つの要素（保護されたフォルダー、信頼されたアプリ、ディスクセクター）で構成される（S-28）。</p>
+<p><strong>要件は ASR ルールと同じ</strong>で、Defender Antivirus が<strong>アクティブモード</strong>であること（パッシブ、EDR ブロックモード付きパッシブ、LPS、オフでは動作しない）と<strong>リアルタイム保護が有効</strong>であることが必須である。CFA は Windows 専用であり、Linux／macOS では利用できない（S-28）。</p>
+<table class="tbl">
+<thead><tr><th style="width:250px">モード</th><th style="width:70px">コード</th><th>説明</th></tr></thead>
+<tbody>
+<tr><td>無効（既定）</td><td class="num">0</td><td>CFA はオフ</td></tr>
+<tr><td>有効／ブロック</td><td class="num">1</td><td>信頼されていないアプリは保護フォルダー内のファイル変更・削除、ディスクセクターへの書き込みができない</td></tr>
+<tr><td>監査モード</td><td class="num">2</td><td>ブロックせず記録のみ</td></tr>
+<tr><td>ディスク変更のみブロック</td><td class="num">3</td><td>ディスクセクターへの書き込みのみブロック・記録。保護フォルダー内のファイルは変更可能</td></tr>
+<tr><td>ディスク変更のみ監査</td><td class="num">4</td><td>ディスクセクターへの書き込み試行のみ記録。ブロックしない</td></tr>
+</tbody>
+</table>
+<p>「ディスク変更のみ」の 2 モードは Configuration Manager では構成できない（Intune／CSP／グループポリシー／PowerShell のみ）。既定の保護フォルダーは、ハードドライブのブートセクターと、各ユーザー・システムアカウントの Documents／Favorites／Music／Pictures／Videos、および Public の Documents／Music／Pictures／Videos である。<strong>既定の保護フォルダー一覧は変更できない</strong>が、追加のフォルダーを保護対象にできる（追加したフォルダーのサブフォルダーも保護される）。<strong>ネットワーク共有とマップされたドライブはサポートされるが、環境変数は使用できてもワイルドカードは使用できない</strong>。ローカル共有パス（ループバック）ではなくローカルパスを指定する（S-28）。</p>
+<div class="warn">
+<p><strong>ネットワーク共有フォルダーを扱うワークフローで CFA を有効にすると、信頼されていないプロセスが共有へアクセスする際にファイルサーバーへの問い合わせが多発し、ネットワーク性能が大幅に低下しうる</strong>（S-28）。</p>
+<p style="margin-bottom:0"><strong>PowerShell などのスクリプトエンジンは、IoC で「許可」インジケーターを作成しても CFA から信頼されない。</strong>保護フォルダーの変更を許可する唯一の方法は、CFA の許可アプリとして追加することである。</p>
+</div>
+<p>許可アプリのパスには<strong>環境変数とワイルドカード（<code>*</code>）の両方が使用できる</strong>（ワイルドカードはフォルダー部分のみ、ファイル名には使用不可）。Defender Antivirus と ASR ルールの除外がシステム環境変数のみをサポートするのに対し、<strong>CFA の許可アプリは <code>%LOCALAPPDATA%</code> や <code>%USERPROFILE%</code> といったユーザー環境変数もサポートし、アプリを実行するユーザーのコンテキストでパスを解決する</strong>（S-28）。許可アプリは、アプリまたはサービスの起動時にのみ有効になる。</p>
+
+<h2 id="c18">第18章　改ざん防止とトラブルシューティングモード</h2>
+
+<h3>18.1 改ざん防止が保護する設定（Windows）</h3>
+<p>改ざん防止が有効な場合、次の設定は変更できなくなる（S-30）。</p>
+<ul>
+<li>ウイルスと脅威の防止が有効のまま維持される</li>
+<li>リアルタイム保護が有効のまま維持される</li>
+<li>動作監視が有効のまま維持される</li>
+<li>IOfficeAntivirus（IOAV）を含むウイルス対策保護が有効のまま維持される</li>
+<li>クラウド保護が有効のまま維持される</li>
+<li>セキュリティインテリジェンス更新が実行される</li>
+<li>検出された脅威に対して自動アクションが実行される</li>
+<li>Windows セキュリティアプリに通知が表示される</li>
+<li>アーカイブファイルがスキャンされる</li>
+<li><strong>除外の変更・追加ができない</strong></li>
+<li>レジストリ経由での Defender Antivirus 設定の変更がブロックされる</li>
+</ul>
+<div class="warn">
+<p><strong>改ざん防止が有効な場合、グループポリシーを含む管理ツールからの変更は「成功したように見えても実際にはブロックされる」</strong>。保護対象設定を変更する必要がある場合はトラブルシューティングモードを使用する（S-30）。なお、セキュリティインテリジェンス更新 <code>1.383.1159.0</code>（2023-03）以降、改ざん防止は「ネットワークファイルのスキャンを許可」を既定値に固定しなくなった（管理環境での既定値は有効）。非 Microsoft 製品や企業のインストールスクリプトとの干渉を避けるため、セキュリティインテリジェンス <code>1.287.60.0</code>（2019-02）以降の使用が推奨されている。</p>
+</div>
+
+<h3>18.2 「制御された構成（Controlled configuration）」への改称</h3>
+<div class="note">
+<p>公式ドキュメントは「<strong>制御された構成は改ざん防止の上に構築される。管理エクスペリエンス上の既存の『改ざん防止』設定は『制御された構成』へ改称された。ただし改称によって制御された構成の保護が自動的に有効になるわけではなく、Intune または MDE セキュリティ設定管理を通じて制御された構成ポリシーを展開する必要がある</strong>」と明記している（S-30）。設計・運用文書上の用語を更新する際の根拠となる。</p>
+</div>
+
+<h3>18.3 プラットフォーム別のモード</h3>
+<table class="tbl">
+<thead><tr><th style="width:120px">プラットフォーム</th><th>モード</th></tr></thead>
+<tbody>
+<tr><td>Windows</td><td>無効／有効（上記の設定を保護）</td></tr>
+<tr><td>macOS</td><td>無効／<strong>監査（インストール直後の既定）</strong>／ブロック（エージェントのアンインストールや MDE ファイルの作成・削除・改名・変更をブロック。<code>wdavdaemon</code> の停止も失敗する）</td></tr>
+<tr><td>Linux</td><td><strong>監査のみ（プレビュー）</strong>。root ユーザーによる変更も含め、構成ファイルの変更、ファイル・状態ファイル・バイナリの削除／改名／移動、プロセスの停止やサービス再起動を検出・報告するがブロックしない</td></tr>
+</tbody>
+</table>
+
+<h3>18.4 要件</h3>
+<p>対応 OS は Windows 10 以降（Enterprise マルチセッションを含む）、Windows Server 2016 以降、Windows Server 1803 以降、統合ソリューションの Windows Server 2012 R2、Azure Stack HCI OS 23H2 以降、macOS、対応 Linux ディストリビューション（監査モード、プレビュー）である。<strong>Windows Server 2012 R2（統合ソリューション）、Windows Server 2016、Windows 10 1709／1803／1809、Windows Server 2019 では、Windows セキュリティアプリに改ざん防止の有効状態が表示されない</strong>（S-30）。Windows Server 2016 では、改ざん防止が有効なときにリアルタイム保護の状態が不正確に表示されることもある。</p>
+<p>管理方法ごとの要件は次のとおり（S-30）。</p>
+<table class="tbl">
+<thead><tr><th style="width:190px">管理方法</th><th>要件</th></tr></thead>
+<tbody>
+<tr><td>Microsoft Intune</td><td>Intune ライセンス、Intune によるデバイス管理（<strong>共同管理デバイスは非サポート</strong>）、Windows 10 1709 以降、プラットフォーム <code>4.18.1906.3</code>（2019-06）以降、エンジン <code>1.1.15500.X</code>（2019-03）以降、Intune と MDE が同じ Entra 基盤を使用、<code>DisableLocalAdminMerge</code> を <code>true</code> に設定</td></tr>
+<tr><td>Microsoft Defender ポータル</td><td>プラットフォーム <code>4.18.2010.7</code>（2020-10）以降、エンジン <code>1.1.17600.5</code>（2020-10）以降、クラウド提供保護が有効。<strong>プラットフォーム <code>4.18.2111.5</code>（2021-11）以降は、改ざん防止を有効にするとクラウド提供保護が自動的に有効化される</strong></td></tr>
+<tr><td>Configuration Manager</td><td>テナントアタッチの構成</td></tr>
+<tr><td>Windows セキュリティアプリ</td><td>デバイスがセキュリティチームに管理されていないこと</td></tr>
+</tbody>
+</table>
+<p>権限は、Intune では Endpoint Security Manager 相当、Defender ポータルでは統合 RBAC の「Authorization and settings / Security settings / Core security settings (manage)」（Entra の全体管理者・セキュリティ管理者・セキュリティオペレーターに付与される）、Windows セキュリティアプリではデバイスの管理者権限である。<strong>デバイスが MDE にオンボードされていない場合、改ざん防止は「適用外（Not applicable）」と表示される</strong>（S-30）。</p>
+
+<h3>18.5 トラブルシューティングモード</h3>
+<p>トラブルシューティングモードは、ポリシー管理された Defender Antivirus 設定（改ざん防止が保護する設定を含む）を一時的に変更可能にする機能である（S-31）。</p>
+<table class="tbl">
+<thead><tr><th style="width:250px">項目</th><th>値</th></tr></thead>
+<tbody>
+<tr><td>開始までの所要時間</td><td>最大 15 分</td></tr>
+<tr><td>自動終了</td><td><strong>4 時間</strong></td></tr>
+<tr><td>デバイスあたりの上限</td><td><strong>8 時間</strong></td></tr>
+<tr><td>クォータのリセット</td><td>最初に有効化してから <strong>24 時間後</strong></td></tr>
+<tr><td>必要な権限</td><td>Entra の<strong>セキュリティ管理者</strong>ロール、または統合 RBAC のカスタムロール（Core security settings (manage) ＋ Detection tuning (manage)）</td></tr>
+<tr><td>最小プラットフォーム</td><td><code>4.18.2203</code>（2022-03）以降（実行中であること）</td></tr>
+<tr><td>対象 OS</td><td>Windows および macOS。<strong>Linux は非対応</strong>。macOS では<strong>改ざん防止の無効化はできない</strong></td></tr>
+</tbody>
+</table>
+<div class="warn">
+<p><strong>トラブルシューティングモード中の副作用</strong>（S-31）</p>
+<ul style="margin-bottom:0">
+<li>管理ポリシー経由で配信された変更は、<strong>トラブルシューティングモードが終了するまで反映されない</strong>。</li>
+<li><strong>Defender Antivirus のプラットフォーム更新も適用されない。</strong>終了後に Windows Update が実行された時点で適用される。</li>
+<li>期限が切れると、ポリシー管理された設定は読み取り専用に戻り、以前の値へ復帰する。改ざん防止が以前オンだったならオンに戻り、オフだったならオフのままとなる。</li>
+<li>ローカル管理者は Defender Antivirus の<strong>無効化・アンインストールはできない</strong>が、クラウド保護や改ざん防止などの設定は変更できる。</li>
+<li>デバイスがオンラインである必要がある。ユーザーには開始・終了間近・終了の各タイミングで通知が表示される。</li>
+</ul>
+</div>
+<p>モードの開始前と終了直前に <code>MpPreference</code> のスナップショットが取得され、モード中は運用ログが収集される。状況は高度な捜索の <code>DeviceEvents</code>（<code>ActionType == "AntivirusTroubleshootModeEvent"</code>）で確認でき、デバイスタイムライン、イベントビューアー（イベント ID 5000／5001／5004／5007）、調査パッケージからも参照できる（S-31）。</p>
+
+<h2 id="c19">第19章　EDR とテレメトリ制御</h2>
+
+<h3>19.1 データの鮮度</h3>
+<p>高度な捜索に流入するデータは 2 種類に分かれる（S-40）。</p>
+<ul>
+<li><strong>イベント／アクティビティデータ</strong>（アラート、セキュリティイベント、システムイベント、定期評価）：センサーがクラウドサービスへ送信した直後にほぼ即時で利用できる</li>
+<li><strong>エンティティデータ</strong>（ユーザーとデバイスの情報）：Active Directory エントリのような静的ソースとイベントログのような動的ソースから構成され、<strong>1 時間ごとに</strong>各エンティティの最新かつ最も包括的なデータで更新される</li>
+</ul>
+
+<h3>19.2 集約レポート（Aggregated reporting）</h3>
+<p>集約レポートは、シグナルの報告間隔を <strong>1 時間</strong>に延長することで、報告イベントのサイズを大幅に削減しつつ本質的なイベントプロパティを保持する機能である。有効化は<strong>設定 &gt; エンドポイント &gt; 高度な機能</strong>のトグルで行う（S-33）。</p>
+<table class="tbl">
+<thead><tr><th style="width:200px">項目</th><th>内容</th></tr></thead>
+<tbody>
+<tr><td>対応 OS</td><td>Windows 10（20H2／21H1／21H2）、Windows 11（22H2、Enterprise）、Windows Server 2019 以降、Windows Server 20H2 または Azure Stack HCI OS 23H2 以降、クライアントは Windows 24H 以降</td></tr>
+<tr><td>有効化後の反映</td><td>集約レポートが利用可能になるまで<strong>最大 7 日</strong></td></tr>
+<tr><td>無効化後の反映</td><td>数時間。<strong>収集済みデータはすべて保持される</strong></td></tr>
+<tr><td>対応アクション種別</td><td><code>FileCreatedAggregatedReport</code>、<code>FileRenamedAggregatedReport</code>、<code>FileModifiedAggregatedReport</code>（DeviceFileEvents）／<code>ProcessCreatedAggregatedReport</code>（DeviceProcessEvents）／<code>ConnectionSuccessAggregatedReport</code>、<code>ConnectionFailedAggregatedReport</code>（DeviceNetworkEvents）／<code>LogonSuccessAggregatedReport</code>、<code>LogonFailedAggregatedReport</code>（DeviceLogonEvents）</td></tr>
+</tbody>
+</table>
+<div class="warn">
+<p><strong>集約レポートを有効にするとシグナルの可視性は向上するが、MDE の高度な捜索テーブルを SIEM やストレージへストリーミングしている場合はストレージコストが増加しうる。</strong>また、<strong>既存のカスタム検出ルールとクエリが影響を受ける可能性があるため、有効化前にレビューが必要</strong>である（S-33）。</p>
+</div>
+
+<h3>19.3 カスタムデータ収集</h3>
+<p>カスタムデータ収集は、既定の構成を超えてテレメトリ収集を拡張する機能で、フォルダーパス、プロセス名、ネットワーク接続などのイベントプロパティでフィルターを定義できる。2026-05 に一般提供となった（S-34／S-61）。</p>
+<table class="tbl">
+<thead><tr><th style="width:250px">項目</th><th>内容</th></tr></thead>
+<tbody>
+<tr><td>対応テーブル</td><td><code>DeviceCustomProcessEvents</code>、<code>DeviceCustomImageLoadEvents</code>、<code>DeviceCustomFileEvents</code>、<code>DeviceCustomNetworkEvents</code>、<code>DeviceCustomScriptEvents</code></td></tr>
+<tr><td><strong>1 ルール・1 デバイスあたりの上限</strong></td><td><strong>75,000 イベント／24 時間のローリングウィンドウ</strong>（一般提供時に 25,000 から引き上げ）</td></tr>
+<tr><td>上限到達時の挙動</td><td><strong>当該ルールのテレメトリ収集が停止</strong>し、24 時間のウィンドウがリセットされるまで再開しない。同一デバイス上の他のルールは収集を継続する</td></tr>
+<tr><td>デバイスの指定</td><td><strong>動的タグのみ</strong>。手動タグは非サポート（環境変化に追随できないため）。Asset Rule Management で動的タグを先に構成する必要がある</td></tr>
+<tr><td>ルールの配信時間</td><td>通常 <strong>20 分〜1 時間</strong></td></tr>
+<tr><td>前提</td><td><strong>接続済みの Microsoft Sentinel ワークスペースが必須</strong>。ルール作成時にワークスペースを選択する</td></tr>
+</tbody>
+</table>
+<p>カスタムデータ収集ルールは既定の MDE 構成と併存し、標準テレメトリを置き換えたり変更したりしない（S-34）。</p>
+
+<h3>19.4 高度な機能（Advanced features）の設定項目</h3>
+<p>Defender ポータルの<strong>設定 &gt; エンドポイント &gt; 高度な機能</strong>で構成できる主な項目と、既定値が明記されているものは次のとおり（S-50）。</p>
+<table class="tbl">
+<thead><tr><th style="width:290px">設定</th><th style="width:100px">既定</th><th>要点</th></tr></thead>
+<tbody>
+<tr><td>スコープされたデバイスグループ内に相関を制限する</td><td>—</td><td>有効にすると、デバイスグループをまたぐアラートは単一インシデントとみなされなくなる。<strong>組織全体の相関の利点を上回る場合を除き、有効化は推奨されない</strong>。変更は将来のアラート相関にのみ影響する</td></tr>
+<tr><td>EDR in block mode を有効にする</td><td>—</td><td>第11章参照</td></tr>
+<tr><td>アラートを自動的に解決する</td><td>—</td><td>脅威が見つからなかった／修復されたアラートを自動解決。<strong>デバイスのリスクレベル計算に影響しうる</strong>。アナリストが手動で「進行中」「解決済み」に設定した場合は上書きしない</td></tr>
+<tr><td>ファイルの許可またはブロック</td><td>—</td><td>要件：<strong>Defender Antivirus がアクティブなマルウェア対策であること</strong>、クラウドベースの保護が有効であること</td></tr>
+<tr><td>重複するデバイスレコードを非表示にする</td><td><span class="tag ok">既定でオン</span></td><td>ホスト名と最終確認時刻で重複を照合し、デバイスインベントリ・脆弱性管理ページ・マシンデータのパブリック API から隠す。<strong>グローバル検索、高度な捜索、アラート、インシデントには引き続き表示される</strong></td></tr>
+<tr><td>カスタムネットワークインジケーター</td><td>—</td><td>Windows 10 1709 以降／Windows 11 が必要。<strong>ネットワーク保護のレピュテーションサービスは、選択したデータ保存場所の外で処理される可能性がある</strong></td></tr>
+<tr><td>改ざん防止</td><td>—</td><td>第18章参照</td></tr>
+<tr><td>ユーザー詳細の表示</td><td>—</td><td>Entra ID に格納された写真・氏名・役職・部署を表示</td></tr>
+<tr><td>Skype for Business 統合</td><td>—</td><td>デバイス分離時に Outlook と Skype の通信を許可する選択肢を提供（<strong>分離モードのデバイスにのみ適用</strong>）</td></tr>
+<tr><td>Defender for Cloud Apps 統合</td><td>—</td><td>MDE シグナルを Defender for Cloud Apps へ転送。転送データは Defender for Cloud Apps と同じ場所に保存・処理される</td></tr>
+<tr><td>Web コンテンツフィルター</td><td>—</td><td>ベースライン展開前に<strong>ネットワーク保護をブロックモードにしておく</strong></td></tr>
+<tr><td>統合監査ログ</td><td>—</td><td>Microsoft Purview の監査ログ</td></tr>
+<tr><td>デバイス検出</td><td>—</td><td>第24章参照</td></tr>
+<tr><td>検疫されたファイルのダウンロード</td><td><span class="tag ok">既定でオン</span></td><td>検疫ファイルを安全かつ準拠した場所にバックアップし、直接ダウンロード可能にする</td></tr>
+<tr><td>Defender ポータルでのオンボーディング時に既定で合理化接続を使用する</td><td>—</td><td>対応 OS で合理化パッケージを既定にする</td></tr>
+<tr><td>ライブ応答／サーバーのライブ応答／署名なしスクリプトの実行</td><td>—</td><td>第21章参照</td></tr>
+<tr><td>自動攻撃中断</td><td>—</td><td>攻撃者が制御する資産を封じ込め、横展開を早期に制限する</td></tr>
+<tr><td>エンドポイントアラートを Microsoft Purview と共有する</td><td>—</td><td>エンドポイントのセキュリティアラートとトリアージ状況を Purview ポータルへ送信。<strong>転送データは Office 365 データと同じ場所に保存される</strong></td></tr>
+<tr><td>Microsoft Intune 接続</td><td>—</td><td><strong>Intune 側と MDE 側の両方で有効化が必要</strong>。Intune 管理かつ Entra 参加済みの Windows デバイスが必要</td></tr>
+<tr><td>認証済みテレメトリ</td><td>—</td><td>ダッシュボードへのテレメトリのなりすましを防止</td></tr>
+<tr><td>プレビュー機能</td><td>—</td><td>一般提供前の機能を有効化</td></tr>
+<tr><td>エンドポイント攻撃通知</td><td>—</td><td>Microsoft がエンドポイントデータ内の重大な脅威をハンティングし、緊急度と影響度でランク付けする</td></tr>
+<tr><td>オンボーディング中の制限付きセキュリティ操作を許可する</td><td>—</td><td>選択的応答アクション（第21章）を使うためのフィーチャースイッチ</td></tr>
+<tr><td>集約レポート</td><td>—</td><td>19.2 参照</td></tr>
+</tbody>
+</table>
+
+<h2 id="c20">第20章　自動調査と修復（AIR）と自動化レベル</h2>
+
+<h3>20.1 2026-09-01 の提供形態変更</h3>
+<div class="warn">
+<p><strong>公式ドキュメント（S-35／S-36）に次の記載がある。</strong></p>
+<p style="margin-bottom:0">「<strong>2026 年 9 月 1 日をもって、自動調査と応答（AIR）は Microsoft Defender において独立した調査エクスペリエンスとして実行されず、手動でのトリガーも利用できなくなる。</strong>AIR の検出・応答能力はすでに Microsoft Defender の既定のウイルス対策保護スタックに含まれており、自動的に実行される。オンデマンドの調査が必要な場合は、必要に応じてフルウイルス対策スキャンを実行する。」</p>
+</div>
+<p>本章の以下の記述は、この変更前から公式ドキュメントに残っている AIR の構造・設定の説明であり、既存環境の設定値の意味を読み解くために収録する。新規設計では、上記の変更を前提に「自動化レベル」への依存度を見直す必要がある。</p>
+
+<h3>20.2 前提条件</h3>
+<p>AIR を使うにはサブスクリプションに MDE または Defender for Business が含まれている必要がある。<strong>Defender Antivirus がパッシブモードまたはアクティブモードで動作している必要があり、無効化・アンインストールされていると AIR は正しく機能しない</strong>。Windows Server 2012 R2 および 2016 では統合エージェントが必要である（S-35）。対応 OS は Windows Server 2012 R2（プレビュー）、Windows Server 2016（プレビュー）、Windows Server 2019 以降、Windows 10 1709（OS ビルド 16299.1085＋KB4493441）以降、Windows 10 1803（OS ビルド 17134.704＋KB4493464）以降、Windows 11、Azure Stack HCI OS 23H2 以降である。</p>
+
+<h3>20.3 調査の開始と範囲の拡大</h3>
+<p>自動調査は、アラートがトリガーされたとき（インシデントが作成される）、またはセキュリティオペレーターが手動で開始したときに始まる。調査の実行中に同一デバイスから生成された他のアラートは、完了まで進行中の調査に追加される。同じ脅威が他のデバイスで確認された場合、それらのデバイスも調査に追加される（S-35）。</p>
+<div class="note">
+<p><strong>範囲拡大の閾値</strong>：同一エンティティに起因してこの拡大プロセス中に <strong>10 台以上</strong>のデバイスが見つかった場合、その拡大アクションには<strong>承認が必要</strong>となり、「保留中のアクション」タブに表示される（S-35）。</p>
+</div>
+
+<h3>20.4 自動化レベル</h3>
+<table class="tbl">
+<thead><tr><th style="width:280px">自動化レベル</th><th>内容</th></tr></thead>
+<tbody>
+<tr><td><strong>完全 — 脅威を自動的に修復する</strong></td><td>悪意があると判断されたエンティティに対し修復アクションが自動実行される。<strong>2020-08-16 以降に作成され、デバイスグループが未定義の MDE テナントでは既定</strong>。Defender for Business でも既定。実行されたアクションはアクションセンターの「履歴」タブで確認でき、必要なら取り消せる</td></tr>
+<tr><td>半自動 — すべてのフォルダーに承認が必要</td><td>すべてのファイルに対する修復アクションに承認が必要。<strong>保留中のアクションは 7 日でタイムアウトし、タイムアウトは拒否と同じ挙動になる</strong>。<strong>2020-08-16 より前に作成され、デバイスグループが未定義のテナントでは既定</strong></td></tr>
+<tr><td>半自動 — コアフォルダーの修復に承認が必要</td><td>OS ディレクトリ（<code>\windows\*</code> など）のコアフォルダーにあるファイル・実行ファイルへの修復に承認が必要。それ以外のフォルダーでは自動実行される</td></tr>
+<tr><td>半自動 — 一時フォルダー以外の修復に承認が必要</td><td>一時フォルダー（<code>\users\*\appdata\local\temp\*</code>、<code>\windows\temp\*</code>、<code>\users\*\downloads\*</code>、<code>\program files\</code>、<code>\program files (x86)\*</code> など）以外のファイルへの修復に承認が必要</td></tr>
+<tr><td>自動応答なし</td><td>自動調査を実行しない。<strong>公式は「組織のデバイスのセキュリティ態勢を下げるため推奨しない」と明記</strong></td></tr>
+</tbody>
+</table>
+<p>公式は「過去 1 年間のデータで、完全自動化を使用している顧客は、より低い自動化レベルの顧客より<strong>高信頼度のマルウェアサンプルの除去が 40% 多かった</strong>」として完全自動化を推奨している。なお<strong>セキュリティチームが自動化レベルを設定したデバイスグループを既に定義している場合、新しい既定設定によってその設定が変更されることはない</strong>（S-36）。</p>
+
+<h3>20.5 判定と修復</h3>
+<p>調査対象の各証拠に対し、<strong>悪意あり（Malicious）／疑わしい（Suspicious）／脅威は見つからない（No threats found）</strong>のいずれかの判定が生成される。判定に応じて、ファイルの検疫、サービスの停止、スケジュールタスクの削除などの修復アクションが実行される。実行または保留中のすべてのアクションはアクションセンターで追跡され、必要に応じて取り消せる。PUA 保護などのウイルス対策設定も自動修復の挙動に影響しうる（S-35）。</p>
+
+<h2 id="c21">第21章　応答アクション</h2>
+
+<h3>21.1 デバイスに対する応答アクション一覧</h3>
+<p>デバイスページ上部に並ぶ応答アクションは、タグの管理、自動調査の開始、ライブ応答セッションの開始、調査パッケージの収集、ウイルス対策スキャンの実行、アプリ実行の制限、デバイスの分離、デバイスの封じ込め、脅威エキスパートへの相談、アクションセンターである。<strong>Plan 1 に含まれるのはウイルス対策スキャンの実行、デバイスの分離、ファイルの停止と検疫、ブロック／許可インジケーターの追加のみ</strong>で、その他は Plan 2 が必要である。なお<strong>Defender for Business には「ファイルの停止と検疫」が現時点で含まれない</strong>（S-37）。</p>
+
+<h3>21.2 調査パッケージの収集</h3>
+<p>Windows デバイスの調査パッケージには、Autoruns（既知の自動起動エントリポイント〈ASEP〉のレジストリ内容）、インストール済みプログラム（CSV）、ネットワーク接続（<code>ActiveNetConnections.txt</code>、<code>Arp.txt</code>、<code>DnsCache.txt</code>、<code>IpConfig.txt</code>、<code>FirewallExecutionLog.txt</code> と <code>pfirewall.log</code>）、Prefetch ファイル、プロセス（CSV）、スケジュールタスク（CSV）、セキュリティイベントログ、サービス（CSV）、SMB セッション、システム情報、Temp ディレクトリ、ユーザーとグループ、WdSupportLogs、および <code>CollectionSummaryReport.xls</code> が含まれる（S-37）。</p>
+<p><code>pfirewall.log</code> は <code>%windir%\system32\logfiles\firewall\pfirewall.log</code> に存在する必要がある。<code>WdSupportLogs</code> フォルダーは Windows 10 1709 以降で 2020-02 の更新ロールアップが適用されている場合にのみ作成される。<strong>対象デバイスのバッテリー残量が少ない、または従量制課金接続の場合、パッケージ収集が失敗することがある</strong>（S-37）。macOS／Linux では、アプリケーション一覧（macOS のみ）、ディスクボリューム、開いているファイル、シェル履歴（macOS のみ）、カーネルモジュール（macOS のみ）、ネットワーク接続、プロセス、サービスとスケジュールタスク、システムセキュリティ情報（macOS のみ：EFI 整合性、ファイアウォール状態、MRT 情報、SIP 状態）、ユーザーとグループが収集される。</p>
+
+<h3>21.3 ウイルス対策スキャンの実行</h3>
+<p>macOS と Linux ではクライアントバージョン <code>101.98.84</code> 以降でリモートのウイルス対策スキャンがサポートされる。<strong>Defender Antivirus がアクティブであるか否かにかかわらず、他のウイルス対策ソリューションと並行して実行できる</strong>（パッシブモードでも可）。前述のとおり、スキャン時の CPU 上限には <code>ScanAvgCPULoadFactor</code>（未構成なら 50%）が適用される（S-37）。</p>
+
+<h3>21.4 アプリ実行の制限</h3>
+<p>アプリ実行の制限は、<strong>Microsoft 発行の証明書で署名されたファイルのみ実行を許可する</strong>コード整合性ポリシーを適用する機能である。対応 OS は Windows 10 1709 以降、Windows 11、Windows Server 2019 以降。<strong>組織が Defender Antivirus を使用していることが条件</strong>で、WDAC のコード整合性ポリシー形式と署名要件を満たす必要がある。ユーザーには制限中である旨の通知が表示されるが、<strong>Windows Server 2016 と Windows Server 2012 R2 では通知が表示されない</strong>（S-37）。</p>
+
+<h3>21.5 デバイスの分離</h3>
+<table class="tbl">
+<thead><tr><th style="width:200px">項目</th><th>内容</th></tr></thead>
+<tbody>
+<tr><td>完全分離の対応 OS</td><td>Windows 11、Windows 10 1703 以降、Windows Server 2012 R2 以降、Azure Stack HCI OS 23H2 以降</td></tr>
+<tr><td>選択的分離の対応 OS</td><td>Windows 11、Windows 10 1703 以降、Windows Server 2012 R2 以降、Azure Stack HCI OS 23H2 以降、<strong>および macOS</strong></td></tr>
+<tr><td>macOS／Linux</td><td>macOS はクライアント <code>101.98.84</code> 以降。Linux はサポート対象の全バージョン（<code>iptables</code> 等の前提あり）</td></tr>
+<tr><td>必要ロール</td><td>最低限「Active remediation actions」ロールと、デバイスグループ設定に基づくデバイスへのアクセス権</td></tr>
+<tr><td><strong>自動解除</strong></td><td><strong>デバイス分離は 7 日後に自動的に解除される</strong></td></tr>
+<tr><td>オフライン時の再試行</td><td>分離アクション送信時にデバイスが非アクティブ／オフラインの場合、<strong>最大 3 日間</strong>分離の適用を再試行する。その間に再接続しなければ再試行は行われず、管理者が再度アクションを発行する必要がある</td></tr>
+<tr><td>パッシブモード</td><td>サポートされる全 Windows／macOS／Linux で、Defender がパッシブモードでも分離は動作する</td></tr>
+</tbody>
+</table>
+<div class="warn">
+<p><strong>分離に関する運用上の重要事項</strong>（S-37）</p>
+<ul style="margin-bottom:0">
+<li><strong>Web プロキシ（PAC／WPAD／静的・直接プロキシ）を使う環境では、デバイスがネットワーク分離から復帰できない場合がある。</strong>この場合は選択的分離を使用する（選択的分離では除外設定は不要）。</li>
+<li>分離中は特定のプロセスと宛先のみが許可されるため、<strong>フル VPN トンネルの背後にあるデバイスは分離後に MDE クラウドサービスへ到達できない</strong>。MDE と Defender Antivirus のクラウド保護関連トラフィックにはスプリットトンネル VPN の使用が推奨される。</li>
+<li><strong>macOS／Linux の分離では、メール・メッセージングアプリなどの除外はサポートされない。</strong></li>
+<li>管理者が分離済みデバイスの <code>iptable</code> ルールを変更・追加すると、<strong>そのデバイスは分離から外れる</strong>。</li>
+<li><strong>Hyper-V 上のサーバーを分離すると、そのサーバーのすべての子仮想マシンのネットワークトラフィックがブロックされる。</strong></li>
+<li>分離されたデバイスが応答しなくなった場合に備え、強制的に分離解除するスクリプトをデバイスページからダウンロードできる。<strong>このスクリプトは当該デバイス専用であり、3 日で失効する</strong>。対応は Windows 10 21H2／22H2（KB5023773）、Windows 11 21H2（KB5023774）、Windows 11 22H2（KB5023778）。</li>
+<li>デバイス分離の通知は <strong>Windows 以外のプラットフォームでは表示されない</strong>。</li>
+</ul>
+</div>
+<p><strong>自動デバイス分離（プレビュー）</strong>は自動攻撃中断の一部として動作し、エンドユーザーのワークステーションのみを対象とする。分離は時間制限付きで自動的に取り消され、早期の解除も可能である。除外には 2 種類があり、<strong>選択的分離の除外</strong>（分離中もアクセス可能なプロセス・宛先を定義）と<strong>自動攻撃中断の除外</strong>（デバイスやエンティティを自動中断アクションの対象外にする）を使い分ける。<strong>分離の除外ルールが定義されている場合、自動攻撃中断は既定で選択的分離を使用する</strong>（S-37）。</p>
+
+<h3>21.6 デバイス／IP の封じ込め</h3>
+<p>封じ込め（contain）は、オンボードされていない・未検出のデバイスをネットワークから遮断する機能で、<strong>MDE にオンボードされたすべてのデバイスが当該デバイスとの送受信通信をブロックする</strong>。対応はオンボード済みの Windows 10 および Windows Server 2019 以降（IP 封じ込めは Windows 10／11、Windows Server 2012 R2／2016 でもサポート）（S-37）。</p>
+<div class="warn">
+<ul style="margin-bottom:0">
+<li><strong>大量のデバイスを封じ込めると、オンボード済みデバイスの性能問題を引き起こす可能性がある。公式は「同時に最大 100 台まで」を推奨している。</strong></li>
+<li>新たに封じ込めたデバイスの情報がオンボード済みデバイスへ到達するまで<strong>最大 5 分</strong>かかる。封じ込め対象デバイスの IP が変わった場合も、新 IP のブロックと旧 IP の解除に最大 5 分かかる。</li>
+<li>封じ込め対象の IP を他のデバイスが使用している場合、高度な捜索へのリンク付きの警告が表示される。ネットワーク機器（既定ゲートウェイとして動作するルーターなど）の場合は接続性問題の警告が表示される。</li>
+<li>期待どおりに動作しない場合は、オンボード済みデバイスで <strong>Base Filtering Engine（BFE）サービス</strong>が有効かを確認する。</li>
+</ul>
+</div>
+<p>重要資産（ドメインコントローラー、DNS サーバー、DHCP サーバーなど）に対しては、自動攻撃中断が役割を識別し、<strong>特定のポートと通信方向だけをブロックする</strong>粒度の高い封じ込めを適用する。対象は「重要資産」タグで識別できる（S-37）。</p>
+
+<h3>21.7 選択的応答アクション（高価値資産の保護）</h3>
+<p>選択的応答アクションは、ドメインコントローラーや ADFS サーバーなどの Tier-0／高価値資産に対して、オンボーディング時に高影響の応答操作を制限する機能である。2026-06 に一般提供となった（S-38／S-61）。</p>
+<table class="tbl">
+<thead><tr><th style="width:170px">能力</th><th>含まれる操作</th></tr></thead>
+<tbody>
+<tr><td>基本応答</td><td>ウイルス対策スキャンの実行、ファイルの収集（<strong>ポータルのファイルページからの取得であり、ライブ応答の <code>GetFile</code> ではない</strong>）、調査パッケージの収集</td></tr>
+<tr><td>高度な応答</td><td>デバイスの分離、アプリ実行の制限、修復の要求</td></tr>
+<tr><td>ライブ応答</td><td>リモートデバイスへのライブ応答セッション</td></tr>
+<tr><td>デバイス保護</td><td>自動・手動の AIR の実行</td></tr>
+</tbody>
+</table>
+<div class="warn">
+<p><strong>制限付きモードの確定事項</strong>（S-38）</p>
+<ul style="margin-bottom:0">
+<li><strong>制限付きモードでオンボードしたデバイスは、ライブ応答のスクリプト実行をサポートしない。設定でライブ応答を有効にしていても設計上無効である。</strong>「すべての応答アクションを許可した制限付きモード」は「完全機能」と同等ではない。</li>
+<li><strong>いったん制限付き設定でオンボードしたデバイスのセキュリティ操作構成は変更できない。</strong>変更するにはオフボードして、新しい展開パッケージで再オンボードする必要がある（<strong>デバイス ID は同一のまま、履歴データも保持される</strong>）。</li>
+<li>制限付きモードは<strong>検出・アラート・センサーカバレッジに影響しない</strong>。</li>
+<li>パブリック API 経由でも制限された操作はブロックされ、エラーが返る。</li>
+<li>要件：Sense バージョン <strong>10.8798</strong> 以降と OS 別の KB（Windows Server 2025＝KB5063878、2022＝KB5063880、2019＝KB5063877、Windows 10 22H2＝KB5062649、Windows 11 23H2＝KB5062663、24H2＝KB5062660、25H2＝全ビルド）。<strong>設定 &gt; エンドポイント &gt; 高度な機能</strong>で「オンボーディング中の制限付きセキュリティ操作を許可する」を有効化する必要がある。</li>
+</ul>
+</div>
+<p>状態はデバイスインベントリの「セキュリティ操作」プロパティ（Full／Restricted）、デバイスページの「制限付きセキュリティ操作」タグ、高度な捜索の <code>RestrictedDeviceSecurityOperations</code> プロパティで確認できる（S-38）。</p>
+
+<h3>21.8 ライブ応答</h3>
+<p>ライブ応答は、リモートシェル接続でデバイスへ即時アクセスし、調査と封じ込めを行う機能である。対応 OS は Windows 11、Windows 10 1909 以降（1903 は KB4515384、1809 は KB4537818、1803 は KB4537795、1709 は KB4537816 が必要）、macOS <code>101.43.84</code> 以降（Intel／ARM）、Linux <code>101.45.13</code> 以降、Windows Server 2022 以降、Windows Server 2019（1903＋KB4515384 以降、または 1809＋KB4537818）、Windows Server 2016／2012 R2（統合エージェント、KB5005292 推奨）、Azure Stack HCI OS 23H2 以降である（S-39）。</p>
+<div class="warn">
+<p><strong>Windows Server 2016／2012 R2 で静的プロキシを使用している場合、合理化接続でオンボードしたオフラインのダウンレベルサーバーではライブ応答が期待どおりに動作しない。</strong>システムプロキシの使用が推奨される（S-39）。</p>
+</div>
+<h4>21.8.1 有効化と権限</h4>
+<p>ライブ応答は<strong>高度な機能</strong>ページで有効化する（「ライブ応答を有効にする」「サーバーのライブ応答を有効にする（推奨）」「ライブ応答で署名なしスクリプトの実行を許可する（任意）」）。<strong>署名の検証は PowerShell スクリプトにのみ適用される</strong>。これらの有効化には「ポータル設定の管理」権限が必要である（S-39／S-50）。</p>
+<p>実行できるコマンドは RBAC のカスタムロールで制御され、<strong>基本</strong>（セッション開始、読み取り専用コマンド、リモートデバイスからのファイルダウンロード）と<strong>高度</strong>（PE／非 PE ファイルのダウンロード、リモートデバイスへのファイルアップロード、ライブラリのスクリプト表示・実行）に分かれる（S-49）。<strong>ライブ応答セッションからライブラリへファイルをアップロードできるのは「セキュリティ設定の管理」権限を持つユーザーのみ</strong>で、委任された権限だけのユーザーではボタンが淡色表示になる（ライブラリ管理ページからのアップロードにはこの権限は不要）（S-39）。</p>
+<h4>21.8.2 コマンドとファイルサイズ制限</h4>
+<p>基本コマンドは <code>cd</code>、<code>cls</code>、<code>connect</code>、<code>connections</code>、<code>dir</code>、<code>drivers</code>、<code>fg</code>、<code>fileinfo</code>、<code>findfile</code>、<code>getfile</code>、<code>help</code>、<code>jobs</code>、<code>persistence</code>、<code>processes</code>、<code>registry</code>、<code>scheduledtasks</code>、<code>services</code>、<code>startupfolders</code>、<code>status</code>、<code>trace</code>。高度なコマンドは <code>analyze</code>、<code>collect</code>、<code>isolate</code>、<code>release</code>、<code>run</code>、<code>library</code>、<code>putfile</code>、<code>remediate</code>、<code>scan</code>、<code>undo</code> である。プラットフォームごとの可否は第II編 <code>RSP</code> 区分に収録した（<code>connections</code>、<code>drivers</code>、<code>persistence</code>、<code>registry</code>、<code>scheduledtasks</code>、<code>services</code>、<code>startupfolders</code> は Windows のみ、<code>isolate</code>／<code>release</code>／<code>collect</code>／<code>scan</code> は macOS・Linux 側のコマンド、<code>analyze</code>／<code>undo</code> は Windows のみ）（S-39）。</p>
+<table class="tbl">
+<thead><tr><th style="width:280px">制限</th><th>値</th></tr></thead>
+<tbody>
+<tr><td>同時ライブ応答セッション（テナント全体）</td><td><strong>50 セッション</strong></td></tr>
+<tr><td>1 ユーザーあたりの同時セッション</td><td><strong>5 セッション</strong></td></tr>
+<tr><td>1 デバイスあたり</td><td>同時に 1 セッションのみ</td></tr>
+<tr><td>セッションの非アクティブタイムアウト</td><td><strong>30 分</strong></td></tr>
+<tr><td>個別コマンドの時間制限</td><td><strong>10 分</strong>（<code>getfile</code>、<code>findfile</code>、<code>run</code> は <strong>30 分</strong>）</td></tr>
+<tr><td><code>getfile</code> のファイルサイズ上限</td><td><strong>3 GB</strong></td></tr>
+<tr><td><code>fileinfo</code> の上限</td><td><strong>30 GB</strong></td></tr>
+<tr><td><code>library</code>（ライブラリ）の上限</td><td><strong>250 MB</strong>（<strong>米国政府クラウドでは既定 5 MB</strong>。引き上げはサポートチケットで依頼）</td></tr>
+<tr><td><code>putfile</code> のファイルサイズ上限</td><td>Windows：<strong>300 MB</strong>／その他プラットフォーム：<strong>10 MB</strong></td></tr>
+</tbody>
+</table>
+<div class="note">
+<p><code>getfile</code> の成否はファイルサイズと利用可能なネットワークスループットの両方に依存する。低帯域環境では、サイズ上限内でもコマンドタイムアウトまでに転送が完了しない場合があり、<strong>大きなファイルは分割してダウンロードすることが推奨されている</strong>（S-39）。<code>putfile</code> で配置されたファイルは作業フォルダーに保存され、<strong>既定ではデバイスの再起動時に削除される</strong>。</p>
+</div>
+<p><strong>CTRL + C はポータル上のコマンドをキャンセルするだけで、エージェント側のコマンドは停止しない。</strong><code>remediate</code> のような変更を伴う操作は、キャンセル後も継続する可能性がある（S-39）。また<strong>デバイスページから開始したライブ応答アクションは MachineActions API では参照できない</strong>。ライブラリにアップロードするファイル名には英数字と <code>-</code>、<code>_</code>、<code>.</code> のみ使用できる。</p>
+
+<h3>21.9 その他の応答アクション</h3>
+<p>2025-11 以降、予測シールド（predictive shielding）の一部として <strong>GPO 強化（GPO hardening）</strong>と<strong>セーフブート強化（Safeboot hardening）</strong>の応答アクションがプレビュー提供され、<strong>プロアクティブなユーザー封じ込め（contain user）</strong>は 2026-03 に一般提供となった。これらのアクションの状態はインシデントページの「アクティビティ」タブで確認できる（プレビュー）（S-61）。</p>
+
+<h2 id="c22">第22章　高度な捜索とカスタム検出</h2>
+
+<h3>22.1 高度な捜索のクォータ</h3>
+<p>高度な捜索は<strong>最大 30 日分</strong>の生データを KQL で探索するツールである。クォータと使用パラメーターは、手動実行のクエリとカスタム検出ルールによる実行に<strong>個別に</strong>適用される（S-40／S-41）。</p>
+<table class="tbl">
+<thead><tr><th style="width:180px">クォータ／パラメーター</th><th style="width:230px">サイズ</th><th style="width:130px">更新サイクル</th><th>説明</th></tr></thead>
+<tbody>
+<tr><td>日付範囲</td><td>ネイティブ Defender XDR データは <strong>30 日</strong></td><td>クエリごと</td><td>Sentinel ワークスペースをオンボードした場合、そのテーブルの範囲は構成済みの Analytics 階層の保持期間に依存する</td></tr>
+<tr><td>結果セット</td><td><strong>100,000 行</strong></td><td>クエリごと</td><td>1 クエリが返せる最大レコード数</td></tr>
+<tr><td>タイムアウト</td><td><strong>10 分</strong></td><td>クエリごと</td><td>10 分以内に完了しない場合はエラー</td></tr>
+<tr><td>CPU リソース</td><td>テナントサイズに基づく</td><td><strong>15 分ごと</strong></td><td>割り当てリソースの <strong>10% 超</strong>を消費すると警告が表示され、<strong>100% に達するとクエリがブロックされ</strong>、次の 15 分サイクルまで解除されない</td></tr>
+<tr><td>結果サイズの上限</td><td><strong>64 MB</strong></td><td>クエリごと</td><td>行数だけでなく列数・データ型・フィールド長も影響する。超過時は上限内の最大レコード数が返され、部分的な結果である旨が表示される</td></tr>
+</tbody>
+</table>
+<p>統合ポータルで Sentinel のテーブルを対象にクエリを実行する場合、<strong>Log Analytics ワークスペースの制限</strong>と構成済みの Analytics 階層保持期間も適用される。<strong>Sentinel データレイクにのみ格納されているデータは高度な捜索から参照できない</strong>（データレイク探索を使用する）。<strong>API 経由の高度な捜索には別のクォータとパラメーターが適用される</strong>（S-40）。</p>
+<p>クエリのリソース消費は「クエリリソースレポート」（高度な捜索ページ、またはレポートページの General セクション）で確認できる。過去 30 日分のクエリについて、実行時刻、インターフェイス（ポータル／カスタム検出／API）、ユーザー／アプリ、リソース使用量（Low／Medium／High）、状態（完了／失敗／スロットル）、クエリ時間、時間範囲が表示される。<strong>すべてのユーザーがレポートにアクセスできるが、全ユーザー・全インターフェイスのクエリを見られるのは Entra の Security Reader 以上のロールを持つユーザーだけ</strong>で、それ以外は自身がポータルで実行したクエリ、自身が実行したパブリック API クエリ（アプリケーション経由を除く）、自身が作成したカスタム検出のみが見える（S-41）。</p>
+<p>高度な捜索は<strong>すべてのデータに UTC を使用する</strong>。クエリは UTC で記述し、結果は設定したタイムゾーンへ変換して表示される（S-40）。</p>
+
+<h3>22.2 アクセス権</h3>
+<p>アクセス方法は複数ある（S-40）。統合 RBAC では、メール＆コラボレーション系テーブルへのアクセスに「セキュリティ運用 &gt; 生データ &gt; メールとコラボレーションのメタデータ（読み取り）」、アラート＆動作系テーブルに「セキュリティ運用 &gt; セキュリティデータ &gt; セキュリティデータの基本（読み取り）」が必要である。Entra のロール（全体管理者、セキュリティ管理者、セキュリティ閲覧者、グローバル閲覧者）はすべての高度な捜索データへの完全な読み取りアクセスを付与するが、<strong>エンドポイントデータへのアクセスは MDE の RBAC 設定によって決まる</strong>。</p>
+
+<h3>22.3 カスタム検出ルール</h3>
+<h4>22.3.1 権限</h4>
+<p>カスタム検出の管理には「セキュリティ設定（管理）」権限、Entra の「セキュリティ管理者」、または「セキュリティオペレーター」が必要である。<strong>セキュリティオペレーターで足りるのは MDE の RBAC がオフの場合に限られ、RBAC を構成している場合は MDE の「セキュリティ設定の管理」権限も必要</strong>である。Sentinel データを対象にする場合は「Microsoft Sentinel 共同作成者」以上が必要である（S-42）。</p>
+<div class="warn">
+<p><strong>ユーザーは、ルールのスコープに含まれるデバイスに対する権限を持っていなければカスタム検出ルールを作成・編集できない。</strong>すべてのデバイスを対象とするルールは、すべてのデバイスグループへの権限がなければ編集できない（S-42）。</p>
+</div>
+
+<h4>22.3.2 アラート数の上限</h4>
+<div class="warn">
+<p><strong>サービスが過剰なアラートを返さないよう、各ルールは 1 回の実行につき 150 件のアラートしか生成できない。</strong>ルール作成前に、日常的な正常動作でアラートが発生しないようクエリを調整する必要がある（S-42）。</p>
+</div>
+
+<h4>22.3.3 実行頻度とルックバック</h4>
+<table class="tbl">
+<thead><tr><th style="width:230px">頻度</th><th style="width:170px">ルックバック（Defender XDR データ）</th><th>備考</th></tr></thead>
+<tbody>
+<tr><td>24 時間ごと</td><td><strong>30 日</strong></td><td>—</td></tr>
+<tr><td>12 時間ごと</td><td><strong>48 時間</strong></td><td>—</td></tr>
+<tr><td>3 時間ごと</td><td><strong>12 時間</strong></td><td>—</td></tr>
+<tr><td>1 時間ごと</td><td><strong>4 時間</strong></td><td>—</td></tr>
+<tr><td>継続的（NRT）</td><td>—</td><td>イベントが収集・処理されるたびにほぼリアルタイムで実行。<strong>リソース使用への影響はほとんどない</strong></td></tr>
+<tr><td>カスタム</td><td>頻度に応じて可変</td><td><strong>Sentinel が取り込んだデータのみ</strong>を対象とするルールで選択可。<strong>5 分〜14 日</strong>の範囲</td></tr>
+</tbody>
+</table>
+<p>Sentinel データのみを対象とする場合、1 時間より高頻度なら<strong>ルックバックは 48 時間未満</strong>、1 日より高頻度なら<strong>最大 14 日</strong>、1 日以下なら<strong>最大 30 日</strong>に設定できる。新規ルールを保存すると、まず<strong>過去 30 日分</strong>のデータに対して実行される（S-42）。</p>
+<p><strong>継続的（NRT）で実行できるクエリの条件</strong>は、(1) 参照テーブルが 1 つだけ、(2) サポートされる KQL 機能のみを使用、(3) <code>join</code>／<code>union</code>／<code>externaldata</code> を使用しない、(4) コメント行を含まない、である。対応テーブルは <code>AlertEvidence</code>、<code>CloudAppEvents</code>、<code>Device*</code> 系（Events／FileCertificateInfo／FileEvents／ImageLoadEvents／LogonEvents／NetworkEvents／NetworkInfo／Info／ProcessEvents／RegistryEvents）、<code>Email*</code> 系、<code>Identity*</code> 系、<code>UrlClickEvents</code> ほか。<strong>一般提供済みの列のみが継続的頻度に対応する</strong>（S-42）。</p>
+
+<h4>22.3.4 必須列とエンティティマッピング</h4>
+<p>推奨される射影列は、<code>Timestamp</code> または <code>TimeGenerated</code>、MDE テーブルでは <code>DeviceId</code> と <code>ReportId</code>（アラートに正しいデバイスグループスコープを付与し、プロセスツリービューを構築するため）、その他のテーブルでは同一イベントの <code>Timestamp</code> と <code>ReportId</code> である。<strong>カスタム検出は <code>ingestion_time()</code> を評価して取り込み遅延を考慮するため、<code>Timestamp</code> や <code>TimeGenerated</code> がルックバック期間より古いイベントもルール評価に含まれることがある</strong>（S-42）。</p>
+<p>アラートの動的タイトル・説明では、クエリ結果の列名を二重波かっこで囲んで参照する（<strong>各フィールドで最大 3 列</strong>）。カスタム詳細（キーと値のペア）は<strong>1 ルールあたり最大 20 組</strong>、<strong>1 アラート内のカスタム詳細と値の合計サイズは 4 KB</strong>で、超過すると<strong>カスタム詳細の配列全体がアラートから削除される</strong>（S-42）。</p>
+
+<h4>22.3.5 自動アクション</h4>
+<p>デバイスに対しては、デバイスの分離、調査パッケージの収集、ウイルス対策スキャンの実行、調査の開始、アプリ実行の制限が可能。ファイルに対しては「許可／ブロック」（<code>Remediate</code> 権限とファイル ID が必要。<strong>ブロックすると全デバイス上の同一ファイルもブロックされ、対象はデバイスグループ単位でのみ制御できる</strong>）と「ファイルの検疫」が可能。ユーザーに対しては「侵害されたユーザーとしてマーク」「ユーザーの無効化」「ユーザー認証のリセット」が可能で、後者 2 つには <code>AccountSid</code> 等の SID 列が必要である。SaaS ID に対するガバナンスアクション（プレビュー）は Box（ユーザー無効化）、Google Workspace（ユーザー無効化、パスワード強制リセット）、Salesforce（ユーザー無効化）でサポートされる。メールに対しては「メールボックスフォルダーへの移動」と「メールの削除（ソフト／ハード削除）」が可能で、<code>NetworkMessageId</code> と <code>RecipientEmailAddress</code> が必要である（S-42）。</p>
+<p>重複アラートについては、<strong>同一のエンティティ・カスタム詳細・動的詳細を含むイベントに対してルールが 2 回実行された場合、1 つのアラートに集約される</strong>。ルックバック期間が実行頻度より長い場合に重複が発生しうるが、自動的にグループ化・重複排除される（S-42）。</p>
+
+<h2 id="c23">第23章　インジケーター（IoC）管理</h2>
+
+<h3>23.1 上限と種別</h3>
+<div class="warn">
+<p><strong>「テナントあたり 15,000 インジケーターの上限がある。この上限の引き上げはサポートされない」</strong>と公式に明記されている（S-43）。</p>
+</div>
+<table class="tbl">
+<thead><tr><th style="width:230px">IoC 種別</th><th>利用可能なアクション</th></tr></thead>
+<tbody>
+<tr><td>ファイル</td><td>Allow／Audit／Warn／Block execution／Block and remediate</td></tr>
+<tr><td>IP アドレス</td><td>Allow／Audit／Warn／Block execution</td></tr>
+<tr><td>URL・ドメイン</td><td>Allow／Audit／Warn／Block execution</td></tr>
+<tr><td>証明書</td><td>Allow／Block and remediate</td></tr>
+</tbody>
+</table>
+<p>旧称からの改称として、「alert only」は「audit（アラート生成設定を有効にしたもの）」へ、「alert and block」は「block and remediate（アラート生成は任意）」へ変更された。IoC API のスキーマと高度な捜索の脅威 ID も、この改称に合わせて更新されている（S-43）。</p>
+
+<h3>23.2 記述形式</h3>
+<ul>
+<li><strong>IP</strong>：IPv4 はドット区切り 4 組（例 <code>8.8.8.8</code>）、IPv6 は 8 セグメントすべてを指定（例 <code>2001:4860:4860:0:0:0:0:8888</code>）。<strong>ワイルドカードとレンジはサポートされない</strong>。CSV インポートでも <strong>CIDR 表記は非サポート</strong>（S-43／S-44）。</li>
+<li><strong>ドメイン</strong>：<code>contoso.com</code> を指定すると <code>sub.contoso.com</code> や <code>anything.sub.contoso.com</code> にも一致する。</li>
+<li><strong>URL パス</strong>：<code>https://contoso.com/block</code> のように指定すると当該パス配下のリソースに一致する。<strong>HTTPS の URL パスは Microsoft Edge でのみ一致する。HTTP の URL パスはどのブラウザーでも一致する。</strong></li>
+<li><strong>証明書</strong>：<code>.CER</code> または <code>.PEM</code> 形式。</li>
+</ul>
+
+<h3>23.3 検出エンジンと前提</h3>
+<p>IoC をサポートする Microsoft 側のソースは、MDE のクラウド検出エンジン、AIR エンジン、エンドポイント防止エンジン（Microsoft Defender Antivirus）の 3 つである。<strong>Defender Antivirus が主たるウイルス対策として構成されている場合に、一致したインジケーターが設定どおりに扱われる</strong>（S-43）。</p>
+<div class="warn">
+<p><strong>「ファイルと証明書のインジケーターは、Defender Antivirus に定義された除外をブロックしない。インジケーターは Defender Antivirus がパッシブモードのときはサポートされない」</strong>と明記されている（S-43）。カスタムネットワークインジケーターの利用には、高度な機能での有効化と Windows 10 1709 以降／Windows 11 が必要である（S-50）。</p>
+</div>
+<p><code>EnableFileHashComputation</code> 設定は、ファイルスキャン時にハッシュを計算して信頼済みアプリケーションに属するハッシュに対する IoC 強制を可能にする。<strong>この設定は「ファイルの許可またはブロック」設定と同時に有効化され、グループポリシーで手動有効化する。既定は無効</strong>である（S-43）。</p>
+
+<h3>23.4 インポート</h3>
+<p>CSV ファイルからのインポートは<strong>1 バッチあたり 500 インジケーターまで</strong>である。サポートされるパラメーターは <code>indicatorType</code>（<code>FileSha1</code>／<code>FileSha256</code>／<code>IpAddress</code>／<code>DomainName</code>／<code>Url</code>）、<code>indicatorValue</code>、<code>action</code>（<code>Allowed</code>／<code>Audit</code>／<code>BlockAndRemediate</code>／<code>Warn</code>／<code>Block</code>）、<code>title</code>、<code>description</code>（ここまで必須）、および <code>expirationTime</code>（<code>YYYY-MM-DDTHH:MM:SS.0Z</code>。有効期限が過ぎるとインジケーターは削除される）、<code>severity</code>（<code>Informational</code>／<code>Low</code>／<code>Medium</code>／<code>High</code>）、<code>recommendedActions</code>、<code>rbacGroups</code>（カンマ区切り）、<code>category</code>、<code>mitretechniques</code>、<code>GenerateAlert</code> である（S-44）。</p>
+<div class="warn">
+<p><strong>ネットワークインジケーターは <code>BlockAndRemediate</code> アクションをサポートしない。</strong>設定されているとインポートされない。カテゴリを指定する場合は<strong>パスカルケース</strong>で記述し、Defender ポータルで利用可能なカテゴリ一覧の値のみが受け付けられる（S-44）。</p>
+</div>
+
+<h3>23.5 既知の問題</h3>
+<ul>
+<li><strong>Microsoft が署名しているため、Microsoft 製アプリは Defender でブロックできない</strong>（S-43）。</li>
+<li>Block／Warn のインジケーターでは<strong>情報レベルの汎用アラートのみが生成され、カスタムタイトルや重大度を指定したアラートは発生しない</strong>。</li>
+<li>Allow ではアラートは生成されない（設計どおり）。Audit では指定した重大度に基づいてアラートが生成される。</li>
+<li>EDR 検出由来のアラートがウイルス対策ブロック由来のアラートに優先し、情報アラートになる場合がある。</li>
+<li>Defender for Cloud Apps から同期されたインジケーターは、Defender ポータル側の設定を上書きする。<strong>未承認アプリでは「アラートの生成」が既定で有効になり、無効化してもしばらくすると Defender for Cloud Apps のポリシーによって再有効化される</strong>。</li>
+<li>アプリケーションのブロック手段としてはファイルハッシュインジケーターより <strong>App Control for Business（WDAC）または AppLocker</strong> が推奨される（アプリは多数のファイルで構成され、バージョンごとにハッシュが変わるため）（S-43）。</li>
+</ul>
+
+<h2 id="c24">第24章　脆弱性管理とデバイス検出</h2>
+
+<h3>24.1 コア機能とプレミアム機能</h3>
+<p>第3章のとおり、Plan 2 にはコア機能（デバイス検出、デバイスインベントリ、脆弱性評価、構成評価、リスクベースの優先順位付け、修復追跡、継続的監視、ソフトウェアインベントリ、ソフトウェア使用状況の分析）が含まれ、プレミアム機能（セキュリティベースライン評価、脆弱なアプリのブロック、ブラウザー拡張機能の評価、デジタル証明書の評価、ネットワーク共有分析、ハードウェア・ファームウェア評価）はアドオンまたはスタンドアロンが必要である（S-45）。</p>
+<div class="note">
+<p>スタンドアロン版で「脆弱なアプリのブロック」を使用するには、<strong>Defender Antivirus がアクティブモードで構成されている必要がある</strong>（S-45）。また、Defender ポータルにおける「脆弱性管理」セクションは<strong>「Exposure management」配下へ移動</strong>している（S-45／S-61）。</p>
+</div>
+
+<h3>24.2 デバイス検出</h3>
+<p>デバイス検出は、オンボード済みエンドポイントを使ってネットワークトラフィックを受動的に観測し、また能動的にプローブすることで、未管理のエンドポイント、ネットワーク機器、IoT 資産を特定する（S-46）。</p>
+<table class="tbl">
+<thead><tr><th style="width:150px">モード</th><th>動作と留意点</th></tr></thead>
+<tbody>
+<tr><td><strong>標準スキャン（既定）</strong></td><td>一般的な検出プロトコルとマルチキャストクエリでデバイスを発見し、観測したデバイスを能動的にスキャンして情報を拡充する。<strong>特性が変化したときにスキャンし、通常は 3 週間に 1 回以下</strong>。<strong>1 回の試行あたりオンボード済みデバイスとスキャン対象デバイス間で最大 50 KB のトラフィック</strong>が発生する。Microsoft 署名の PowerShell スクリプト（<code>C:\ProgramData\Microsoft\Windows Defender Advanced Threat Protection\Downloads\*.ps</code>）が実行される</td></tr>
+<tr><td>基本スキャン</td><td>プローブを送らず、オンボード済みデバイスが観測したすべてのネットワークトラフィックからデバイス情報を受動的に抽出する（<code>SenseNDR.exe</code>）。<strong>除外できるのは標準（能動）スキャンのみ</strong>であり、受動検出は除外できない。機微な／レガシーなネットワークに推奨</td></tr>
+</tbody>
+</table>
+<p>対応 OS は Windows 10 1809 以降、Windows 11、Windows Server 2019 以降、Azure Stack HCI OS 23H2 以降。プロトコル別の対応（基本／標準）は公式に一覧化されており、第II編 <code>DVM</code> 区分に収録した。<strong>オンボード済みのデバイスは能動スキャンの対象にならない</strong>（未管理・不明なデバイスのみが対象）（S-46）。</p>
+<p><strong>監視対象ネットワークの判定</strong>：MDE はネットワーク識別子をテナント内の全クライアント間で相関させ、組織内の大多数のデバイスが同じネットワーク名・既定ゲートウェイ・DHCP サーバーアドレスに接続していると報告した場合、そのネットワークを企業ネットワークとみなす。<strong>企業ネットワークに接続していないデバイスは検出されず、インベントリにも表示されない。プライベートネットワークのデバイスはインベントリに表示されず、能動スキャンも行われない</strong>（S-46）。</p>
+
+<h3>24.3 認証済みネットワークスキャン</h3>
+<p>スイッチ、ルーター、WLAN コントローラー、ファイアウォール、VPN ゲートウェイなどのネットワークインフラ機器を、エージェントレスで検出・評価する機能である。<strong>SNMP（読み取り専用）を使用し、SNMPv2 と SNMPv3 に対応する</strong>。ネットワークセグメントごとに 1 台以上のオンボード済み Windows デバイスをスキャナーとして指定する（S-46）。</p>
+<div class="warn">
+<p><strong>Windows 認証済みスキャンは 2025-12-18 に非推奨となった</strong>（S-46）。また公式ドキュメントには「Windows authenticated scan feature is no longer supported」と明記されている（S-45）。</p>
+</div>
+
+<h3>24.4 IoT／OT デバイス</h3>
+<p>プリンター、カメラ、医療機器、産業用制御システム（ICS）などの IoT／OT デバイスを検出するには、<strong>Defender ポータルで Defender for IoT をオンボードする必要がある</strong>。Enterprise IoT Security ライセンス（Microsoft 365 E5 経由またはスタンドアロン）が有効な場合、検出された IoT デバイスに対する脆弱性評価が利用できる（S-46）。</p>
+
+<h2 id="c25">第25章　構成管理・RBAC・API・政府クラウド</h2>
+
+<h3>25.1 デバイスグループ</h3>
+<p>デバイスグループは、RBAC によるアクセス制限、自動修復レベルの割り当て、調査時のフィルターに用いられる。<strong>テナントあたり最大 2,000 デバイスグループ</strong>を作成できる（S-47）。</p>
+<table class="tbl">
+<thead><tr><th style="width:230px">項目</th><th>仕様</th></tr></thead>
+<tbody>
+<tr><td>一致条件</td><td>デバイス名、ドメイン、タグ、OS プラットフォーム。<strong>指定したすべての条件に一致するデバイス</strong>がグループに追加される</td></tr>
+<tr><td>条件の値の数</td><td>タグ、デバイス名、ドメインの各プロパティについて<strong>最大 10 行（値）</strong>。同一条件種別の行間は <strong>OR</strong> で評価される</td></tr>
+<tr><td>ランク</td><td>ランク 1 が最上位。<strong>複数グループに一致するデバイスは、最上位ランクのグループにのみ追加される</strong></td></tr>
+<tr><td>未分類デバイス</td><td>どのグループにも一致しないデバイスは「Ungrouped devices (default)」に入る。<strong>このグループのランク変更と削除はできない</strong>が、修復レベルとアクセス可能な Entra ユーザーグループは変更できる</td></tr>
+<tr><td>既定のアクセス</td><td><strong>Entra グループを割り当てない限り、デバイスグループはポータルにアクセスできるすべてのユーザーから参照できる</strong></td></tr>
+<tr><td>プレビュー表示</td><td>ウィザードの「デバイスのプレビュー」で<strong>最大 10 台</strong>の一致デバイスを確認できる</td></tr>
+<tr><td>反映時間</td><td>数分。<strong>環境によっては数時間かかることがある</strong>（例：新しいデバイスグループが「資産 &gt; デバイス」のフィルター選択肢に現れるまで数時間）</td></tr>
+<tr><td>Plan 1／Plan 2</td><td><strong>デバイスグループの作成は Plan 1 と Plan 2 の両方でサポートされる</strong></td></tr>
+</tbody>
+</table>
+<div class="warn">
+<p><strong>デバイスグループを削除するとメール通知ルールに影響する。</strong>通知ルールに構成されていたグループはルールから削除され、そのグループが唯一の構成対象だった場合は<strong>メール通知ルール自体がグループとともに削除される</strong>（S-47）。</p>
+</div>
+
+<h3>25.2 デバイスタグ</h3>
+<p>タグの付与方法は、ポータル（手動）、動的ルール（Asset Rule Management）、レジストリキー（Windows）、セキュリティ設定管理（macOS／Linux）、構成プロファイル（macOS の <code>.plist</code>／Linux の <code>.json</code>）、Intune のカスタムプロファイル（Windows 10 以降、OMA-URI <code>./Device/Vendor/MSFT/WindowsAdvancedThreatProtection/DeviceTagging/Group</code>）、Intune のアプリ構成ポリシー（iOS／Android）、API である（S-48）。</p>
+<table class="tbl">
+<thead><tr><th style="width:230px">項目</th><th>仕様</th></tr></thead>
+<tbody>
+<tr><td>レジストリパス（Windows）</td><td><code>HKLM\SOFTWARE\Policies\Microsoft\Windows Advanced Threat Protection\DeviceTagging\</code> の <code>REG_SZ</code> 値 <code>Group</code></td></tr>
+<tr><td>レジストリタグの最大長</td><td><strong>200 文字</strong></td></tr>
+<tr><td>同期</td><td><strong>1 日 1 回</strong>。即時反映にはデバイスの再起動が必要</td></tr>
+<tr><td>タグの削除</td><td><strong><code>Group</code> キー自体を削除するのではなく、値のデータをクリアする</strong></td></tr>
+<tr><td>動的タグの更新</td><td><strong>約 1 時間ごと</strong></td></tr>
+<tr><td>タグ数</td><td>各デバイスに複数のタグを付与できる。多数のタグを付けても性能への影響は大きくない</td></tr>
+<tr><td>対応 OS</td><td>Windows 11／10（1709 以降）／8.1／7 SP1、Windows Server（1803 以降、2016、2012 R2、2008 R2 SP1）、macOS、Linux、iOS、Android</td></tr>
+</tbody>
+</table>
+<p><strong>かっこやカンマを含むタグ名ではフィルターが機能しない場合がある</strong>。新規タグ作成時に表示される既存タグ一覧には<strong>ポータルで作成したタグのみ</strong>が表示され、クライアントデバイス側で作成されたタグは表示されない（S-48）。macOS／Linux の構成プロファイルではタグ種別が <code>GROUP</code> のみで、<strong>1 つのタグ種別につき 1 値のみ設定でき、同一プロファイル内でタグ種別を重複させてはならない</strong>（S-58）。</p>
+
+<h3>25.3 RBAC</h3>
+<div class="warn">
+<p><strong>2025 年 2 月 16 日以降、新規の MDE 顧客は統合ロールベースアクセス制御（URBAC）のみを利用できる。既存顧客は現在のロールと権限を維持する</strong>（S-49）。</p>
+</div>
+<p>従来の MDE RBAC で構成できる権限オプションは次のとおり（S-49）。</p>
+<ul>
+<li><strong>データの表示</strong>：セキュリティ運用データの表示／Defender Vulnerability Management データの表示</li>
+<li><strong>アクティブな修復アクション</strong>：セキュリティ運用（応答アクションの実行、保留中の修復の承認・却下、自動化とインジケーターの許可／ブロックリストの管理）／脆弱性管理の例外処理／修復処理／アプリケーション処理（脆弱なアプリのブロックとブロック解除）</li>
+<li><strong>セキュリティベースライン</strong>：脆弱性管理のセキュリティベースライン評価プロファイルの作成と管理</li>
+<li><strong>アラートの調査</strong>：アラートの管理、自動調査の開始、スキャンの実行、調査パッケージの収集、デバイスタグの管理、<strong>ポータブル実行可能（PE）ファイルのみのダウンロード</strong></li>
+<li><strong>ポータルシステム設定の管理</strong>：ストレージ設定、SIEM、脅威インテリジェンス API 設定（グローバルに適用）、高度な設定、自動ファイルアップロード、ロール、デバイスグループ。<strong>この設定は MDE 管理者（既定）ロールでのみ利用できる</strong></li>
+<li><strong>セキュリティセンターのセキュリティ設定の管理</strong>：アラート抑制設定、自動化のフォルダー除外、デバイスのオンボード／オフボード、メール通知、評価ラボ、インジケーターの許可／ブロックリスト</li>
+<li><strong>ライブ応答機能</strong>：基本コマンド／高度コマンド（21.8 参照）</li>
+</ul>
+<p>ロールは Entra のセキュリティグループに割り当てる。ロール作成後、<strong>デバイスグループを作成し、作成したロールへ割り当ててアクセスを付与する</strong>必要がある。ロールの作成・編集・削除にはセキュリティ管理者ロールでのサインインが必要である（S-49）。</p>
+
+<h3>25.4 セキュリティ設定管理（Intune 非登録デバイスの構成）</h3>
+<p>Intune に登録されていないデバイスへ、Intune のエンドポイントセキュリティポリシーで Defender の設定を配布する仕組みである（S-51）。</p>
+<table class="tbl">
+<thead><tr><th style="width:230px">項目</th><th>仕様</th></tr></thead>
+<tbody>
+<tr><td>対応プラットフォーム</td><td>Windows 10／11 Pro・Enterprise（KB5023773／KB5023778）、Windows Server 2012 R2・2016（ダウンレベル向け Defender）、Windows Server 2019（KB5025229）／2019 Core（Server Core App Compatibility FOD）／2022（KB5025230）／2025、Linux（エージェント <code>101.23052.0009</code> 以降）、macOS（エージェント <code>101.23052.0004</code> 以降）</td></tr>
+<tr><td><strong>非サポート</strong></td><td><strong>Windows Server Core 2016 以前、32 ビット版 Windows</strong></td></tr>
+<tr><td>接続要件</td><td><code>*.dm.microsoft.com</code>（登録・チェックイン・レポート用エンドポイントをワイルドカードでカバー）</td></tr>
+<tr><td>Entra 登録</td><td>完全登録されていないデバイスには<strong>合成デバイス ID（synthetic registration）</strong>が Entra ID に作成される。完全登録が後から作成されると合成登録は削除され、管理は中断なく継続する。<strong>合成登録も Entra ID のクォータに対して完全登録と同様にカウントされる</strong></td></tr>
+<tr><td>適用スコープ</td><td>プラットフォームごとに「すべてのデバイス」または「タグ付きデバイス（<code>MDE-Management</code> タグ）」を選択。公式はまずタグ付きデバイスでのテストを推奨。<strong>2025-07-03 以降、MDE-Management タグの定義に動的資産ルールが利用可能（パブリックプレビュー）</strong></td></tr>
+<tr><td>登録所要時間</td><td>多くは数分。<strong>場合により最大 24 時間</strong></td></tr>
+<tr><td>Intune 登録済みデバイス</td><td><strong>Intune に登録済みのデバイスはセキュリティ設定管理のポリシーを処理しない</strong>（Intune のポリシーを使う）</td></tr>
+<tr><td>ConfigMgr との併用</td><td>単一チャネルでポリシーを制御する必要がある。<strong>設定 &gt; エンドポイント &gt; 構成管理 &gt; 適用スコープ</strong>で「Configuration Manager でセキュリティ設定を管理する」をオフにする</td></tr>
+</tbody>
+</table>
+<p>サポートされるプロファイルは、Linux（ウイルス対策、ウイルス対策除外、EDR、グローバル除外）、macOS（ウイルス対策、ウイルス対策除外、EDR）、Windows（Defender 更新制御、ウイルス対策、ウイルス対策除外、Windows セキュリティエクスペリエンス、ASR ルール、EDR、ファイアウォール、ファイアウォールルール）である。<strong>「Device Control」プロファイルは Defender ポータルに表示されるが、セキュリティ設定管理のみで管理されるデバイスではサポートされず、Intune 管理デバイスでのみサポートされる</strong>。また <strong>「Windows 10 and later」プラットフォーム向けのプロファイルはセキュリティ設定管理のデバイスではサポートされない</strong>（「Windows」プラットフォームを使う）（S-51）。</p>
+<p>ポリシーの対象指定には <code>deviceOSType</code> 属性（Windows／Windows Server／macOS／Linux）に基づく<strong>動的 Entra グループの使用が推奨</strong>されている。<strong>2023-09-25 より前に使われていたシステムラベル <code>MDEManaged</code>／<code>MDEJoined</code> は現在サポートされず、新規に登録されるデバイスには付与されない</strong>。Linux ではエージェント <code>101.23052.0009</code> において <code>/sys/class/dmi/id/board_vendor</code> が存在しないと登録に失敗する。合成登録を行った Linux／macOS デバイスの Device Entra ID は Defender ポータルに表示されず、Intune または Entra ポータルで確認する（S-51）。</p>
+
+<h3>25.5 API</h3>
+<p>MDE の API は OAuth 2.0 認証を必要とし、<strong>アプリケーションコンテキスト（推奨）</strong>とユーザーコンテキストの 2 方式で利用できる。エンドポイントは <code>https://api.security.microsoft.com/api/...</code> である（S-52／S-53）。</p>
+<div class="warn">
+<p><strong>レート制限の例（List machines API）：「100 calls per minute and 1,500 calls per hour」。同 API の最大ページサイズは 10,000（<code>$top</code> の最大値も 10,000）であり、取得できるデバイスは構成した保持期間内に最後に確認されたものに限られる</strong>（S-53）。</p>
+</div>
+<p>権限はアプリケーション権限（例：<code>Machine.Read.All</code>、<code>Machine.ReadWrite.All</code>）と委任権限（<code>Machine.Read</code>、<code>Machine.ReadWrite</code>）に分かれ、ユーザー資格情報でトークンを取得する場合は最低限「View Data」ロールが必要である。<strong>応答に含まれるデバイスは、デバイスグループ設定に基づいてユーザーがアクセスできるものに限られる</strong>（S-53）。高度な捜索のイベントは <strong>Raw Data Streaming API</strong> で Azure Event Hubs および／または Azure ストレージアカウントへストリーミングできる（S-54）。</p>
+
+<h3>25.6 米国政府機関向けクラウド</h3>
+<p>MDE for US Government は Azure US Government 環境上に構築され、GCC／GCC High／DoD の顧客が利用できる。ポータル URL は GCC が <code>https://security.microsoft.com</code>、GCC High が <code>https://security.microsoft.us</code>、DoD が <code>https://security.apps.mil</code>。API エンドポイントは GCC が <code>https://api-gcc.securitycenter.microsoft.us</code>、GCC High／DoD が <code>https://api-gov.securitycenter.microsoft.us</code>、サインインは GCC が <code>https://login.microsoftonline.com</code>、GCC High／DoD が <code>https://login.microsoftonline.us</code> である（S-60）。</p>
+<table class="tbl">
+<thead><tr><th style="width:330px">機能</th><th style="width:150px">GCC</th><th style="width:100px">GCC High</th><th>DoD</th></tr></thead>
+<tbody>
+<tr><td>Microsoft Secure Score</td><td>あり（一部の推奨事項は利用不可）</td><td>あり</td><td>あり</td></tr>
+<tr><td>Microsoft Threat Experts</td><td><strong>なし</strong></td><td><strong>なし</strong></td><td><strong>なし</strong></td></tr>
+<tr><td>MDE セキュリティ構成管理</td><td>あり</td><td>あり</td><td>あり</td></tr>
+<tr><td>Defender for IoT エンタープライズ IoT セキュリティ</td><td><strong>なし</strong></td><td><strong>なし</strong></td><td><strong>なし</strong></td></tr>
+</tbody>
+</table>
+<p>モバイル脅威防御の各機能はいずれも GCC／GCC High／DoD で利用できるが、<strong>脆弱性管理の「不正確性の報告」と「CVE サポートの要求」は政府クラウドでは利用できない</strong>。OS サポートでは <strong>Windows 10 1709 は GCC High のみ（KB4499147 が必要）で、GCC と DoD では非サポート。Windows 10 1703 以前はすべての政府クラウドで非サポート</strong>である。MMA を使用する場合は「Azure Cloud」として <code>Azure US Government</code> を選択する（コマンドラインでは <code>OPINSIGHTS_WORKSPACE_AZURE_CLOUD_TYPE=1</code>）。最小 MMA バージョンは <code>10.20.18029</code>（2020-03）。<strong>パッチはデバイスのオンボード前に適用しなければ、MDE を正しい環境に構成できない</strong>（S-60）。</p>
+
+<h2 id="c26">第26章　ライフサイクル・制約事項・未確認事項</h2>
+
+<h3>26.1 Defender Antivirus の更新とサポートポリシー</h3>
+<p>Defender Antivirus の更新は 3 種類に分かれる（S-19）。</p>
+<ul>
+<li><strong>セキュリティインテリジェンス更新</strong>：KB2267602（System Center Endpoint Protection は KB2461484）。ポリシーで構成したスケジュールに従って取得する。<strong>エンジン更新はセキュリティインテリジェンス更新に含まれ、毎月リリースされる</strong></li>
+<li><strong>プラットフォーム更新</strong>：KB4052623。毎月必要</li>
+<li><strong>EDR センサー更新</strong>：KB5005292（<code>MSSense</code> サービス）。ConfigMgr／WSUS のカテゴリ「Microsoft Defender for Endpoint」に現れる</li>
+</ul>
+<div class="warn">
+<p><strong>サポートポリシー（N-2）</strong>：プラットフォームとエンジンは毎月更新される。<strong>新しいバージョンがリリースされると、それ以前の 2 バージョン（N-2）のサポートは「技術アップグレードサポートのみ」に縮小され、N-2 より古いバージョンはサポートされない</strong>。技術アップグレードサポート段階では、開発部門へのエスカレーション、非セキュリティ更新、セキュリティ更新が必要な場合に、最新プラットフォームまたは中間更新へのアップグレードを求められる（S-19）。</p>
+<p style="margin-bottom:0">手動・スクリプト・非 Microsoft 製管理ツールでプラットフォーム更新を展開する場合、<strong>最新（N-2）のプラットフォーム更新をインストールする前に、バージョン <code>4.18.2001.10</code> がインストールされていることを確認する</strong>必要がある（S-19）。</p>
+</div>
+<p>プラットフォーム更新は、Endpoint DLP やデバイスコントロールが実行中プロセスを監視している場合に<strong>一時的に延期されることがある</strong>。再起動後、または監視対象サービスがすべて停止した後に再試行される。ロールバックは <code>MpCmdRun.exe</code> の <code>-RemoveDefinitions -All</code>（定義）、<code>-RemoveDefinitions -Engine</code>（エンジン）、<code>-RemoveDefinitions -DynamicSignatures</code>（動的定義のみ）、<code>-RevertPlatform</code>（プラットフォームを直前へ）、<code>-ResetPlatform</code>（OS 同梱版へ）で行う（S-19）。OS 同梱のプラットフォーム／エンジンはすべて「技術アップグレードサポートのみ」であり、<strong>Windows Server 2016 は Windows 10 1607（RS1）と、Windows Server 2019 は 1809（RS5）と同じプラットフォームバージョンを同梱している</strong>。</p>
+
+<h3>26.2 時間軸で管理すべき確定事項</h3>
+<table class="tbl">
+<thead><tr><th style="width:150px">時期</th><th>事項</th></tr></thead>
+<tbody>
+<tr><td>2024-12-31</td><td>Android の Device Administrator 管理のサポート終了（GMS 搭載デバイス）（S-59）</td></tr>
+<tr><td>2025-02-16</td><td><strong>新規の MDE 顧客は URBAC のみ利用可能</strong>。既存顧客は現行ロールを維持（S-49）</td></tr>
+<tr><td>2025-10-14</td><td>Windows 10 のサポート終了。Intune 上は「許可されたバージョン」として登録・利用は可能だが機能は保証されない（S-51）</td></tr>
+<tr><td>2025-12-18</td><td><strong>Windows 認証済みスキャンの非推奨化</strong>（S-46）</td></tr>
+<tr><td>2026-06</td><td>Secure Boot 2023 証明書の有効期限（Secure Score の推奨事項として可視化）（S-61）</td></tr>
+<tr><td><strong>2026-09-01</strong></td><td><strong>自動調査と応答（AIR）が、独立した調査エクスペリエンスおよび手動トリガーとして提供されなくなる</strong>（S-35／S-36）</td></tr>
+<tr><td>2026-10-31</td><td><strong>Amazon Linux 2（ARM64）のサポート終了</strong>。最終サポートバージョンは <code>101.25122.0004</code>（S-55）</td></tr>
+<tr><td>日付未定</td><td>改ざん防止の管理エクスペリエンス上の名称が<strong>「制御された構成」へ改称済み</strong>（保護の自動有効化は伴わない）（S-30）</td></tr>
+<tr><td>日付未定</td><td>プラットフォーム <code>4.18.26060</code> で、警告モード ASR ルールの「ブロック解除」に<strong>管理者の承認が必要</strong>になった（S-23）</td></tr>
+</tbody>
+</table>
+
+<h3>26.3 2025〜2026 年の主な機能追加</h3>
+<table class="tbl">
+<thead><tr><th style="width:110px">時期</th><th style="width:250px">機能</th><th style="width:110px">段階</th><th>要点</th></tr></thead>
+<tbody>
+<tr><td>2025-10</td><td>分離の除外（Isolation exclusions）</td><td>GA</td><td>ネットワーク分離中も指定プロセス・エンドポイントの通信を許可</td></tr>
+<tr><td>2025-10</td><td>政府クラウド向け合理化接続</td><td>プレビュー</td><td>必要なサービスエンドポイントを削減</td></tr>
+<tr><td>2025-11</td><td>Defender 展開ツール（Windows／Linux）</td><td>プレビュー→GA</td><td>Windows は 2026-06、Linux は 2026-07 に GA</td></tr>
+<tr><td>2025-11</td><td>GPO 強化／セーフブート強化（予測シールド）</td><td>プレビュー</td><td>新しい応答アクション</td></tr>
+<tr><td>2025-11</td><td>カスタムデータ収集</td><td>プレビュー→GA</td><td>2026-05 に GA、上限が 25,000→<strong>75,000 イベント／24 時間</strong>へ</td></tr>
+<tr><td>2026-02</td><td>実効設定（Effective settings）タブ</td><td>GA</td><td>デバイスごとに各セキュリティ設定の実際の値と構成ソースを表示し、反映されなかった構成を特定できる</td></tr>
+<tr><td>2026-03</td><td>ライブ応答のライブラリ管理</td><td>GA</td><td>セッション外でのファイル・スクリプト管理</td></tr>
+<tr><td>2026-03</td><td>プロアクティブなユーザー封じ込め</td><td>GA</td><td>予測シールドの一部</td></tr>
+<tr><td>2026-05</td><td>自動デバイス分離（自動攻撃中断）</td><td>プレビュー</td><td>時間制限付き・インシデントスコープの自動分離</td></tr>
+<tr><td>2026-05</td><td>Linux のスケジュールスキャン</td><td>プレビュー</td><td>時間別クイックスキャン、間隔指定、週次フルスキャン</td></tr>
+<tr><td>2026-05</td><td>Windows 7 SP1／Server 2008 R2 SP1 向けソリューション</td><td>GA</td><td>Defender 展開ツール経由</td></tr>
+<tr><td>2026-06</td><td>選択的応答アクション</td><td>GA</td><td>第21章</td></tr>
+<tr><td>2026-06</td><td>ローカル AI エージェントの検出／ランタイム保護</td><td>プレビュー</td><td>Windows・macOS の AI コーディングエージェント等を資産として検出。エージェントループ（プロンプト、ツール呼び出し、応答）を検査しブロック可能</td></tr>
+<tr><td>2026-06</td><td>新しい露出スコア（EPSS と資産コンテキストを加味）</td><td>GA</td><td>脆弱性管理の優先順位付けを改善</td></tr>
+<tr><td>2026-08</td><td>Linux の改ざん防止（監査モード）／ウイルス対策監査モード</td><td>プレビュー</td><td>それぞれ <code>101.26072.0004</code>／<code>101.26062.0007</code> 以降</td></tr>
+<tr><td>2026-08</td><td>Linux のオフボーディング API</td><td>GA</td><td><code>101.26062.0007</code> 以降</td></tr>
+<tr><td>2026-09</td><td>Linux のメモリスキャン</td><td>プレビュー</td><td><code>101.26071.0005</code> 以降（Insiders-slow）</td></tr>
+<tr><td>2026-09</td><td>WSL コンテナー（WSLc）向けプラグイン</td><td>プレビュー</td><td>登録フォームによる申込制</td></tr>
+<tr><td>2026-09</td><td>AI-Readiness の Secure Score 推奨事項</td><td>GA</td><td>TPM 2.0、VBS、HVCI、Windows LAPS、インターネット露出の削減、セキュアブートの 6 項目</td></tr>
+</tbody>
+</table>
+
+<h3>26.4 設計・運用で特に注意すべき制約</h3>
+<ol>
+<li><strong>データ保存場所は初回セットアップ後に変更できない</strong>（変更にはテナントリセットが必要）（S-01／S-10）</li>
+<li><strong>IoC はテナントあたり 15,000 件が上限で、引き上げは不可</strong>（S-43）</li>
+<li><strong>ASR ルール・ネットワーク保護・CFA・PUA 保護・クラウド保護は Defender Antivirus がアクティブモードでなければ動作しない</strong>（S-15／S-23／S-28）</li>
+<li><strong>インジケーターは Defender Antivirus がパッシブモードのときサポートされない</strong>（S-43）</li>
+<li><strong>プロセス除外はネットワーク保護と ASR ルールの検査も止める</strong>（S-21）</li>
+<li><strong>オフボーディングパッケージは 7 日で失効し、デバイス分離は 7 日で自動解除される</strong>（S-08／S-37）</li>
+<li><strong>SSL 検査・傍受プロキシ・認証プロキシは非サポート</strong>（Linux／macOS では PAC／WPAD の可否も異なる）（S-11／S-55／S-57）</li>
+<li><strong>Linux では他の Fanotify ベース製品との併用が非サポート</strong>（FAPolicyD を除く）（S-55）</li>
+<li><strong>デバイスコントロールはサーバーで非サポート</strong>（S-29）</li>
+<li><strong>ASR ルール・CFA は Windows 専用</strong>（macOS／Linux では利用不可）（S-23／S-28）</li>
+<li><strong>制限付きモードでオンボードしたデバイスの設定は、オフボード・再オンボードしない限り変更できない</strong>（S-38）</li>
+<li><strong>カスタム検出は 1 回の実行につき 150 アラートまで</strong>（S-42）</li>
+</ol>
+
+<h3>26.5 未確認事項</h3>
+<p>本調査の範囲で、公式ドキュメント上に数値・仕様の記載を確認できなかった項目を列挙する。設計時にはサポートへの確認、またはテナントでの実測が必要である。</p>
+<table class="tbl">
+<thead><tr><th style="width:340px">項目</th><th>状況</th></tr></thead>
+<tbody>
+<tr><td>テナントあたりのカスタム検出ルールの最大数</td><td><span class="tag dt">未確認</span> 1 回の実行あたりのアラート数上限（150）は確認できたが、ルール総数の上限記載は確認できなかった</td></tr>
+<tr><td>テナントあたりの Web コンテンツフィルターポリシーの最大数</td><td><span class="tag dt">未確認</span> Microsoft 365 Business Premium／Defender for Business が 1 ポリシーに制限される旨は確認できたが、MDE における上限の記載は確認できなかった</td></tr>
+<tr><td>ASR 除外の最大件数・文字数</td><td><span class="tag dt">未確認</span> ワイルドカードは 1 エントリ最大 6 個という記載はあるが、除外エントリ数の上限記載は確認できなかった</td></tr>
+<tr><td>デバイスあたりのタグ数の上限</td><td><span class="tag dt">未確認</span> 「複数付与可能」「多数付けても性能影響は小さい」との記載のみ</td></tr>
+<tr><td>デバイスコントロールのポリシー・グループ・ルール数の上限</td><td><span class="tag dt">未確認</span> 公式の概要ページに上限の記載なし</td></tr>
+<tr><td>MDE API 全体の統一スロットリング値</td><td><span class="tag dt">未確認</span> 個別 API（List machines＝100/分・1,500/時）の記載は確認できたが、全 API 共通値としての記載は確認できなかった</td></tr>
+<tr><td>Raw Data Streaming API のストリーミング設定数・イベントサイズ上限</td><td><span class="tag dt">未確認</span> 該当ページに数値記載なし</td></tr>
+<tr><td>アラートの重大度定義・分類値の一覧</td><td><span class="tag dt">未確認</span> 参照したアラートキューのページには概説のみで、定義表を確認できなかった</td></tr>
+<tr><td>Windows 版 Defender Antivirus の除外エントリ数の上限</td><td><span class="tag dt">未確認</span> 構成方法の記載のみで、件数上限の記載は確認できなかった</td></tr>
+<tr><td>合理化接続の静的 IP レンジの具体値</td><td><span class="tag dt">未確認（動的）</span> Azure サービスタグから取得する運用であり、固定値としては提示されていない</td></tr>
+</tbody>
+</table>
+
+<footer>
+<p>第I編 技術仕様書（MDE-SPEC-2026-01 v1.0）／作成日 2026-09-19。<br>
+記載内容はすべて Microsoft 公式ドキュメント（Microsoft Learn／参照日 2026-09-19）に基づく。数値・仕様は変更される可能性があるため、適用前に別冊 出典一覧表の URL で最新の記載を確認すること。公式の記載を確認できなかった値は <span class="tag dt">未確認</span> として明示している。</p>
+</footer>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>別冊 出典一覧表 — Microsoft Defender for Endpoint</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="doc">
+
+<nav class="nav">
+  <a href="index.html">表紙・構成</a>
+  <a href="01_technical_spec.html">第I編 技術仕様書</a>
+  <a href="02_parameter_sheet.html">第II編 パラメータシート</a>
+  <a href="03_source_list.html" class="current">別冊 出典一覧表</a>
+</nav>
+
+<div class="docmeta">
+  <p class="kicker">APPENDIX / SOURCE LIST</p>
+  <h1>Microsoft Defender for Endpoint<br>出典一覧表</h1>
+  <table>
+    <tr><th>文書番号</th><td>MDE-SRC-2026-01（v1.0）</td></tr>
+    <tr><th>作成日</th><td>2026-09-19</td></tr>
+    <tr><th>収録件数</th><td>61 件（すべて Microsoft Learn）</td></tr>
+    <tr><th>参照日</th><td>2026-09-19（すべての URL について同日に本文を取得）</td></tr>
+    <tr><th>用途</th><td>第I編・第II編の各記述の一次情報への遡及、および定期的な差分確認</td></tr>
+  </table>
+</div>
+
+<h2 id="policy">1. 出典の採用方針</h2>
+
+<h3>1.1 一次情報のみを採用</h3>
+<p>本文書一式に記載した数値・既定値・上限・制約は、すべて <strong>Microsoft Learn（learn.microsoft.com）の公式ドキュメント</strong>に記載があるものだけを採用した。ブログ記事（Tech Community を含む）、サードパーティの解説記事、コミュニティ投稿は採用していない。公式ドキュメント内から参照されているブログ記事等は、背景説明として本文中で言及することはあっても、値の根拠としては使用していない。</p>
+
+<h3>1.2 記載が見つからない項目の扱い</h3>
+<p>「一般にそう言われている」「実装上はそうなるはず」という推測で値を埋めることはせず、公式ドキュメントで原文を確認できなかった項目はすべて <span class="tag dt">未確認</span> として明示した。未確認項目の一覧は第I編 第26章 26.5 に収録している。</p>
+
+<h3>1.3 ページ内で記述が異なる場合</h3>
+<p>複数の公式ページで同一項目の記述が異なる場合は、両方の記述を併記し、どちらのページの記載かを示した。例として、完全にオフラインのデバイスにおける <code>SSLOptions</code> の値は、合理化接続 URL 一覧のページ（S-12）では <code>0</code>、プロキシ構成のページ（S-13）では <code>2</code> と記載されており、第I編 7.4 でその旨を注記している。</p>
+
+<h3>1.4 プレビュー機能の扱い</h3>
+<p>公式ドキュメントに「プレビュー」「プレリリース製品に関する情報を含む」と明示されている機能は、本文中で「（プレビュー）」を付記した。プレビュー機能は商用リリース前に大幅に変更される可能性がある旨が各ページに明記されている。</p>
+
+<h3>1.5 更新日の記録</h3>
+<p>各ページの <code>ms.date</code>（コンテンツの更新日）を下表の「文書更新日」に記録した。同一トピックでも更新日が古いページは、新しいページの記述と矛盾する可能性があるため、差分確認時の優先順位付けに使用できる。</p>
+
+<h2 id="list">2. 出典一覧（S-01〜S-61）</h2>
+<p>「文書更新日」は各ページの ms.date。URL はすべて新しいタブで開く。</p>
+
+<div class="tbl-wrap">
+<table class="tbl">
+<thead>
+<tr>
+  <th style="width:62px">ID</th>
+  <th style="width:290px">原題（英語）</th>
+  <th style="width:95px">文書更新日</th>
+  <th>URL と主な参照箇所</th>
+</tr>
+</thead>
+<tbody>
+<tr class="grp"><td colspan="4">製品概要・ライセンス・要件</td></tr>
+<tr><td class="id">S-01</td><td>Minimum requirements for Microsoft Defender for Endpoint</td><td>2025-11-17</td><td><a href="https://learn.microsoft.com/en-us/defender-endpoint/minimum-requirements" target="_blank" rel="noopener">/defender-endpoint/minimum-requirements</a><br>第I編 3.2／4.1〜4.3／4.7／4.8、第II編 LIC・OSS</td></tr>
+<tr><td class="id">S-02</td><td>Microsoft Defender for Endpoint（製品概要）</td><td>2026-07-28</td><td><a href="https://learn.microsoft.com/en-us/defender-endpoint/microsoft-defender-endpoint" target="_blank" rel="noopener">/defender-endpoint/microsoft-defender-endpoint</a><br>第I編 2.1／2.2／3.1、第II編 LIC</td></tr>
+<tr><td class="id">S-03</td><td>Overview of Microsoft Defender for Endpoint Plan 1</td><td>2026-07-28</td><td><a href="https://learn.microsoft.com/en-us/defender-endpoint/defender-endpoint-plan-1" target="_blank" rel="noopener">/defender-endpoint/defender-endpoint-plan-1</a><br>第I編 3.1.1、第II編 LIC</td></tr>
+<tr><td class="id">S-04</td><td>Microsoft Defender for Endpoint data storage and privacy</td><td>2026-05-27</td><td><a href="https://learn.microsoft.com/en-us/defender-endpoint/data-storage-privacy" target="_blank" rel="noopener">/defender-endpoint/data-storage-privacy</a><br>第I編 第5章、第II編 DAT</td></tr>
+<tr class="grp"><td colspan="4">展開・オンボーディング</td></tr>
+<tr><td class="id">S-05</td><td>Identify your architecture and select a deployment method for Defender for Endpoint</td><td>2026-05-26</td><td><a href="https://learn.microsoft.com/en-us/defender-endpoint/deployment-strategy" target="_blank" rel="noopener">/defender-endpoint/deployment-strategy</a><br>第I編 6.1／6.2、第II編 ONB</td></tr>
+<tr><td class="id">S-06</td><td>Onboard devices to Microsoft Defender for Endpoint</td><td>2025-05-08</td><td><a href="https://learn.microsoft.com/en-us/defender-endpoint/onboarding" target="_blank" rel="noopener">/defender-endpoint/onboarding</a><br>第I編 6.3／9.1、第II編 ONB</td></tr>
+<tr><td class="id">S-07</td><td>Onboard devices and configure Microsoft Defender for Endpoint capabilities</td><td>2024-09-30</td><td><a href="https://learn.microsoft.com/en-us/defender-endpoint/onboard-configure" target="_blank" rel="noopener">/defender-endpoint/onboard-configure</a><br>第I編 2.3／2.4</td></tr>
+<tr><td class="id">S-08</td><td>Onboard Windows Servers using a local script</td><td>2026-05-28</td><td><a href="https://learn.microsoft.com/en-us/defender-endpoint/configure-endpoints-script" target="_blank" rel="noopener">/defender-endpoint/configure-endpoints-script</a><br>第I編 9.1〜9.3／9.5、第II編 ONB・DAT</td></tr>
+<tr><td class="id">S-09</td><td>Deploy Microsoft Defender endpoint security to Windows devices using the Defender deployment tool</td><td>2026-07-28</td><td><a href="https://learn.microsoft.com/en-us/defender-endpoint/defender-deployment-tool-windows" target="_blank" rel="noopener">/defender-endpoint/defender-deployment-tool-windows</a><br>第I編 9.4／10.5、第II編 ONB・SRV</td></tr>
+<tr><td class="id">S-10</td><td>Onboard servers through Microsoft Defender for Endpoint's onboarding experience</td><td>2026-09-03</td><td><a href="https://learn.microsoft.com/en-us/defender-endpoint/onboard-server" target="_blank" rel="noopener">/defender-endpoint/onboard-server</a><br>第I編 3.2／第10章、第II編 LIC・SRV</td></tr>
+<tr class="grp"><td colspan="4">ネットワーク・接続性</td></tr>
+<tr><td class="id">S-11</td><td>Onboarding devices using streamlined connectivity for Microsoft Defender for Endpoint</td><td>2026-09-03</td><td><a href="https://learn.microsoft.com/en-us/defender-endpoint/configure-device-connectivity" target="_blank" rel="noopener">/defender-endpoint/configure-device-connectivity</a><br>第I編 7.1〜7.3／7.5、第II編 NET</td></tr>
+<tr><td class="id">S-12</td><td>Microsoft Defender for Endpoint streamlined connectivity URLs - commercial</td><td>2026-09-03</td><td><a href="https://learn.microsoft.com/en-us/defender-endpoint/streamlined-device-connectivity-urls-commercial" target="_blank" rel="noopener">/defender-endpoint/streamlined-device-connectivity-urls-commercial</a><br>第I編 7.4／14.7、第II編 NET</td></tr>
+<tr><td class="id">S-13</td><td>Configure your devices to connect to the Defender for Endpoint service using a proxy</td><td>2026-07-02</td><td><a href="https://learn.microsoft.com/en-us/defender-endpoint/configure-proxy-internet" target="_blank" rel="noopener">/defender-endpoint/configure-proxy-internet</a><br>第I編 第8章、第II編 ONB</td></tr>
+<tr><td class="id">S-14</td><td>Fix unhealthy sensors in Microsoft Defender for Endpoint</td><td>2025-03-25</td><td><a href="https://learn.microsoft.com/en-us/defender-endpoint/fix-unhealthy-sensors" target="_blank" rel="noopener">/defender-endpoint/fix-unhealthy-sensors</a><br>第I編 9.6、第II編 ONB</td></tr>
+<tr class="grp"><td colspan="4">次世代保護（Microsoft Defender Antivirus）</td></tr>
+<tr><td class="id">S-15</td><td>Microsoft Defender Antivirus compatibility with other security products</td><td>2026-08-21</td><td><a href="https://learn.microsoft.com/en-us/defender-endpoint/microsoft-defender-antivirus-compatibility" target="_blank" rel="noopener">/defender-endpoint/microsoft-defender-antivirus-compatibility</a><br>第I編 第11章／10.3、第II編 NGP・SRV</td></tr>
+<tr><td class="id">S-16</td><td>Cloud protection and Microsoft Defender Antivirus</td><td>2025-10-20</td><td><a href="https://learn.microsoft.com/en-us/defender-endpoint/cloud-protection-microsoft-defender-antivirus" target="_blank" rel="noopener">/defender-endpoint/cloud-protection-microsoft-defender-antivirus</a><br>第I編 12.1、第II編 CLP</td></tr>
+<tr><td class="id">S-17</td><td>Configure cloud protection in Microsoft Defender Antivirus</td><td>2026-09-10</td><td><a href="https://learn.microsoft.com/en-us/defender-endpoint/cloud-protection-configure" target="_blank" rel="noopener">/defender-endpoint/cloud-protection-configure</a><br>第I編 3.1.2／12.2〜12.4、第II編 LIC・CLP</td></tr>
+<tr><td class="id">S-18</td><td>Configure Microsoft Defender Antivirus cloud block time-out</td><td>2026-09-02</td><td><a href="https://learn.microsoft.com/en-us/defender-endpoint/configure-cloud-block-timeout-period-microsoft-defender-antivirus" target="_blank" rel="noopener">/defender-endpoint/configure-cloud-block-timeout-period-...</a><br>第I編 12.5／3.4、第II編 CLP</td></tr>
+<tr><td class="id">S-19</td><td>Microsoft Defender Antivirus security intelligence and product updates and support</td><td>2026-05-14</td><td><a href="https://learn.microsoft.com/en-us/defender-endpoint/microsoft-defender-antivirus-updates" target="_blank" rel="noopener">/defender-endpoint/microsoft-defender-antivirus-updates</a><br>第I編 26.1、第II編 SRV</td></tr>
+<tr><td class="id">S-20</td><td>Configure scanning options for Microsoft Defender Antivirus</td><td>2026-09-15</td><td><a href="https://learn.microsoft.com/en-us/defender-endpoint/configure-advanced-scan-types-microsoft-defender-antivirus" target="_blank" rel="noopener">/defender-endpoint/configure-advanced-scan-types-...</a><br>第I編 13.1〜13.3、第II編 CLP</td></tr>
+<tr><td class="id">S-21</td><td>Exclusions in Microsoft Defender Antivirus</td><td>2026-07-06</td><td><a href="https://learn.microsoft.com/en-us/defender-endpoint/microsoft-defender-antivirus-exclusions-overview" target="_blank" rel="noopener">/defender-endpoint/microsoft-defender-antivirus-exclusions-overview</a><br>第I編 14.1〜14.4、第II編 EXC</td></tr>
+<tr><td class="id">S-22</td><td>Configure custom exclusions for Microsoft Defender Antivirus</td><td>2026-09-09</td><td><a href="https://learn.microsoft.com/en-us/defender-endpoint/microsoft-defender-antivirus-exclusions-configure" target="_blank" rel="noopener">/defender-endpoint/microsoft-defender-antivirus-exclusions-configure</a><br>第I編 14.5／14.6、第II編 EXC</td></tr>
+<tr class="grp"><td colspan="4">攻撃面の減少</td></tr>
+<tr><td class="id">S-23</td><td>ASR rules overview</td><td>2026-08-04</td><td><a href="https://learn.microsoft.com/en-us/defender-endpoint/attack-surface-reduction-rules-overview" target="_blank" rel="noopener">/defender-endpoint/attack-surface-reduction-rules-overview</a><br>第I編 15.1〜15.3／15.6、第II編 ASR</td></tr>
+<tr><td class="id">S-24</td><td>ASR rules reference</td><td>2026-09-09</td><td><a href="https://learn.microsoft.com/en-us/defender-endpoint/attack-surface-reduction-rules-reference" target="_blank" rel="noopener">/defender-endpoint/attack-surface-reduction-rules-reference</a><br>第I編 15.4／15.5、第II編 ASR</td></tr>
+<tr><td class="id">S-25</td><td>Use network protection to help prevent connections to malicious or suspicious sites</td><td>2026-08-12</td><td><a href="https://learn.microsoft.com/en-us/defender-endpoint/network-protection" target="_blank" rel="noopener">/defender-endpoint/network-protection</a><br>第I編 16.1〜16.4、第II編 NPW</td></tr>
+<tr><td class="id">S-26</td><td>Web protection in Microsoft Defender for Endpoint</td><td>2026-07-03</td><td><a href="https://learn.microsoft.com/en-us/defender-endpoint/web-protection-overview" target="_blank" rel="noopener">/defender-endpoint/web-protection-overview</a><br>第I編 16.5、第II編 NPW</td></tr>
+<tr><td class="id">S-27</td><td>Web content filtering</td><td>2026-07-03</td><td><a href="https://learn.microsoft.com/en-us/defender-endpoint/web-content-filtering" target="_blank" rel="noopener">/defender-endpoint/web-content-filtering</a><br>第I編 16.6／5.6、第II編 NPW・LIC</td></tr>
+<tr><td class="id">S-28</td><td>Protect folders from ransomware with controlled folder access</td><td>2026-07-02</td><td><a href="https://learn.microsoft.com/en-us/defender-endpoint/controlled-folder-access-overview" target="_blank" rel="noopener">/defender-endpoint/controlled-folder-access-overview</a><br>第I編 17.3、第II編 DCA</td></tr>
+<tr><td class="id">S-29</td><td>Device control in Microsoft Defender for Endpoint</td><td>2024-08-28</td><td><a href="https://learn.microsoft.com/en-us/defender-endpoint/device-control-overview" target="_blank" rel="noopener">/defender-endpoint/device-control-overview</a><br>第I編 17.1／17.2、第II編 DCA</td></tr>
+<tr><td class="id">S-30</td><td>Tamper protection overview</td><td>2026-09-09</td><td><a href="https://learn.microsoft.com/en-us/defender-endpoint/tamper-protection-overview" target="_blank" rel="noopener">/defender-endpoint/tamper-protection-overview</a><br>第I編 18.1〜18.4、第II編 TMP</td></tr>
+<tr><td class="id">S-31</td><td>Enable and use troubleshooting mode in Microsoft Defender for Endpoint</td><td>2026-09-04</td><td><a href="https://learn.microsoft.com/en-us/defender-endpoint/troubleshooting-mode-enable" target="_blank" rel="noopener">/defender-endpoint/troubleshooting-mode-enable</a><br>第I編 18.5、第II編 TMP</td></tr>
+<tr class="grp"><td colspan="4">EDR・自動調査・応答</td></tr>
+<tr><td class="id">S-32</td><td>Endpoint detection and response in block mode</td><td>2026-09-15</td><td><a href="https://learn.microsoft.com/en-us/defender-endpoint/edr-in-block-mode" target="_blank" rel="noopener">/defender-endpoint/edr-in-block-mode</a><br>第I編 11.5、第II編 NGP・LIC</td></tr>
+<tr><td class="id">S-33</td><td>Aggregated reporting in Microsoft Defender for Endpoint</td><td>2025-10-20</td><td><a href="https://learn.microsoft.com/en-us/defender-endpoint/aggregated-reporting" target="_blank" rel="noopener">/defender-endpoint/aggregated-reporting</a><br>第I編 19.2、第II編 EDR</td></tr>
+<tr><td class="id">S-34</td><td>Custom data collection in Microsoft Defender for Endpoint</td><td>2025-11-12</td><td><a href="https://learn.microsoft.com/en-us/defender-endpoint/custom-data-collection" target="_blank" rel="noopener">/defender-endpoint/custom-data-collection</a><br>第I編 19.3、第II編 EDR</td></tr>
+<tr><td class="id">S-35</td><td>Use automated investigations to investigate and remediate threats</td><td>2026-07-02</td><td><a href="https://learn.microsoft.com/en-us/defender-endpoint/automated-investigations" target="_blank" rel="noopener">/defender-endpoint/automated-investigations</a><br>第I編 20.1〜20.3／20.5、第II編 AIR</td></tr>
+<tr><td class="id">S-36</td><td>Automation levels in automated investigation and remediation</td><td>2025-04-04</td><td><a href="https://learn.microsoft.com/en-us/defender-endpoint/automation-levels" target="_blank" rel="noopener">/defender-endpoint/automation-levels</a><br>第I編 20.1／20.4、第II編 AIR</td></tr>
+<tr><td class="id">S-37</td><td>Take response actions on a device in Microsoft Defender for Endpoint</td><td>2026-07-23</td><td><a href="https://learn.microsoft.com/en-us/defender-endpoint/respond-machine-alerts" target="_blank" rel="noopener">/defender-endpoint/respond-machine-alerts</a><br>第I編 21.1〜21.6、第II編 RSP</td></tr>
+<tr><td class="id">S-38</td><td>Selective response actions on critical assets in Microsoft Defender for Endpoint</td><td>2026-06-15</td><td><a href="https://learn.microsoft.com/en-us/defender-endpoint/restrict-response-actions-high-value-assets" target="_blank" rel="noopener">/defender-endpoint/restrict-response-actions-high-value-assets</a><br>第I編 21.7、第II編 RSP・ONB</td></tr>
+<tr><td class="id">S-39</td><td>Investigate entities on devices using live response in Microsoft Defender for Endpoint</td><td>2026-07-28</td><td><a href="https://learn.microsoft.com/en-us/defender-endpoint/live-response" target="_blank" rel="noopener">/defender-endpoint/live-response</a><br>第I編 21.8、第II編 RSP</td></tr>
+<tr class="grp"><td colspan="4">高度な捜索・カスタム検出・インジケーター</td></tr>
+<tr><td class="id">S-40</td><td>Advanced hunting overview in Microsoft Defender XDR</td><td>2026-08-07</td><td><a href="https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-overview" target="_blank" rel="noopener">/defender-xdr/advanced-hunting-overview</a><br>第I編 22.1／22.2／5.5、第II編 AHT・DAT</td></tr>
+<tr><td class="id">S-41</td><td>Use the advanced hunting query resource report</td><td>2026-07-02</td><td><a href="https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-limits" target="_blank" rel="noopener">/defender-xdr/advanced-hunting-limits</a><br>第I編 22.1、第II編 AHT</td></tr>
+<tr><td class="id">S-42</td><td>Create custom detection rules in Microsoft Defender XDR</td><td>2026-09-02</td><td><a href="https://learn.microsoft.com/en-us/defender-xdr/custom-detection-rules" target="_blank" rel="noopener">/defender-xdr/custom-detection-rules</a><br>第I編 22.3、第II編 AHT</td></tr>
+<tr><td class="id">S-43</td><td>Overview of indicators in Microsoft Defender for Endpoint</td><td>2025-04-08</td><td><a href="https://learn.microsoft.com/en-us/defender-endpoint/indicators-overview" target="_blank" rel="noopener">/defender-endpoint/indicators-overview</a><br>第I編 23.1〜23.3／23.5、第II編 IOC</td></tr>
+<tr><td class="id">S-44</td><td>Manage indicators in Microsoft Defender for Endpoint</td><td>2026-07-03</td><td><a href="https://learn.microsoft.com/en-us/defender-endpoint/indicator-manage" target="_blank" rel="noopener">/defender-endpoint/indicator-manage</a><br>第I編 23.4、第II編 IOC</td></tr>
+<tr class="grp"><td colspan="4">脆弱性管理・デバイス検出</td></tr>
+<tr><td class="id">S-45</td><td>Compare Microsoft Defender Vulnerability Management plans and capabilities</td><td>2025-02-28</td><td><a href="https://learn.microsoft.com/en-us/defender-vulnerability-management/defender-vulnerability-management-capabilities" target="_blank" rel="noopener">/defender-vulnerability-management/defender-vulnerability-management-capabilities</a><br>第I編 3.1.3／24.1、第II編 LIC・DVM</td></tr>
+<tr><td class="id">S-46</td><td>Microsoft Defender for Endpoint device discovery overview</td><td>2025-05-08</td><td><a href="https://learn.microsoft.com/en-us/defender-endpoint/device-discovery" target="_blank" rel="noopener">/defender-endpoint/device-discovery</a><br>第I編 24.2〜24.4、第II編 DVM</td></tr>
+<tr class="grp"><td colspan="4">構成管理・RBAC・API</td></tr>
+<tr><td class="id">S-47</td><td>Create and manage device groups in Microsoft Defender for Endpoint</td><td>2026-07-02</td><td><a href="https://learn.microsoft.com/en-us/defender-endpoint/machine-groups" target="_blank" rel="noopener">/defender-endpoint/machine-groups</a><br>第I編 25.1、第II編 MGT</td></tr>
+<tr><td class="id">S-48</td><td>Create and manage device tags and target devices</td><td>2026-02-25</td><td><a href="https://learn.microsoft.com/en-us/defender-endpoint/machine-tags" target="_blank" rel="noopener">/defender-endpoint/machine-tags</a><br>第I編 25.2、第II編 MGT</td></tr>
+<tr><td class="id">S-49</td><td>Create and manage roles for role-based access control</td><td>2026-06-17</td><td><a href="https://learn.microsoft.com/en-us/defender-endpoint/user-roles" target="_blank" rel="noopener">/defender-endpoint/user-roles</a><br>第I編 25.3／21.8.1、第II編 MGT</td></tr>
+<tr><td class="id">S-50</td><td>Configure advanced features in Microsoft Defender for Endpoint</td><td>2026-09-15</td><td><a href="https://learn.microsoft.com/en-us/defender-endpoint/advanced-features" target="_blank" rel="noopener">/defender-endpoint/advanced-features</a><br>第I編 19.4／5.6、第II編 EDR・NPW</td></tr>
+<tr><td class="id">S-51</td><td>Learn about using Intune to manage Microsoft Defender settings on devices that aren't enrolled with Intune</td><td>2026-07-17</td><td><a href="https://learn.microsoft.com/en-us/intune/device-security/microsoft-defender/security-settings-management" target="_blank" rel="noopener">/intune/device-security/microsoft-defender/security-settings-management</a><br>第I編 25.4、第II編 MGT・NET</td></tr>
+<tr><td class="id">S-52</td><td>Access the Microsoft Defender for Endpoint APIs</td><td>2025-11-11</td><td><a href="https://learn.microsoft.com/en-us/defender-endpoint/api/apis-intro" target="_blank" rel="noopener">/defender-endpoint/api/apis-intro</a><br>第I編 25.5／3.1.2、第II編 MGT・LIC</td></tr>
+<tr><td class="id">S-53</td><td>List machines API</td><td>2026-06-28</td><td><a href="https://learn.microsoft.com/en-us/defender-endpoint/api/get-machines" target="_blank" rel="noopener">/defender-endpoint/api/get-machines</a><br>第I編 25.5、第II編 MGT</td></tr>
+<tr><td class="id">S-54</td><td>Stream Microsoft Defender for Endpoint events（Raw Data Streaming API）</td><td>2020-12-18</td><td><a href="https://learn.microsoft.com/en-us/defender-endpoint/api/raw-data-export" target="_blank" rel="noopener">/defender-endpoint/api/raw-data-export</a><br>第I編 5.5／25.5</td></tr>
+<tr class="grp"><td colspan="4">macOS・Linux・モバイル・政府クラウド・リリース情報</td></tr>
+<tr><td class="id">S-55</td><td>Prerequisites for Microsoft Defender for Endpoint on Linux</td><td>2026-09-14</td><td><a href="https://learn.microsoft.com/en-us/defender-endpoint/mde-linux-prerequisites" target="_blank" rel="noopener">/defender-endpoint/mde-linux-prerequisites</a><br>第I編 4.5／3.2、第II編 OSS・LIC</td></tr>
+<tr><td class="id">S-56</td><td>Configure security settings in Microsoft Defender for Endpoint on Linux</td><td>2026-07-02</td><td><a href="https://learn.microsoft.com/en-us/defender-endpoint/linux-preferences" target="_blank" rel="noopener">/defender-endpoint/linux-preferences</a><br>第I編 13.4、第II編 XPF</td></tr>
+<tr><td class="id">S-57</td><td>Microsoft Defender for Endpoint on macOS Prerequisites</td><td>2026-09-14</td><td><a href="https://learn.microsoft.com/en-us/defender-endpoint/microsoft-defender-endpoint-mac-prerequisites" target="_blank" rel="noopener">/defender-endpoint/microsoft-defender-endpoint-mac-prerequisites</a><br>第I編 4.4／3.3、第II編 OSS・LIC</td></tr>
+<tr><td class="id">S-58</td><td>Set preferences for Microsoft Defender for Endpoint on macOS</td><td>2026-09-15</td><td><a href="https://learn.microsoft.com/en-us/defender-endpoint/mac-preferences" target="_blank" rel="noopener">/defender-endpoint/mac-preferences</a><br>第I編 13.5／13.6／25.2、第II編 XPF</td></tr>
+<tr><td class="id">S-59</td><td>Microsoft Defender for Endpoint - Mobile Threat Defense</td><td>2026-09-15</td><td><a href="https://learn.microsoft.com/en-us/defender-endpoint/mtd" target="_blank" rel="noopener">/defender-endpoint/mtd</a><br>第I編 4.6、第II編 OSS・XPF・LIC</td></tr>
+<tr><td class="id">S-60</td><td>Microsoft Defender for Endpoint for US Government customers</td><td>2026-09-17</td><td><a href="https://learn.microsoft.com/en-us/defender-endpoint/gov" target="_blank" rel="noopener">/defender-endpoint/gov</a><br>第I編 25.6、第II編 LIC・MGT・DVM</td></tr>
+<tr><td class="id">S-61</td><td>New features in Microsoft Defender for Endpoint</td><td>2026-09-16</td><td><a href="https://learn.microsoft.com/en-us/defender-endpoint/whats-new-in-microsoft-defender-endpoint" target="_blank" rel="noopener">/defender-endpoint/whats-new-in-microsoft-defender-endpoint</a><br>第I編 26.2／26.3／10.5／21.9、第II編 EDR・DVM</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 id="method">3. 取得方法と検証</h2>
+
+<h3>3.1 取得方法</h3>
+<p>2026-09-19 に、上表の各 URL から本文を取得した。取得は原文（英語）のページに対して行い、翻訳ページは使用していない。これは、日本語ローカライズ版が英語版より古い版に基づいている可能性があるためである。</p>
+
+<h3>3.2 本文の一部のみを取得した出典</h3>
+<p>次の 2 件は、ページの分量が大きいため本文の一部（該当セクション）のみを取得している。</p>
+<table class="tbl">
+<thead><tr><th style="width:70px">ID</th><th style="width:240px">ページ</th><th>取得した範囲</th></tr></thead>
+<tbody>
+<tr><td class="id">S-37</td><td>Take response actions on a device</td><td>応答アクション一覧、調査パッケージの内容、AV スキャン、アプリ実行の制限、デバイスの分離（自動分離を含む）、封じ込め。<strong>ファイルに対する応答アクションの詳細ページ（respond-file-alerts）は取得していない</strong></td></tr>
+<tr><td class="id">S-56</td><td>Configure security settings on Linux</td><td>ウイルス対策・クラウド・EDR・ネットワーク保護の各設定キーと既定値。<strong>構成プロファイルの完全な JSON 例は取得していない</strong></td></tr>
+</tbody>
+</table>
+
+<h3>3.3 リダイレクトの扱い</h3>
+<p>旧 URL（<code>learn.microsoft.com/microsoft-365/security/defender-endpoint/...</code>）は現行の <code>learn.microsoft.com/defender-endpoint/...</code> へリダイレクトされる。本一覧には<strong>リダイレクト後の正規 URL（canonicalUrl）</strong>を記載した。一部の公式ページ内リンクは旧パスのまま残っているが、いずれも同じ内容へ解決される。</p>
+
+<h3>3.4 第II編の値と出典の対応</h3>
+<p>第II編パラメータシートの各行は「出典」列に出典 ID を持つ。複数ページに同一の記載がある場合は、より新しい・より詳細なページを主たる出典とし、必要に応じて「S-11／S-12」のように併記した。</p>
+
+<h2 id="update">4. 更新時の確認手順</h2>
+<p>MDE は毎月のプラットフォーム更新・エンジン更新に加え、ポータル機能が継続的に更新される。本文書一式を継続利用する場合、次の手順で差分を確認することを推奨する。</p>
+<ol>
+<li><strong>四半期ごと</strong>：S-61（New features）を参照し、当該四半期に GA／プレビューとなった機能、非推奨化された機能を洗い出す。</li>
+<li><strong>四半期ごと</strong>：本一覧の「文書更新日」と各ページの現在の <code>ms.date</code> を突き合わせ、更新されたページを特定する。ページ下部の「Changelog」セクション（S-12 など一部のページに存在）があれば、そこで変更内容を確認する。</li>
+<li><strong>更新があったページ</strong>：第II編で当該出典 ID を参照している行を検索し（ブラウザーの検索、または第II編のキーワード検索機能）、値の変化を確認する。</li>
+<li><strong>影響が大きい変更</strong>（既定値の変更、上限の変更、非サポート化）：第I編の該当章の記述と、自組織の設計書・運用手順への影響を評価する。</li>
+<li><strong>年次</strong>：第I編 26.5 の未確認事項について、公式ドキュメントに記載が追加されていないかを再確認する。</li>
+</ol>
+
+<div class="note">
+<p><strong>特に変化しやすい項目</strong>：クラウド側の上限値（IoC 15,000、デバイスグループ 2,000、高度な捜索の 100,000 行／64 MB／10 分、ライブ応答の各上限）、プラットフォーム／エンジンの最小バージョン要件、対応 OS の一覧（特に Linux ディストリビューションと macOS のメジャーバージョン）、および非推奨・提供終了の日付。</p>
+</div>
+
+<h2 id="scope">5. 本調査で扱わなかった領域</h2>
+<p>次の領域は、MDE と関連するものの本文書一式の対象範囲外とした。必要に応じて別途調査が必要である。</p>
+<table class="tbl">
+<thead><tr><th style="width:280px">領域</th><th>扱わなかった理由</th></tr></thead>
+<tbody>
+<tr><td>ファイルに対する応答アクションの詳細（停止と検疫、詳細分析、ダウンロード）</td><td>デバイスに対する応答アクションを中心に整理したため。Plan 1／Plan 2 の差分は第I編 21.1 に記載</td></tr>
+<tr><td>高度な捜索のスキーマ（テーブル定義・列定義）</td><td>テーブル数・列数が多く、本文書の粒度に合わないため。クォータと制限のみを収録</td></tr>
+<tr><td>Microsoft Defender XDR の統合インシデント・アラート相関の詳細</td><td>XDR 側の仕様であり、MDE 単体の仕様ではないため</td></tr>
+<tr><td>Microsoft Sentinel との統合（データコネクタ、データレイク、コスト）</td><td>Sentinel 側の仕様であり、保持期間の延長手段としてのみ言及</td></tr>
+<tr><td>Microsoft Defender for Business の詳細仕様</td><td>中小企業向けの別製品であり、MDE との境界を示す範囲のみ記載</td></tr>
+<tr><td>Microsoft Defender for Cloud／Defender for Servers の詳細仕様</td><td>サーバーライセンスの選択肢として必要な範囲のみ記載</td></tr>
+<tr><td>Endpoint DLP（Microsoft Purview）の詳細仕様</td><td>Purview 側の仕様であり、Defender AV のモードとの関係のみ記載</td></tr>
+<tr><td>App Control for Business／AppLocker の詳細仕様</td><td>Windows の機能であり、アプリケーション制御の選択肢として言及するに留めた</td></tr>
+<tr><td>Microsoft Defender ポータルの画面操作手順</td><td>本文書は仕様の整理を目的とし、操作手順書ではないため</td></tr>
+<tr><td>価格・見積り</td><td>公式ドキュメントに価格の記載がなく、Product Terms サイトおよび販売パートナーの領域であるため</td></tr>
+<tr><td>MSSP（マネージドセキュリティサービスプロバイダー）向けのマルチテナント管理</td><td>本調査では取得していない。運用形態が該当する場合は別途調査が必要</td></tr>
+<tr><td>アラートの重大度定義・分類値の詳細</td><td>参照したアラートキューのページに定義表がなく、値を確認できなかったため（第I編 26.5 に未確認事項として記載）</td></tr>
+</tbody>
+</table>
+
+<footer>
+<p>別冊 出典一覧表（MDE-SRC-2026-01 v1.0）／作成日 2026-09-19。<br>
+全 61 出典はすべて Microsoft Learn の公式ドキュメントであり、2026-09-19 に本文を取得した。URL は変更される可能性があるため、リンク切れの場合は Microsoft Learn 内でページタイトル（原題）を検索すること。</p>
+</footer>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第II編 パラメータシート — Microsoft Defender for Endpoint</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="doc">
+
+<nav class="nav">
+  <a href="index.html">表紙・構成</a>
+  <a href="01_technical_spec.html">第I編 技術仕様書</a>
+  <a href="02_parameter_sheet.html" class="current">第II編 パラメータシート</a>
+  <a href="03_source_list.html">別冊 出典一覧表</a>
+</nav>
+
+<div class="docmeta">
+  <p class="kicker">DOCUMENT II / PARAMETER SHEET</p>
+  <h1>Microsoft Defender for Endpoint<br>パラメータシート</h1>
+  <table>
+    <tr><th>文書番号</th><td>MDE-PARAM-2026-01（v1.0）</td></tr>
+    <tr><th>作成日</th><td>2026-09-19</td></tr>
+    <tr><th>収録件数</th><td>21 区分・607 パラメータ（<span id="total"></span> 行を収録）</td></tr>
+    <tr><th>列の意味</th><td>ID／パラメータ／既定値／設定可能範囲・上限／単位／適用スコープ／出典（別冊の出典 ID）</td></tr>
+    <tr><th>凡例</th><td><span class="tag dt">変更不可</span> 設定変更できない値　<span class="tag dt">未確認</span> 公式ドキュメントで原文を確認できていない値　<span class="tag na">非サポート</span> サポートされない構成　<span class="tag ok">既定で有効</span>　「—」該当なし・既定値なし</td></tr>
+  </table>
+</div>
+
+<div class="filter">
+  <input id="q" type="search" placeholder="キーワード検索（例：15000、パッシブ、ASR、分離、タイムアウト、Linux）">
+  <select id="grp">
+    <option value="">すべての区分</option>
+    <option value="LIC">LIC｜ライセンス・プラン</option>
+    <option value="OSS">OSS｜対応 OS・ハードウェア要件</option>
+    <option value="DAT">DAT｜データ保存場所・保持期間</option>
+    <option value="NET">NET｜ネットワーク・プロキシ</option>
+    <option value="ONB">ONB｜オンボーディング・オフボーディング</option>
+    <option value="SRV">SRV｜Windows Server・ダウンレベル</option>
+    <option value="NGP">NGP｜次世代保護・AV モード</option>
+    <option value="CLP">CLP｜クラウド保護・サンプル送信</option>
+    <option value="EXC">EXC｜除外</option>
+    <option value="ASR">ASR｜攻撃面の減少ルール</option>
+    <option value="NPW">NPW｜ネットワーク保護・Web 保護</option>
+    <option value="DCA">DCA｜デバイスコントロール・CFA</option>
+    <option value="TMP">TMP｜改ざん防止・トラブルシューティングモード</option>
+    <option value="EDR">EDR｜EDR・テレメトリ</option>
+    <option value="AIR">AIR｜自動調査・自動化レベル</option>
+    <option value="RSP">RSP｜応答アクション・ライブ応答</option>
+    <option value="AHT">AHT｜高度な捜索・カスタム検出</option>
+    <option value="IOC">IOC｜インジケーター</option>
+    <option value="DVM">DVM｜脆弱性管理・デバイス検出</option>
+    <option value="MGT">MGT｜構成管理・RBAC・API</option>
+    <option value="XPF">XPF｜macOS／Linux／モバイル固有設定</option>
+  </select>
+  <span class="count" id="count"></span>
+</div>
+
+<div class="tbl-wrap">
+<table class="tbl" id="ps">
+<thead>
+<tr>
+  <th style="width:82px">ID</th>
+  <th style="width:250px">パラメータ</th>
+  <th style="width:140px">既定値</th>
+  <th>設定可能範囲・上限</th>
+  <th style="width:70px">単位</th>
+  <th style="width:120px">適用スコープ</th>
+  <th style="width:72px">出典</th>
+</tr>
+</thead>
+<tbody>
+<tr class="grp"><td colspan="7">LIC｜ライセンス・プラン（26 件）</td></tr>
+<tr><td class="id">LIC-001</td><td>MDE Plan 2 を含む主なライセンス</td><td>—</td><td>Microsoft 365 E5、Microsoft 365 E5 Security、MDE Plan 2 単体</td><td>—</td><td>テナント</td><td class="src">S-02</td></tr>
+<tr><td class="id">LIC-002</td><td>MDE Plan 1 を含む主なライセンス</td><td>—</td><td>Microsoft 365 E3、MDE Plan 1 単体</td><td>—</td><td>テナント</td><td class="src">S-03</td></tr>
+<tr><td class="id">LIC-003</td><td>1 ユーザーライセンスあたりの同時デバイス数</td><td>—</td><td><strong>5 台</strong></td><td>台</td><td>ユーザー</td><td class="src">S-57</td></tr>
+<tr><td class="id">LIC-004</td><td>サーバーのオンボードに必要なライセンス</td><td>—</td><td>Defender for Servers Plan 1／Plan 2、MDE for Servers、Defender for Business servers（中小企業のみ）の<strong>いずれか</strong>。<strong>Plan 1／Plan 2 にサーバーライセンスは含まれない</strong></td><td>—</td><td>サーバー</td><td class="src">S-01／S-10</td></tr>
+<tr><td class="id">LIC-005</td><td>Defender for Servers Plan 2 のデータ取り込み特典</td><td>—</td><td><strong>保護対象マシンあたり 1 日 500 MB</strong></td><td>MB／日</td><td>サーバー</td><td class="src">S-10</td></tr>
+<tr><td class="id">LIC-006</td><td>Plan 1 の手動応答アクション</td><td>—</td><td>ウイルス対策スキャンの実行、デバイスの分離、ファイルのブロック／許可インジケーター追加（<strong>この 3 種のみ</strong>）</td><td>—</td><td>テナント</td><td class="src">S-03／S-37</td></tr>
+<tr><td class="id">LIC-007</td><td>Plan 1 の攻撃面の減少機能</td><td>—</td><td>ASR ルール、CFA、デバイスコントロール、Web 保護、ネットワーク保護、ネットワークファイアウォール、アプリケーション制御</td><td>—</td><td>テナント</td><td class="src">S-03</td></tr>
+<tr><td class="id">LIC-008</td><td>EDR in block mode の要件</td><td>—</td><td><strong>Plan 2</strong></td><td>—</td><td>テナント</td><td class="src">S-32</td></tr>
+<tr><td class="id">LIC-009</td><td>改ざん防止の要件</td><td>—</td><td><strong>Plan 2</strong></td><td>—</td><td>テナント</td><td class="src">S-17</td></tr>
+<tr><td class="id">LIC-010</td><td>緊急シグネチャ更新の要件</td><td>—</td><td><strong>Plan 2</strong></td><td>—</td><td>テナント</td><td class="src">S-17</td></tr>
+<tr><td class="id">LIC-011</td><td>インジケーター（IoC）の要件</td><td>—</td><td><strong>Plan 2</strong>（Plan 1 でもファイルのブロック／許可インジケーター追加は手動応答として提供）</td><td>—</td><td>テナント</td><td class="src">S-17／S-03</td></tr>
+<tr><td class="id">LIC-012</td><td>AIR の要件</td><td>—</td><td>MDE（Plan 2）または Defender for Business を含むサブスクリプション</td><td>—</td><td>テナント</td><td class="src">S-35</td></tr>
+<tr><td class="id">LIC-013</td><td>高度な捜索の提供範囲</td><td>—</td><td><strong>Defender for Business には含まれない</strong></td><td>—</td><td>テナント</td><td class="src">S-52</td></tr>
+<tr><td class="id">LIC-014</td><td>クラウド保護・BAFS・ASR ルールの要件</td><td>—</td><td>Plan 1 または Plan 2</td><td>—</td><td>テナント</td><td class="src">S-17</td></tr>
+<tr><td class="id">LIC-015</td><td>DVM コア機能（Plan 2 に含まれる）</td><td>—</td><td>デバイス検出、デバイスインベントリ、脆弱性評価、構成評価、リスクベース優先順位付け、修復追跡、継続的監視、ソフトウェアインベントリ、ソフトウェア利用状況分析</td><td>—</td><td>テナント</td><td class="src">S-45</td></tr>
+<tr><td class="id">LIC-016</td><td>DVM プレミアム機能（アドオン／スタンドアロンが必要）</td><td>—</td><td>セキュリティベースライン評価、脆弱なアプリのブロック、ブラウザー拡張機能の評価、デジタル証明書の評価、ネットワーク共有分析、ハードウェア・ファームウェア評価</td><td>—</td><td>テナント</td><td class="src">S-45</td></tr>
+<tr><td class="id">LIC-017</td><td>DVM プレミアム機能（サーバー）</td><td>—</td><td><strong>Defender for Servers Plan 2</strong> で提供。<strong>クライアントデバイスには別途アドオンライセンスが必要</strong></td><td>—</td><td>サーバー</td><td class="src">S-45</td></tr>
+<tr><td class="id">LIC-018</td><td>Defender for Business での DVM 提供</td><td>—</td><td><span class="tag na">提供なし</span></td><td>—</td><td>テナント</td><td class="src">S-45</td></tr>
+<tr><td class="id">LIC-019</td><td>セキュリティ設定管理に必要な MDE ライセンス</td><td>—</td><td>Defender for Servers 経由でのみ MDE を利用している場合、<strong>有効な MDE ユーザーサブスクリプションライセンスが最低 1 つ必要</strong></td><td>件</td><td>テナント</td><td class="src">S-18</td></tr>
+<tr><td class="id">LIC-020</td><td>Intune のライセンス</td><td>—</td><td><strong>MDE には含まれない</strong>。別サブスクリプションまたはアドオンが必要</td><td>—</td><td>テナント</td><td class="src">S-17／S-22</td></tr>
+<tr><td class="id">LIC-021</td><td>Web コンテンツフィルターの対象サブスクリプション</td><td>—</td><td>Windows 10/11 Enterprise E5、M365 E5／A5、Microsoft Defender Suite、M365 E3、MDE Plan 1／Plan 2、Defender for Business、M365 Business Premium</td><td>—</td><td>テナント</td><td class="src">S-27</td></tr>
+<tr><td class="id">LIC-022</td><td>macOS 版の対象ボリュームライセンス</td><td>—</td><td>M365 E5、Microsoft Defender Suite、M365 A5、Windows 10/11 Enterprise E5、M365 Business Premium、MDE P2、MDE P1。<strong>CSP 経由購入時はこれらの契約は不要</strong></td><td>—</td><td>テナント</td><td class="src">S-57</td></tr>
+<tr><td class="id">LIC-023</td><td>GCC のデスクトップライセンス</td><td>—</td><td>M365 GCC G5、M365 G5 Security GCC、MDE - GCC、Windows 10 Enterprise E5 GCC（<strong>G3 には MDE Plan 1 が含まれる</strong>）</td><td>—</td><td>テナント</td><td class="src">S-60</td></tr>
+<tr><td class="id">LIC-024</td><td>GCC High／DoD のデスクトップライセンス</td><td>—</td><td>M365 E5 for GCC High、M365 G5 for DOD ほか各クラウド専用 SKU</td><td>—</td><td>テナント</td><td class="src">S-60</td></tr>
+<tr><td class="id">LIC-025</td><td>政府クラウドのサーバーライセンス</td><td>—</td><td>MDE Server GCC／GCC High／DoD、Microsoft Defender for servers - Government</td><td>—</td><td>サーバー</td><td class="src">S-60</td></tr>
+<tr><td class="id">LIC-026</td><td>モバイル展開支援（FastTrack）の要件</td><td>—</td><td><strong>150 ライセンス以上</strong></td><td>件</td><td>テナント</td><td class="src">S-59</td></tr>
+<tr class="grp"><td colspan="7">OSS｜対応 OS・ハードウェア要件（40 件）</td></tr>
+<tr><td class="id">OSS-001</td><td>Windows クライアント（サポート対象エディション）</td><td>—</td><td>Windows 10／11 の Enterprise、IoT Enterprise、Education、Pro、Pro Education（Windows on Arm 含む）</td><td>—</td><td>端末</td><td class="src">S-01</td></tr>
+<tr><td class="id">OSS-002</td><td>Windows LTSC</td><td>—</td><td>Windows Enterprise LTSC <strong>2016 以降</strong></td><td>—</td><td>端末</td><td class="src">S-01</td></tr>
+<tr><td class="id">OSS-003</td><td>Windows マルチセッション</td><td>—</td><td>Windows Enterprise マルチセッション（サポート対象）</td><td>—</td><td>端末</td><td class="src">S-01</td></tr>
+<tr><td class="id">OSS-004</td><td>Windows 7 SP1 のオンボード条件</td><td>—</td><td>Pro／Enterprise を <strong>Defender 展開ツール</strong>でオンボードする場合に限る</td><td>—</td><td>端末</td><td class="src">S-01</td></tr>
+<tr><td class="id">OSS-005</td><td>Windows 8.1 のオンボード条件</td><td>—</td><td>Pro／Enterprise を <strong>Log Analytics／MMA</strong> でオンボードする場合に限る</td><td>—</td><td>端末</td><td class="src">S-01</td></tr>
+<tr><td class="id">OSS-006</td><td>Windows Server のサポート範囲</td><td>—</td><td>Windows Server 2012 R2 以降（Core 含む）、Windows Server 半期チャネル 1803 以降</td><td>—</td><td>サーバー</td><td class="src">S-01</td></tr>
+<tr><td class="id">OSS-007</td><td>Windows Server 2008 R2 SP1 のオンボード条件</td><td>—</td><td><strong>Defender 展開ツール</strong>でオンボードする場合に限る</td><td>—</td><td>サーバー</td><td class="src">S-01</td></tr>
+<tr><td class="id">OSS-008</td><td>Azure Stack HCI OS</td><td>—</td><td>バージョン <strong>23H2 以降</strong></td><td>—</td><td>サーバー</td><td class="src">S-01</td></tr>
+<tr><td class="id">OSS-009</td><td>非サポートの Windows</td><td>—</td><td><span class="tag na">非サポート</span> Windows CE、Windows 10 Mobile などモバイル版 Windows</td><td>—</td><td>端末</td><td class="src">S-01</td></tr>
+<tr><td class="id">OSS-010</td><td>Windows 11 24H2 Home からのアップグレード時の追加作業</td><td>—</td><td>オンボード前に Sense クライアント機能の追加（DISM の Add-Capability）が必要な場合がある</td><td>—</td><td>端末</td><td class="src">S-01</td></tr>
+<tr><td class="id">OSS-011</td><td>仮想環境で推奨される Windows</td><td>—</td><td>Windows 10 Enterprise LTSC 2019 以降（<strong>LTSB 2016 の VM は非 Microsoft 仮想化基盤で性能問題が起きうる</strong>）</td><td>—</td><td>VM</td><td class="src">S-01</td></tr>
+<tr><td class="id">OSS-012</td><td>CPU コア数（Windows・最小／推奨）</td><td>—</td><td><strong>2 以上</strong>（4 推奨）。OS 要件に対する追加要件ではない</td><td>個</td><td>端末</td><td class="src">S-01</td></tr>
+<tr><td class="id">OSS-013</td><td>メモリ（Windows・最小／推奨）</td><td>—</td><td><strong>1 GB 以上</strong>（4 GB 推奨）</td><td>GB</td><td>端末</td><td class="src">S-01</td></tr>
+<tr><td class="id">OSS-014</td><td>IP スタック</td><td>—</td><td><strong>IPv4 が有効であること（必須）</strong>。IPv6 のみの場合は DNS64／NAT64 等の移行機構が必要</td><td>—</td><td>端末</td><td class="src">S-01／S-13</td></tr>
+<tr><td class="id">OSS-015</td><td>ポータルのブラウザー要件</td><td>—</td><td>Microsoft Edge、Internet Explorer 11、HTML5 準拠ブラウザー</td><td>—</td><td>管理端末</td><td class="src">S-01</td></tr>
+<tr><td class="id">OSS-016</td><td>macOS のサポートバージョン</td><td>—</td><td><strong>直近 3 メジャーリリース</strong>（2026-09 時点：27／26／15.0.1）。<strong>ベータ版は非サポート、新リリースは初日からサポート</strong></td><td>—</td><td>端末</td><td class="src">S-57</td></tr>
+<tr><td class="id">OSS-017</td><td>macOS のプロセッサ</td><td>—</td><td>x64 および ARM64</td><td>—</td><td>端末</td><td class="src">S-57</td></tr>
+<tr><td class="id">OSS-018</td><td>macOS のディスク空き容量</td><td>—</td><td><strong>1 GB</strong></td><td>GB</td><td>端末</td><td class="src">S-57</td></tr>
+<tr><td class="id">OSS-019</td><td>macOS のシステム拡張</td><td>—</td><td>Endpoint Security 拡張（リアルタイム保護）と Network 拡張（ネットワーク保護・WCF・カスタムインジケーター）の 2 つ。macOS 11 以降は明示的な承認が必要</td><td>—</td><td>端末</td><td class="src">S-57</td></tr>
+<tr><td class="id">OSS-020</td><td>macOS の SIP</td><td>有効</td><td>有効のまま運用することが推奨</td><td>—</td><td>端末</td><td class="src">S-57</td></tr>
+<tr><td class="id">OSS-021</td><td>Linux の CPU</td><td>—</td><td><strong>1 コア以上</strong>（高負荷ワークロードでは増強推奨）</td><td>個</td><td>サーバー</td><td class="src">S-55</td></tr>
+<tr><td class="id">OSS-022</td><td>Linux のディスク空き容量</td><td>—</td><td><strong>2 GB 以上</strong></td><td>GB</td><td>サーバー</td><td class="src">S-55</td></tr>
+<tr><td class="id">OSS-023</td><td>Linux のメモリ</td><td>—</td><td><strong>1 GB 以上</strong></td><td>GB</td><td>サーバー</td><td class="src">S-55</td></tr>
+<tr><td class="id">OSS-024</td><td>Linux の最小カーネルバージョン</td><td>—</td><td>3.10.0-327 以降。<strong>サポート対象ディストリビューションではカーネルバージョン非依存</strong></td><td>—</td><td>サーバー</td><td class="src">S-55</td></tr>
+<tr><td class="id">OSS-025</td><td>Linux の必須コンポーネント</td><td>—</td><td>systemd（システムマネージャー）</td><td>—</td><td>サーバー</td><td class="src">S-55</td></tr>
+<tr><td class="id">OSS-026</td><td>Linux：RHEL のサポート範囲</td><td>—</td><td>x64：7.2+、8.x、9.x、10.x／ARM64：8.x、9.x、10.x</td><td>—</td><td>サーバー</td><td class="src">S-55</td></tr>
+<tr><td class="id">OSS-027</td><td>Linux：CentOS／CentOS Stream</td><td>—</td><td>CentOS x64：7.2+、8.x（ARM64 なし）／CentOS Stream：x64・ARM64 ともに 8.x、9.x、10.x</td><td>—</td><td>サーバー</td><td class="src">S-55</td></tr>
+<tr><td class="id">OSS-028</td><td>Linux：Ubuntu LTS／Pro</td><td>—</td><td>LTS x64：16.04／18.04／20.04／22.04／24.04／26.04、ARM64：20.04 以降／Pro：22.04、24.04（x64・ARM64）</td><td>—</td><td>サーバー</td><td class="src">S-55</td></tr>
+<tr><td class="id">OSS-029</td><td>Linux：Debian</td><td>—</td><td>x64：9〜13／ARM64：11、12、13</td><td>—</td><td>サーバー</td><td class="src">S-55</td></tr>
+<tr><td class="id">OSS-030</td><td>Linux：SLES／openSUSE Leap</td><td>—</td><td>SLES x64：12.x、15.x、16.x／ARM64：15（SP5、SP6）、16.x。openSUSE Leap：15.6、16.x</td><td>—</td><td>サーバー</td><td class="src">S-55</td></tr>
+<tr><td class="id">OSS-031</td><td>Linux：Oracle Linux</td><td>—</td><td>x64：7.2+、8.x、9.x、10.x／ARM64：8.x、9.x、10.x</td><td>—</td><td>サーバー</td><td class="src">S-55</td></tr>
+<tr><td class="id">OSS-032</td><td>Linux：Amazon Linux</td><td>—</td><td>x64：2、2023／ARM64：2（<strong>2026-10-31 にサポート終了</strong>）、2023</td><td>—</td><td>サーバー</td><td class="src">S-55</td></tr>
+<tr><td class="id">OSS-033</td><td>Linux：Fedora／Rocky／Alma／Mariner</td><td>—</td><td>Fedora x64：33〜44、ARM64：40〜44／Rocky：8.7+、9.2+、10.x／Alma：8.4+、9.2+、10.x／Mariner：2</td><td>—</td><td>サーバー</td><td class="src">S-55</td></tr>
+<tr><td class="id">OSS-034</td><td>Linux：デバイス分離の前提</td><td>—</td><td>iptables ＋ ip6tables（または nft 版）。カーネル 5.x 未満は CONFIG_NETFILTER／CONFIG_IP_NF_IPTABLES／CONFIG_IP_NF_MATCH_OWNER、5.x 以降は CONFIG_NETFILTER_XT_MATCH_OWNER</td><td>—</td><td>サーバー</td><td class="src">S-55／S-37</td></tr>
+<tr><td class="id">OSS-035</td><td>Linux：RTP・クイック／フルスキャン対応 FS</td><td>—</td><td>btrfs、ecryptfs、ext2/3/4、fuseblk、jfs、overlay、ramfs、reiserfs、tmpfs、udf、vfat、xfs</td><td>—</td><td>サーバー</td><td class="src">S-55</td></tr>
+<tr><td class="id">OSS-036</td><td>Linux：カスタムスキャンのみ対応 FS</td><td>—</td><td>Efs、S3fs、Blobfuse、Lustre、glusterfs、Afs、sshfs、cifs、smb、gcsfuse、sysfs、nfs(v3)、fuse、nfs4</td><td>—</td><td>サーバー</td><td class="src">S-55</td></tr>
+<tr><td class="id">OSS-037</td><td>Linux：NFS v3 スキャンの前提</td><td>—</td><td>エクスポートオプション no_root_squash（なしでは権限不足で失敗しうる）</td><td>—</td><td>サーバー</td><td class="src">S-55</td></tr>
+<tr><td class="id">OSS-038</td><td>Android：サポートされる登録シナリオ</td><td>—</td><td>個人所有の仕事用プロファイル、個人所有の個人用プロファイル、COPE、COBO、MAM</td><td>—</td><td>端末</td><td class="src">S-59</td></tr>
+<tr><td class="id">OSS-039</td><td>Android：非サポートの登録シナリオ</td><td>—</td><td><span class="tag na">非サポート</span> 法人所有の個人用プロファイル、COSU（キオスク／共有）、AOSP</td><td>—</td><td>端末</td><td class="src">S-59</td></tr>
+<tr><td class="id">OSS-040</td><td>iOS：非サポートの登録シナリオ</td><td>—</td><td><span class="tag na">非サポート</span> 専用／共有／キオスクデバイスの登録</td><td>—</td><td>端末</td><td class="src">S-59</td></tr>
+<tr class="grp"><td colspan="7">DAT｜データ保存場所・保持期間（22 件）</td></tr>
+<tr><td class="id">DAT-001</td><td>オンボーディング時に選択するデータ保存場所</td><td>—</td><td>欧州連合、英国、米国のいずれか。<strong>初回セットアップ後に変更できない</strong>（変更にはテナントリセットが必要）</td><td>—</td><td>テナント</td><td class="src">S-01／S-10</td></tr>
+<tr><td class="id">DAT-002</td><td>MDE が稼働する Azure データセンターの地理</td><td>—</td><td>欧州連合、英国、米国、オーストラリア、スイス、インド、アラブ首長国連邦（UAE）</td><td>—</td><td>テナント</td><td class="src">S-04</td></tr>
+<tr><td class="id">DAT-003</td><td>災害復旧の方式</td><td>—</td><td>同一地理的境界内のペアリージョンへフェールオーバー</td><td>—</td><td>テナント</td><td class="src">S-04</td></tr>
+<tr><td class="id">DAT-004</td><td>UAE における BCDR の制約</td><td>—</td><td><strong>Azure Synapse 依存コンポーネントはゾーン冗長のみ。リージョン間 BCDR は現時点で提供なし</strong></td><td>—</td><td>テナント</td><td class="src">S-04</td></tr>
+<tr><td class="id">DAT-005</td><td>MDE データの保持期間（ポータル参照）</td><td>180 日</td><td>180 日</td><td>日</td><td>テナント</td><td class="src">S-04</td></tr>
+<tr><td class="id">DAT-006</td><td>契約終了・失効後のデータ消去</td><td>—</td><td>猶予期間・停止モード中は参照可能。<strong>契約終了または失効から遅くとも 180 日以内</strong>に復元不可能な形で消去</td><td>日</td><td>テナント</td><td class="src">S-04</td></tr>
+<tr><td class="id">DAT-007</td><td>高度な捜索でクエリ可能な期間</td><td>30 日</td><td>30 日（ネイティブ Defender XDR データ）</td><td>日</td><td>テナント</td><td class="src">S-04／S-40</td></tr>
+<tr><td class="id">DAT-008</td><td>オフボード済みデバイスのデータ保持</td><td>—</td><td><strong>最大 6 か月</strong>（アラートへの参照を含む）</td><td>か月</td><td>デバイス</td><td class="src">S-08</td></tr>
+<tr><td class="id">DAT-009</td><td>非アクティブデバイスのデータ保持</td><td>—</td><td>コンプライアンス・フォレンジック目的で<strong>最大 180 日</strong></td><td>日</td><td>デバイス</td><td class="src">S-04</td></tr>
+<tr><td class="id">DAT-010</td><td>DVM：Android／iOS アプリのインベントリ保持</td><td>—</td><td>7 日または 31 日（ソースイベントのカテゴリに依存）</td><td>日</td><td>デバイス</td><td class="src">S-04</td></tr>
+<tr><td class="id">DAT-011</td><td>DVM：ブラウザー拡張機能の保持</td><td>—</td><td>7 日（<strong>Plan 2 対象外。アドオン／スタンドアロンが必要</strong>）</td><td>日</td><td>デバイス</td><td class="src">S-04</td></tr>
+<tr><td class="id">DAT-012</td><td>DVM：証明書の保持</td><td>—</td><td>最新レポートの最大 2 日前まで（フォールバックは 7 日）。<strong>Plan 2 対象外</strong></td><td>日</td><td>デバイス</td><td class="src">S-04</td></tr>
+<tr><td class="id">DAT-013</td><td>DVM：削除されたレジストリ製品の保持</td><td>—</td><td>30 日</td><td>日</td><td>デバイス</td><td class="src">S-04</td></tr>
+<tr><td class="id">DAT-014</td><td>DVM：ファームウェア・ハードウェアの保持</td><td>—</td><td>31 日。<strong>Plan 2 対象外</strong></td><td>日</td><td>デバイス</td><td class="src">S-04</td></tr>
+<tr><td class="id">DAT-015</td><td>DVM：Linux パッケージの保持</td><td>—</td><td>ユーザー／ファイルスキャン由来は 7 日、システムスコープは 31 日</td><td>日</td><td>デバイス</td><td class="src">S-04</td></tr>
+<tr><td class="id">DAT-016</td><td>DVM：ユーザースコープのパス・レジストリの保持</td><td>—</td><td>7 日（USERS を含むパス、HKU）</td><td>日</td><td>デバイス</td><td class="src">S-04</td></tr>
+<tr><td class="id">DAT-017</td><td>DVM：既定（その他すべてのソース）の保持</td><td>31 日</td><td>31 日</td><td>日</td><td>デバイス</td><td class="src">S-04</td></tr>
+<tr><td class="id">DAT-018</td><td>DVM：デバイスが非アクティブとなる無通信期間</td><td>—</td><td>7 日</td><td>日</td><td>デバイス</td><td class="src">S-04</td></tr>
+<tr><td class="id">DAT-019</td><td>DVM：脆弱性スナップショットの表示期間</td><td>—</td><td>報告停止から<strong>最大 30 日</strong>。30 日経過後は非アクティブとして脆弱性が非表示になる</td><td>日</td><td>デバイス</td><td class="src">S-04</td></tr>
+<tr><td class="id">DAT-020</td><td>DVM：ソフトウェアが非アクティブとみなされる期間</td><td>—</td><td><strong>30 日連続</strong>でシグナルなし</td><td>日</td><td>ソフトウェア</td><td class="src">S-04</td></tr>
+<tr><td class="id">DAT-021</td><td>データ共有先の Microsoft 製品</td><td>—</td><td>Microsoft Defender、Defender for Cloud Apps、Sentinel、Microsoft Tunnel for MAM（Android）、Defender for Cloud、Defender for Identity、Security Exposure Management、Intune、Agent 365</td><td>—</td><td>テナント</td><td class="src">S-04</td></tr>
+<tr><td class="id">DAT-022</td><td>ストリーミング API のデータ保持開始点</td><td>—</td><td><strong>ストリーミング API を実装・有効化した初日から</strong>（過去に遡らない）</td><td>—</td><td>テナント</td><td class="src">S-40</td></tr>
+<tr class="grp"><td colspan="7">NET｜ネットワーク・プロキシ（32 件）</td></tr>
+<tr><td class="id">NET-001</td><td>接続方式</td><td>—</td><td>標準（Standard）／合理化（Streamlined）。オンボーディングパッケージのダウンロード時に選択</td><td>—</td><td>デバイス</td><td class="src">S-11</td></tr>
+<tr><td class="id">NET-002</td><td>合理化接続の簡略化ドメイン（商用）</td><td>—</td><td>*.endpoint.security.microsoft.com</td><td>—</td><td>デバイス</td><td class="src">S-11</td></tr>
+<tr><td class="id">NET-003</td><td>合理化接続の簡略化ドメイン（米国政府・プレビュー）</td><td>—</td><td>*.endpoint.security.microsoft.us</td><td>—</td><td>デバイス</td><td class="src">S-11</td></tr>
+<tr><td class="id">NET-004</td><td>簡略化ドメインに集約されるサービス</td><td>—</td><td>クラウド提供保護（MAPS）、マルウェアサンプル送信ストレージ、Auto-IR サンプルストレージ、コマンド＆コントロール、サイバーデータ・診断データ</td><td>—</td><td>デバイス</td><td class="src">S-11</td></tr>
+<tr><td class="id">NET-005</td><td>旧サービス URL の廃止計画</td><td>—</td><td><strong>廃止計画はない</strong>。標準接続でオンボードしたデバイスは動作し続ける</td><td>—</td><td>テナント</td><td class="src">S-11</td></tr>
+<tr><td class="id">NET-006</td><td>トラフィック検査（SSL インスペクション）</td><td>—</td><td><span class="tag na">非サポート</span> 証明書ピン留めと TLS を使用</td><td>—</td><td>ネットワーク</td><td class="src">S-11</td></tr>
+<tr><td class="id">NET-007</td><td>プロキシのユーザー認証</td><td>—</td><td><span class="tag na">非サポート</span> 接続はデバイス起点。<strong>強制すると接続が壊れる</strong></td><td>—</td><td>ネットワーク</td><td class="src">S-11</td></tr>
+<tr><td class="id">NET-008</td><td>合理化接続の最小 SENSE バージョン</td><td>—</td><td>10.8040.*（2022-03-08）以降</td><td>—</td><td>端末</td><td class="src">S-11</td></tr>
+<tr><td class="id">NET-009</td><td>合理化接続の最小 AV クライアント</td><td>—</td><td>4.18.2211.5</td><td>—</td><td>端末</td><td class="src">S-11</td></tr>
+<tr><td class="id">NET-010</td><td>合理化接続の最小エンジン</td><td>—</td><td>1.1.19900.2</td><td>—</td><td>端末</td><td class="src">S-11</td></tr>
+<tr><td class="id">NET-011</td><td>合理化接続の最小セキュリティインテリジェンス</td><td>—</td><td>1.391.345.0</td><td>—</td><td>端末</td><td class="src">S-11</td></tr>
+<tr><td class="id">NET-012</td><td>合理化接続の必須 KB（Windows 11）</td><td>—</td><td>KB5011493（2022-03-08）</td><td>—</td><td>端末</td><td class="src">S-11</td></tr>
+<tr><td class="id">NET-013</td><td>合理化接続の必須 KB（Win10 1809／Server 2019）</td><td>—</td><td>KB5011503（2022-03-08）</td><td>—</td><td>端末</td><td class="src">S-11</td></tr>
+<tr><td class="id">NET-014</td><td>合理化接続の必須 KB（Win10 1909）</td><td>—</td><td>KB5011485（2022-03-08）</td><td>—</td><td>端末</td><td class="src">S-11</td></tr>
+<tr><td class="id">NET-015</td><td>合理化接続の必須 KB（Win10 20H2／21H2）</td><td>—</td><td>KB5011487（2022-03-08）</td><td>—</td><td>端末</td><td class="src">S-11</td></tr>
+<tr><td class="id">NET-016</td><td>合理化接続の必須 KB（Win10 22H2）</td><td>—</td><td>KB5020953（2022-10-28）</td><td>—</td><td>端末</td><td class="src">S-11</td></tr>
+<tr><td class="id">NET-017</td><td>合理化接続の必須 KB（Server 2022）</td><td>—</td><td>KB5011497（2022-03-08）</td><td>—</td><td>サーバー</td><td class="src">S-11</td></tr>
+<tr><td class="id">NET-018</td><td>合理化接続の要件（Server 2012 R2／2016）</td><td>—</td><td>統合エージェント（MSI 導入、完全更新済み）</td><td>—</td><td>サーバー</td><td class="src">S-11</td></tr>
+<tr><td class="id">NET-019</td><td>合理化接続の最小 MDE バージョン（macOS／Linux）</td><td>—</td><td>101.24022.* 以降</td><td>—</td><td>端末</td><td class="src">S-11</td></tr>
+<tr><td class="id">NET-020</td><td>MMA エージェント環境での合理化接続</td><td>—</td><td><span class="tag na">非サポート</span> Windows 7／8.1／Server 2008 R2、統合エージェント未移行の Server 2012／2016 は標準 URL セットを使用</td><td>—</td><td>端末</td><td class="src">S-11</td></tr>
+<tr><td class="id">NET-021</td><td>Windows 10 1607〜1803 の扱い</td><td>—</td><td>合理化オンボーディングパッケージは使えるが<strong>より長い URL リストが必要</strong>。再オンボードによる移行は非サポート（オフボード後にオンボード）</td><td>—</td><td>端末</td><td class="src">S-11／S-12</td></tr>
+<tr><td class="id">NET-022</td><td>静的 IP のサービスタグ（MDE コア）</td><td>—</td><td>MicrosoftDefenderForEndpoint（MAPS、サンプル送信、Auto-IR、C&amp;C、ネイティブ構成管理）</td><td>—</td><td>ネットワーク</td><td class="src">S-11／S-12</td></tr>
+<tr><td class="id">NET-023</td><td>静的 IP のサービスタグ（サイバーデータ）</td><td>—</td><td>OneDsCollector。<strong>IP 方式では別途構成が必要</strong>。他の Microsoft サービスの診断データも含みうる</td><td>—</td><td>ネットワーク</td><td class="src">S-11／S-12</td></tr>
+<tr><td class="id">NET-024</td><td>SmartScreen 関連 URL</td><td>—</td><td>*.smartscreen-prod.microsoft.com、*.smartscreen.microsoft.com（必須）／*.checkappexec.microsoft.com、*.urs.microsoft.com（任意）</td><td>—</td><td>デバイス</td><td class="src">S-12／S-25</td></tr>
+<tr><td class="id">NET-025</td><td>IPv6 接続性プローブ URL</td><td>—</td><td>reflector.defender.microsoft.com（任意）</td><td>—</td><td>デバイス</td><td class="src">S-12</td></tr>
+<tr><td class="id">NET-026</td><td>Linux 内部構成管理 URL</td><td>—</td><td>https://config.edge.skype.com/config/v1（必須。URL 中の skype は後方互換のための遺物）</td><td>—</td><td>サーバー</td><td class="src">S-12</td></tr>
+<tr><td class="id">NET-027</td><td>Linux 製品リポジトリ／展開ツール URL</td><td>—</td><td>packages.microsoft.com（必須）／msdefender.download.prss.microsoft.com（展開ツール使用時）</td><td>—</td><td>サーバー</td><td class="src">S-12</td></tr>
+<tr><td class="id">NET-028</td><td>証明書検証 URL（ポート 80）</td><td>—</td><td>www.microsoft.com/pkiops/*、www.microsoft.com/pki/*、ctldl.windowsupdate.com、crl.microsoft.com</td><td>—</td><td>端末</td><td class="src">S-12</td></tr>
+<tr><td class="id">NET-029</td><td>ライブ応答（プッシュ通知モデル）の URL</td><td>—</td><td>login.microsoftonline.com、*.wns.windows.com、login.live.com。<strong>プロキシ経由では利用できない</strong></td><td>—</td><td>端末</td><td class="src">S-12</td></tr>
+<tr><td class="id">NET-030</td><td>Defender 展開ツールのダウンロード元</td><td>—</td><td>definitionupdates.microsoft.com。<strong>静的・予測可能な IP 範囲を持たない</strong></td><td>—</td><td>端末</td><td class="src">S-09</td></tr>
+<tr><td class="id">NET-031</td><td>セキュリティ設定管理の接続要件</td><td>—</td><td>*.dm.microsoft.com</td><td>—</td><td>デバイス</td><td class="src">S-51</td></tr>
+<tr><td class="id">NET-032</td><td>ネットワーク保護のクラウド接続先</td><td>—</td><td>.smartscreen.microsoft.com、.smartscreen-prod.microsoft.com</td><td>—</td><td>端末</td><td class="src">S-25</td></tr>
+<tr class="grp"><td colspan="7">ONB｜オンボーディング・オフボーディング・プロキシ（30 件）</td></tr>
+<tr><td class="id">ONB-001</td><td>ローカルスクリプト方式の推奨上限</td><td>—</td><td><strong>10 台以下</strong>（ポータル表記も「Local script (for up to 10 devices)」）</td><td>台</td><td>デバイス</td><td class="src">S-08／S-05</td></tr>
+<tr><td class="id">ONB-002</td><td>オンボーディングパッケージのファイル名（Windows クライアント）</td><td>—</td><td>GatewayWindowsDefenderATPOnboardingPackage.zip（中身は WindowsDefenderATPLocalOnboardingScript.cmd）</td><td>—</td><td>デバイス</td><td class="src">S-08</td></tr>
+<tr><td class="id">ONB-003</td><td><strong>オフボーディングパッケージの有効期限</strong></td><td>—</td><td><strong>ダウンロード日から 7 日</strong>。失効後は拒否される。ファイル名に有効期限が含まれる</td><td>日</td><td>デバイス</td><td class="src">S-08</td></tr>
+<tr><td class="id">ONB-004</td><td>オンボード／オフボードポリシーの同時展開</td><td>—</td><td><span class="tag na">不可</span> 予測不能な衝突が発生する</td><td>—</td><td>デバイス</td><td class="src">S-08</td></tr>
+<tr><td class="id">ONB-005</td><td>サンプル収集設定のレジストリ</td><td>1（キーがない場合）</td><td>HKLM\SOFTWARE\Policies\Microsoft\Windows Advanced Threat Protection の AllowSampleCollection。0＝共有しない、1＝すべてのファイル種別を共有</td><td>—</td><td>デバイス</td><td class="src">S-08</td></tr>
+<tr><td class="id">ONB-006</td><td>Defender 展開ツールの対応 OS</td><td>—</td><td>Windows 7 SP1、Server 2008 R2 SP1、Server 2012 R2／2016／2019／2022／2025、Windows 10（1809 以降）、Windows 11（全バージョン）</td><td>—</td><td>デバイス</td><td class="src">S-09</td></tr>
+<tr><td class="id">ONB-007</td><td><strong>Defender 展開ツールのパッケージ有効期限</strong></td><td>—</td><td><strong>最長 1 年</strong>。できるだけ短い有効期間が推奨される</td><td>—</td><td>テナント</td><td class="src">S-09／S-38</td></tr>
+<tr><td class="id">ONB-008</td><td>Defender 展開ツールのアクセスキー</td><td>—</td><td>ポータルで生成したキーの入力が必須（誤オンボード防止のガードレール）</td><td>—</td><td>テナント</td><td class="src">S-09</td></tr>
+<tr><td class="id">ONB-009</td><td>展開パッケージの管理画面</td><td>—</td><td>設定 &gt; エンドポイント &gt; 展開パッケージ（アクティブ／期限切れ／非表示でフィルター可）</td><td>—</td><td>テナント</td><td class="src">S-09</td></tr>
+<tr><td class="id">ONB-010</td><td>Defender 展開ツールのログ出力先</td><td>—</td><td>C:\ProgramData\Microsoft\DefenderDeploymentTool\DefenderDeploymentTool-&lt;COMPUTERNAME&gt;.log</td><td>—</td><td>デバイス</td><td class="src">S-09</td></tr>
+<tr><td class="id">ONB-011</td><td>Defender 展開ツールの主な終了コード</td><td>—</td><td>0＝成功、2＝オンボード済み、10＝再起動が必要、40＝管理者権限が必要、50＝非サポート OS、90＝前提条件チェック失敗、200＝センサー初期化エラー、710＝Defender AV 機能の有効化失敗、1000＝未指定のエラー</td><td>—</td><td>デバイス</td><td class="src">S-09</td></tr>
+<tr><td class="id">ONB-012</td><td>Windows 7／Server 2008 R2 の追加前提</td><td>—</td><td>x64 版であること、KB4474419（SHA-2 署名）、KB4490628（SSU）、Server 2008 R2 は .NET 3.5 以上</td><td>—</td><td>デバイス</td><td class="src">S-09</td></tr>
+<tr><td class="id">ONB-013</td><td>展開リングの例</td><td>—</td><td>評価＝50 台、パイロット＝次の 50〜100 台、完全展開＝残りを大きな増分で</td><td>台</td><td>テナント</td><td class="src">S-06</td></tr>
+<tr><td class="id">ONB-014</td><td>macOS／Linux の更新チャネル</td><td>—</td><td>Beta → Preview → Current の順に到達。<strong>初回インストール後のチャネル変更には再インストールが必要</strong></td><td>—</td><td>端末</td><td class="src">S-06</td></tr>
+<tr><td class="id">ONB-015</td><td>デバイスが「非アクティブ」になる条件</td><td>—</td><td><strong>7 日</strong>を超える未使用・無通信、再インストール・改名、オフボード（7 日後）</td><td>日</td><td>デバイス</td><td class="src">S-14</td></tr>
+<tr><td class="id">ONB-016</td><td>構成ミスの分類</td><td>—</td><td>通信障害（Impaired communications）／センサーデータなし（No sensor data）</td><td>—</td><td>デバイス</td><td class="src">S-14</td></tr>
+<tr><td class="id">ONB-017</td><td>macOS のスリープと表示状態</td><td>—</td><td>約 48 時間以上スリープすると C&amp;C データのみ送信されサイバーデータは送信されない。稼働後の最初の営業日にアクティブ表示となる</td><td>時間</td><td>端末</td><td class="src">S-14</td></tr>
+<tr><td class="id">ONB-018</td><td>EDR センサーが使用する HTTP スタック</td><td>—</td><td>WinHTTP（LocalSystem のシステムコンテキストで動作）。WinINet とは独立</td><td>—</td><td>端末</td><td class="src">S-13</td></tr>
+<tr><td class="id">ONB-019</td><td>EDR 用プロキシの検出方法</td><td>—</td><td>透過プロキシ、WPAD（設定不要）／レジストリベースの静的構成／netsh による WinHTTP 構成</td><td>—</td><td>端末</td><td class="src">S-13</td></tr>
+<tr><td class="id">ONB-020</td><td>EDR 用プロキシのレジストリ（認証プロキシ無効化）</td><td>—</td><td>HKLM\Software\Policies\Microsoft\Windows\DataCollection の DisableEnterpriseAuthProxy＝1（REG_DWORD）</td><td>—</td><td>端末</td><td class="src">S-13</td></tr>
+<tr><td class="id">ONB-021</td><td>EDR 用プロキシのレジストリ（サーバー指定）</td><td>—</td><td>同パスの TelemetryProxyServer＝servername:port または ip:port（REG_SZ）</td><td>—</td><td>端末</td><td class="src">S-13</td></tr>
+<tr><td class="id">ONB-022</td><td>完全オフライン環境での追加レジストリ（EDR）</td><td>—</td><td>HKLM\SOFTWARE\Policies\Microsoft\Windows Advanced Threat Protection の PreferStaticProxyForHttpRequest＝1。<strong>MsSense.exe 10.8210.* 以降または 10.8049.* 以降でのみ有効</strong></td><td>—</td><td>端末</td><td class="src">S-13</td></tr>
+<tr><td class="id">ONB-023</td><td>Defender AV 用プロキシのレジストリ</td><td>—</td><td>HKLM\Software\Policies\Microsoft\Windows Defender の ProxyServer（REG_SZ、http:// または https:// が必要）</td><td>—</td><td>端末</td><td class="src">S-13</td></tr>
+<tr><td class="id">ONB-024</td><td>完全オフライン環境での追加レジストリ（AV）</td><td>—</td><td>HKLM\SOFTWARE\Policies\Microsoft\Windows Defender\Spynet の SSLOptions＝2（DWORD）</td><td>—</td><td>端末</td><td class="src">S-13</td></tr>
+<tr><td class="id">ONB-025</td><td>Defender AV の PowerShell プロキシ設定</td><td>—</td><td>Set-MpPreference の ProxyServer／ProxyPacUrl／ProxyBypass</td><td>—</td><td>端末</td><td class="src">S-13</td></tr>
+<tr><td class="id">ONB-026</td><td>Defender AV の更新取得とプロキシ</td><td>—</td><td><strong>Windows Update／Microsoft Update からの更新には静的プロキシを使用しない</strong>。システム全体のプロキシまたは内部更新ソースを使用</td><td>—</td><td>端末</td><td class="src">S-13</td></tr>
+<tr><td class="id">ONB-027</td><td>netsh によるプロキシ設定の影響範囲</td><td>—</td><td><code>netsh winhttp set proxy</code> は<strong>WinHTTP を既定プロキシで使用するすべてのアプリと Windows サービスに影響する</strong></td><td>—</td><td>端末</td><td class="src">S-13</td></tr>
+<tr><td class="id">ONB-028</td><td>クライアントアナライザーによる事前検証</td><td>—</td><td>mdeclientanalyzer.cmd -o（パッケージのパラメーター使用）／-g GW_US｜GW_EU｜GW_UK（地理指定）</td><td>—</td><td>端末</td><td class="src">S-11</td></tr>
+<tr><td class="id">ONB-029</td><td>オンボード確認コマンド</td><td>—</td><td>sc.exe query sense（EDR）／sc.exe query Windefend（AV）</td><td>—</td><td>デバイス</td><td class="src">S-10</td></tr>
+<tr><td class="id">ONB-030</td><td>Defender 展開ツールのイベントログ</td><td>—</td><td>オンボード＝Application ログの WDATPOnboarding、オフボード＝WDATPOffboarding</td><td>—</td><td>デバイス</td><td class="src">S-09</td></tr>
+<tr class="grp"><td colspan="7">SRV｜Windows Server・ダウンレベル（20 件）</td></tr>
+<tr><td class="id">SRV-001</td><td>統合ソリューションの構成（Server 2012 R2）</td><td>—</td><td>Defender Antivirus と EDR センサーの<strong>両方がインストールされる</strong></td><td>—</td><td>サーバー</td><td class="src">S-10</td></tr>
+<tr><td class="id">SRV-002</td><td>統合ソリューションの構成（Server 2016）</td><td>—</td><td>Defender Antivirus は組み込み、EDR センサーはインストールされる</td><td>—</td><td>サーバー</td><td class="src">S-10</td></tr>
+<tr><td class="id">SRV-003</td><td>統合ソリューションの構成（Server 2019 以降）</td><td>—</td><td>Defender Antivirus・EDR センサーとも組み込み</td><td>—</td><td>サーバー</td><td class="src">S-10</td></tr>
+<tr><td class="id">SRV-004</td><td>Server 2016／2012 R2 の必須 SSU</td><td>—</td><td><strong>2021-09-14 以降</strong>のサービススタック更新</td><td>—</td><td>サーバー</td><td class="src">S-10</td></tr>
+<tr><td class="id">SRV-005</td><td>Server 2016／2012 R2 の必須 LCU</td><td>—</td><td><strong>2018-09-20 以降</strong>の最新累積更新</td><td>—</td><td>サーバー</td><td class="src">S-10</td></tr>
+<tr><td class="id">SRV-006</td><td>Server 2016 の Defender Antivirus</td><td>—</td><td><strong>機能としてインストールし、完全に更新してから</strong> MDE をインストールする</td><td>—</td><td>サーバー</td><td class="src">S-10</td></tr>
+<tr><td class="id">SRV-007</td><td>インストーラーパッケージの更新頻度</td><td>—</td><td><strong>毎月更新</strong>。新規インストール前に必ず最新版をダウンロードする</td><td>—</td><td>サーバー</td><td class="src">S-10</td></tr>
+<tr><td class="id">SRV-008</td><td>EDR センサーの定期更新</td><td>—</td><td>KB5005292（WSUS／ConfigMgr のカテゴリ「Microsoft Defender for Endpoint」）</td><td>—</td><td>サーバー</td><td class="src">S-10／S-19</td></tr>
+<tr><td class="id">SRV-009</td><td>OS インプレースアップグレードの可否</td><td>—</td><td>Windows 10／11 と Server 2019 以降は可。<strong>Server 2016 以前はオフボードとアンインストールが必要</strong></td><td>—</td><td>サーバー</td><td class="src">S-10</td></tr>
+<tr><td class="id">SRV-010</td><td>ConfigMgr による統合ソリューション自動展開</td><td>—</td><td><strong>バージョン 2207 以降</strong>（2107＋ホットフィックスロールアップでも可能だが追加手順が必要）</td><td>—</td><td>サーバー</td><td class="src">S-10</td></tr>
+<tr><td class="id">SRV-011</td><td>パッシブモード設定のレジストリ</td><td>—</td><td>HKLM\SOFTWARE\Policies\Microsoft\Windows Advanced Threat Protection の ForceDefenderPassiveMode＝1（REG_DWORD）。<strong>オンボード前に設定する</strong></td><td>—</td><td>サーバー</td><td class="src">S-15</td></tr>
+<tr><td class="id">SRV-012</td><td>改ざん防止とパッシブモードの関係</td><td>—</td><td><strong>プラットフォーム 4.18.2208.0 以降、アクティブモードへの切替は許可されるがパッシブモードへの切替は許可されない</strong></td><td>—</td><td>サーバー</td><td class="src">S-15</td></tr>
+<tr><td class="id">SRV-013</td><td>「Windows Defender を無効にする」GPO の挙動変更</td><td>—</td><td>プラットフォーム 4.18.2208.0 以降、オンボード済み Server 2012 R2 以降では<strong>完全無効化ではなくパッシブモードになる</strong>。オンボード前から適用済みなら無効のまま</td><td>—</td><td>サーバー</td><td class="src">S-15</td></tr>
+<tr><td class="id">SRV-014</td><td>Defender Antivirus のアンインストール（Server）</td><td>—</td><td>Server 2019 以降：Uninstall-WindowsFeature Windows-Defender／Server 2016：加えて Windows-Defender-Gui。<strong>再起動が必要</strong></td><td>—</td><td>サーバー</td><td class="src">S-15</td></tr>
+<tr><td class="id">SRV-015</td><td>Defender for Cloud 経由の Linux サーバーの初期設定</td><td>—</td><td><strong>Defender Antivirus はパッシブモード</strong>で構成される</td><td>—</td><td>サーバー</td><td class="src">S-10</td></tr>
+<tr><td class="id">SRV-016</td><td>Defender for Cloud 利用時のテナント作成とデータ保存</td><td>—</td><td>MDE テナントが自動作成される。保存場所はプロビジョニング時の地理（US／EU／UK）。<strong>後から変更不可</strong></td><td>—</td><td>テナント</td><td class="src">S-10</td></tr>
+<tr><td class="id">SRV-017</td><td>Office 365 GCC でのサーバー監視統合</td><td>—</td><td><span class="tag na">現時点で利用不可</span></td><td>—</td><td>テナント</td><td class="src">S-10</td></tr>
+<tr><td class="id">SRV-018</td><td>Server 2016／2012 R2 の UI</td><td>—</td><td>基本操作のみ。<strong>管理対象サーバーでは UI を有効化しない運用が推奨</strong></td><td>—</td><td>サーバー</td><td class="src">S-10</td></tr>
+<tr><td class="id">SRV-019</td><td>Windows 7 のパッシブモード切替の制約</td><td>—</td><td>-passive でパッシブにできるが、<strong>ForceDefenderPassiveMode でアクティブへ戻せない</strong>。オフボード・アンインストール後に再展開が必要</td><td>—</td><td>端末</td><td class="src">S-09</td></tr>
+<tr><td class="id">SRV-020</td><td>ダウンレベル版のインストール先</td><td>—</td><td>C:\Program Files\Microsoft Defender for Endpoint</td><td>—</td><td>端末</td><td class="src">S-09</td></tr>
+<tr class="grp"><td colspan="7">NGP｜次世代保護・Defender Antivirus モード（26 件）</td></tr>
+<tr><td class="id">NGP-001</td><td>Defender Antivirus の 3 状態</td><td>—</td><td>アクティブ／パッシブ（または EDR ブロックモード）／無効・アンインストール</td><td>—</td><td>端末</td><td class="src">S-15</td></tr>
+<tr><td class="id">NGP-002</td><td>状態確認コマンド</td><td>—</td><td>Get-MpComputerStatus | select AMRunningMode → Normal／Passive／EDR Block Mode</td><td>—</td><td>端末</td><td class="src">S-15</td></tr>
+<tr><td class="id">NGP-003</td><td>Windows 10／11＋非 Microsoft AV（未オンボード、SAC オフ）</td><td>—</td><td><strong>自動的に無効モード</strong></td><td>—</td><td>端末</td><td class="src">S-15</td></tr>
+<tr><td class="id">NGP-004</td><td>Windows 10／11＋非 Microsoft AV（SAC が On／Evaluation）</td><td>—</td><td>パッシブモード（オンボード有無にかかわらず）</td><td>—</td><td>端末</td><td class="src">S-15</td></tr>
+<tr><td class="id">NGP-005</td><td>Defender AV が主＋未オンボード＋SAC On</td><td>—</td><td>ハイブリッドモード</td><td>—</td><td>端末</td><td class="src">S-15</td></tr>
+<tr><td class="id">NGP-006</td><td>Windows Server＋非 Microsoft AV</td><td>—</td><td><strong>自動的にパッシブモードへ移行しない</strong>。明示的な設定が必要</td><td>—</td><td>サーバー</td><td class="src">S-15</td></tr>
+<tr><td class="id">NGP-007</td><td>パッシブモードの必須条件</td><td>—</td><td>対応 OS、Defender AV のインストール、非 Microsoft AV が主製品、MDE へのオンボード、<strong>Windows セキュリティセンターサービスの有効化</strong></td><td>—</td><td>端末</td><td class="src">S-15</td></tr>
+<tr><td class="id">NGP-008</td><td>セキュリティセンターサービス無効時の挙動</td><td>—</td><td>Defender AV は非 Microsoft AV を検出できず<strong>アクティブのまま</strong>となり競合する。<span class="tag na">非サポート構成</span></td><td>—</td><td>端末</td><td class="src">S-15</td></tr>
+<tr><td class="id">NGP-009</td><td>パッシブモード：リアルタイム保護</td><td>—</td><td>Endpoint DLP 無効なら無効。DLP 有効なら<strong>DLP 固有機能に限り有効</strong>（AV としてのブロック・強制は行わない）</td><td>—</td><td>端末</td><td class="src">S-15</td></tr>
+<tr><td class="id">NGP-010</td><td>パッシブモード：クラウド提供保護</td><td>—</td><td><span class="tag na">動作しない</span></td><td>—</td><td>端末</td><td class="src">S-15</td></tr>
+<tr><td class="id">NGP-011</td><td>パッシブモード：ネットワーク保護</td><td>—</td><td><span class="tag na">動作しない</span></td><td>—</td><td>端末</td><td class="src">S-15</td></tr>
+<tr><td class="id">NGP-012</td><td>パッシブモード：ASR ルール</td><td>—</td><td><span class="tag na">動作しない</span></td><td>—</td><td>端末</td><td class="src">S-15</td></tr>
+<tr><td class="id">NGP-013</td><td>パッシブモード：制御されたフォルダーアクセス</td><td>—</td><td><span class="tag na">動作しない</span></td><td>—</td><td>端末</td><td class="src">S-15</td></tr>
+<tr><td class="id">NGP-014</td><td>パッシブモード：PUA 保護</td><td>—</td><td><span class="tag na">動作しない</span></td><td>—</td><td>端末</td><td class="src">S-15</td></tr>
+<tr><td class="id">NGP-015</td><td>パッシブモード：Endpoint DLP／デバイスコントロール</td><td>—</td><td>動作する</td><td>—</td><td>端末</td><td class="src">S-15</td></tr>
+<tr><td class="id">NGP-016</td><td>パッシブモード：Web コンテンツフィルター</td><td>—</td><td><strong>Microsoft Edge でのみ</strong>動作する</td><td>—</td><td>端末</td><td class="src">S-15</td></tr>
+<tr><td class="id">NGP-017</td><td>パッシブモード：スケジュールスキャン</td><td>—</td><td><strong>実行されない</strong>（構成されていても無視）。例外＝「電源が入っていて未使用のときのみ開始」が未構成／有効、「キャッチアップクイックスキャン」有効（既定 30 日ごと）、「セキュリティインテリジェンス更新後のスキャン」が未構成／有効</td><td>日</td><td>端末</td><td class="src">S-15</td></tr>
+<tr><td class="id">NGP-018</td><td>パッシブモード：脅威の修復</td><td>—</td><td>Defender AV は修復しない。<strong>EDR ブロックモードは修復できる</strong></td><td>—</td><td>端末</td><td class="src">S-15</td></tr>
+<tr><td class="id">NGP-019</td><td>パッシブモード：更新スケジュール</td><td>—</td><td><strong>Windows Update の設定のみで制御される</strong>。Defender 固有の更新スケジューラーは無視される</td><td>—</td><td>端末</td><td class="src">S-15</td></tr>
+<tr><td class="id">NGP-020</td><td>パッシブモード：EDR 応答アクション</td><td>—</td><td><strong>常に動作する</strong>（EDR ブロックモードでない場合も含む）</td><td>—</td><td>端末</td><td class="src">S-15</td></tr>
+<tr><td class="id">NGP-021</td><td>EDR in block mode の対応 OS</td><td>—</td><td>Windows 11、Windows 10（全リリース）、Server 2019 以降、Server 1803 以降、Server 2016／2012 R2（統合ソリューション）</td><td>—</td><td>端末</td><td class="src">S-32</td></tr>
+<tr><td class="id">NGP-022</td><td>EDR in block mode の最小プラットフォーム</td><td>—</td><td>4.18.2001.10 以上（AMProductVersion）</td><td>—</td><td>端末</td><td class="src">S-32</td></tr>
+<tr><td class="id">NGP-023</td><td>EDR in block mode の最小エンジン</td><td>—</td><td>1.1.16700.2 以上（AMEngineVersion）</td><td>—</td><td>端末</td><td class="src">S-32</td></tr>
+<tr><td class="id">NGP-024</td><td>EDR in block mode と除外・インジケーターの関係</td><td>—</td><td><strong>Defender AV の除外は尊重するが、MDE のインジケーターは尊重しない</strong></td><td>—</td><td>端末</td><td class="src">S-32</td></tr>
+<tr><td class="id">NGP-025</td><td>EDR in block mode のデバイスグループ指定</td><td>—</td><td>プラットフォーム 4.18.2202.X 以降、Intune CSP（Configuration/PassiveRemediation）で指定可能</td><td>—</td><td>端末</td><td class="src">S-32</td></tr>
+<tr><td class="id">NGP-026</td><td>停止・変更してはならないサービス</td><td>—</td><td>wscsvc、SecurityHealthService、MsSense、Sense、WinDefend、MsMpEng</td><td>—</td><td>端末</td><td class="src">S-15</td></tr>
+<tr class="grp"><td colspan="7">CLP｜クラウド保護・サンプル送信・スキャン（26 件）</td></tr>
+<tr><td class="id">CLP-001</td><td>クラウド保護（MAPS）の既定状態</td><td><span class="tag ok">有効</span></td><td>既定で有効。過去のポリシーで無効化されている場合は再有効化が必要</td><td>—</td><td>端末</td><td class="src">S-16／S-17</td></tr>
+<tr><td class="id">CLP-002</td><td>MAPS 参加レベル（PowerShell）</td><td>—</td><td>Set-MpPreference -MAPSReporting：Disabled／Basic／Advanced（推奨、値 2）</td><td>—</td><td>端末</td><td class="src">S-17</td></tr>
+<tr><td class="id">CLP-003</td><td>Basic と Advanced の差</td><td>—</td><td><strong>Windows 10／11 では差はない</strong>。レガシーな区別であり、共有される情報の種類・量も変わらない</td><td>—</td><td>端末</td><td class="src">S-17</td></tr>
+<tr><td class="id">CLP-004</td><td>サンプル送信の設定値</td><td>SendSafeSamples（値 1）</td><td>SubmitSamplesConsent：SendSafeSamples（既定）／SendAllSamples（値 3）</td><td>—</td><td>端末</td><td class="src">S-17</td></tr>
+<tr><td class="id">CLP-005</td><td>「常にプロンプト」「送信しない」の影響</td><td>—</td><td>いずれも保護状態を下げる。<strong>「送信しない」はブロックアットファーストサイトを無効化する</strong></td><td>—</td><td>端末</td><td class="src">S-17</td></tr>
+<tr><td class="id">CLP-006</td><td>クラウドブロックレベル（PowerShell 値）</td><td>Default</td><td>Default／High／HighPlus／ZeroTolerance（GPO では「中程度」も選択可）</td><td>—</td><td>端末</td><td class="src">S-17</td></tr>
+<tr><td class="id">CLP-007</td><td>High の特性</td><td>—</td><td>クライアント性能を最適化しつつ未知のファイルを積極的にブロック。<strong>誤検知の可能性が増える</strong></td><td>—</td><td>端末</td><td class="src">S-17</td></tr>
+<tr><td class="id">CLP-008</td><td>High plus の特性</td><td>—</td><td>追加の保護措置を適用。<strong>クライアント性能に影響しうる</strong></td><td>—</td><td>端末</td><td class="src">S-17</td></tr>
+<tr><td class="id">CLP-009</td><td>Zero tolerance の特性</td><td>—</td><td>すべての未知の実行可能ファイルをブロック</td><td>—</td><td>端末</td><td class="src">S-17</td></tr>
+<tr><td class="id">CLP-010</td><td>GPO での「既定のブロックレベル」と RSOP</td><td>—</td><td><strong>RSOP は値 0 を「無効」と読むため誤解を招く</strong>。レジストリ（MpEngine）または GPresult で確認する</td><td>—</td><td>端末</td><td class="src">S-17</td></tr>
+<tr><td class="id">CLP-011</td><td>クラウドブロックタイムアウト（既定）</td><td><strong>10 秒</strong></td><td>ブロックアットファーストサイトがクラウド判定を待つ既定時間</td><td>秒</td><td>端末</td><td class="src">S-18</td></tr>
+<tr><td class="id">CLP-012</td><td>拡張クラウドチェックの追加時間</td><td>0</td><td><strong>0〜50 秒</strong>（CloudExtendedTimeout）</td><td>秒</td><td>端末</td><td class="src">S-18</td></tr>
+<tr><td class="id">CLP-013</td><td>クラウドブロックの最大合計時間</td><td>—</td><td><strong>60 秒</strong>（既定 10 秒＋最大 50 秒）</td><td>秒</td><td>端末</td><td class="src">S-18</td></tr>
+<tr><td class="id">CLP-014</td><td>拡張タイムアウトの前提</td><td>—</td><td>ブロックアットファーストサイト、クラウド保護、自動サンプル送信の有効化と、Defender AV の最新化</td><td>—</td><td>端末</td><td class="src">S-18</td></tr>
+<tr><td class="id">CLP-015</td><td>電子メールスキャン</td><td>無効</td><td>-DisableEmailScanning。対応形式は DBX／MBX／MIME。<strong>PST 内の脅威は修復できない</strong></td><td>—</td><td>端末</td><td class="src">S-20</td></tr>
+<tr><td class="id">CLP-016</td><td>スクリプトスキャン</td><td><span class="tag ok">有効</span></td><td>CSP：Defender/AllowScriptScanning</td><td>—</td><td>端末</td><td class="src">S-20</td></tr>
+<tr><td class="id">CLP-017</td><td>再解析ポイントのスキャン</td><td>無効</td><td>GPO のみ（PowerShell パラメーターなし）</td><td>—</td><td>端末</td><td class="src">S-20</td></tr>
+<tr><td class="id">CLP-018</td><td>マップされたネットワークドライブのフルスキャン</td><td>無効</td><td>-DisableScanningMappedNetworkDrivesForFullScan。<strong>システムレベルでマップされたドライブのみ対象</strong></td><td>—</td><td>端末</td><td class="src">S-20</td></tr>
+<tr><td class="id">CLP-019</td><td>アーカイブファイルのスキャン</td><td><span class="tag ok">有効</span></td><td>-DisableArchiveScanning。<strong>拡張子の除外リストがこの設定に優先する</strong></td><td>—</td><td>端末</td><td class="src">S-20</td></tr>
+<tr><td class="id">CLP-020</td><td>ネットワーク上のファイルのスキャン</td><td>無効</td><td>-DisableScanningNetworkFiles</td><td>—</td><td>端末</td><td class="src">S-20</td></tr>
+<tr><td class="id">CLP-021</td><td>パックされた実行可能ファイルのスキャン</td><td><span class="tag ok">有効</span></td><td>Windows 11 の各 ADMX テンプレートからは削除済み</td><td>—</td><td>端末</td><td class="src">S-20</td></tr>
+<tr><td class="id">CLP-022</td><td>リムーバブルドライブのスキャン（フルスキャン時）</td><td>無効</td><td>-DisableRemovableDriveScanning</td><td>—</td><td>端末</td><td class="src">S-20</td></tr>
+<tr><td class="id">CLP-023</td><td>アーカイブのスキャン深度</td><td>0</td><td>GPO のみ</td><td>階層</td><td>端末</td><td class="src">S-20</td></tr>
+<tr><td class="id">CLP-024</td><td><strong>スキャン中の最大 CPU 使用率</strong></td><td><strong>50</strong></td><td>-ScanAvgCPULoadFactor。<strong>ハードリミットではなく平均に対するガイダンス。手動スキャンはこの設定を無視する</strong>。MDE の応答アクションからのスキャンには適用される</td><td>%</td><td>端末</td><td class="src">S-20／S-37</td></tr>
+<tr><td class="id">CLP-025</td><td>スキャンするアーカイブの最大サイズ</td><td>0（無制限）</td><td>GPO のみ。既定値 0 は制限なしを意味する</td><td>KB</td><td>端末</td><td class="src">S-20</td></tr>
+<tr><td class="id">CLP-026</td><td>CPU スロットリングの種類／低 CPU 優先度</td><td>いずれも無効</td><td>-ThrottleForScheduledScanOnly／「スケジュールスキャンの低 CPU 優先度」（GPO のみ）</td><td>—</td><td>端末</td><td class="src">S-20</td></tr>
+<tr class="grp"><td colspan="7">EXC｜除外（26 件）</td></tr>
+<tr><td class="id">EXC-001</td><td>除外の種類</td><td>—</td><td>組み込み除外（OS ファイル、自動適用）／カスタム除外（ファイル・フォルダー、拡張子、プロセス、コンテキスト）／Windows Server のロール別自動除外</td><td>—</td><td>端末</td><td class="src">S-21</td></tr>
+<tr><td class="id">EXC-002</td><td>組み込み除外の配信方法</td><td>—</td><td><strong>セキュリティインテリジェンス更新を通じて配信・維持される</strong>。Windows セキュリティアプリの除外一覧には表示されない</td><td>—</td><td>端末</td><td class="src">S-21</td></tr>
+<tr><td class="id">EXC-003</td><td>組み込み除外の対象例</td><td>—</td><td>Windows temp.edb、Windows Update／自動更新ファイル、Windows セキュリティデータベース、グループポリシーファイル（NTUser.pol、registry.pol）</td><td>—</td><td>端末</td><td class="src">S-21</td></tr>
+<tr><td class="id">EXC-004</td><td>除外が適用される処理</td><td>—</td><td>スケジュールスキャン、オンデマンドスキャン、リアルタイム保護、PUA 検出。<strong>プロセス除外はリアルタイム保護と監視にのみ適用され、スケジュール／オンデマンドスキャンには適用されない</strong></td><td>—</td><td>端末</td><td class="src">S-21／S-22</td></tr>
+<tr><td class="id">EXC-005</td><td>除外とネットワーク保護・ASR の関係</td><td>—</td><td><strong>プロセス除外は、どのプラットフォームでもネットワーク保護と ASR ルールの検査・強制を妨げる</strong></td><td>—</td><td>端末</td><td class="src">S-21</td></tr>
+<tr><td class="id">EXC-006</td><td>除外と EDR の関係</td><td>—</td><td>除外したファイルでも<strong>EDR アラートは発生しうる</strong>。MDE 全体で除外するにはカスタムインジケーターを使う</td><td>—</td><td>端末</td><td class="src">S-21</td></tr>
+<tr><td class="id">EXC-007</td><td>マップされたネットワークドライブの除外</td><td>—</td><td><span class="tag na">非推奨</span> 実際のネットワークパスを指定する</td><td>—</td><td>端末</td><td class="src">S-21</td></tr>
+<tr><td class="id">EXC-008</td><td>ローカル変更とポリシー展開のマージ</td><td>マージ</td><td>既定ではローカル管理者の変更（PowerShell／WMI 含む）と GPO・ConfigMgr・Intune の除外がマージされる。<strong>競合時はグループポリシーが優先</strong></td><td>—</td><td>端末</td><td class="src">S-21</td></tr>
+<tr><td class="id">EXC-009</td><td>Intune／ConfigMgr 設定の優先</td><td>—</td><td>起動時に、競合する GPO／PowerShell 設定を<strong>上書きする</strong></td><td>—</td><td>端末</td><td class="src">S-22</td></tr>
+<tr><td class="id">EXC-010</td><td>1 エントリあたりのワイルドカード数</td><td>—</td><td><strong>最大 6 個</strong></td><td>個</td><td>端末</td><td class="src">S-21</td></tr>
+<tr><td class="id">EXC-011</td><td>ドライブ文字のワイルドカード</td><td>—</td><td><span class="tag na">不可</span></td><td>—</td><td>端末</td><td class="src">S-21</td></tr>
+<tr><td class="id">EXC-012</td><td>ファイル名・拡張子中の * の適用範囲</td><td>—</td><td>任意の文字数に一致するが、<strong>エントリで最後に指定されたフォルダー内のファイルにのみ適用</strong>（サブフォルダーには及ばない）</td><td>—</td><td>端末</td><td class="src">S-21</td></tr>
+<tr><td class="id">EXC-013</td><td>フォルダーパス中の * の適用範囲</td><td>—</td><td><strong>単一フォルダー</strong>に一致。入れ子には \*\ を複数使う。一致後はサブフォルダーもすべて対象</td><td>—</td><td>端末</td><td class="src">S-21</td></tr>
+<tr><td class="id">EXC-014</td><td>? の適用範囲</td><td>—</td><td>単一文字に一致（ファイル名・拡張子ではエントリ最後のフォルダーのみ、フォルダー名では一致後にサブフォルダーも対象）</td><td>—</td><td>端末</td><td class="src">S-21</td></tr>
+<tr><td class="id">EXC-015</td><td>使用可能な環境変数</td><td>—</td><td><strong>システム環境変数のみ</strong>（サービスは LocalSystem で動作）。ユーザー環境変数は使用しない</td><td>—</td><td>端末</td><td class="src">S-21</td></tr>
+<tr><td class="id">EXC-016</td><td>解決先が異なる主な環境変数</td><td>—</td><td>%APPDATA%／%LOCALAPPDATA%／%USERPROFILE% は C:\Windows\System32\config\systemprofile 配下、%TEMP%／%TMP% は C:\Windows\TEMP に解決される</td><td>—</td><td>端末</td><td class="src">S-21</td></tr>
+<tr><td class="id">EXC-017</td><td>ファイル除外とフォルダー除外の混在</td><td>—</td><td><strong>一致したフォルダー内のファイル一致で評価が止まり、サブフォルダー内は探索されない</strong></td><td>—</td><td>端末</td><td class="src">S-21</td></tr>
+<tr><td class="id">EXC-018</td><td>プロセス除外のワイルドカード</td><td>—</td><td><strong>イメージ名（パスなし）指定では使用不可</strong>。フルパス指定でのみ使用できる</td><td>—</td><td>端末</td><td class="src">S-21</td></tr>
+<tr><td class="id">EXC-019</td><td>コンテキスト除外の最小プラットフォーム</td><td>—</td><td>4.18.2205.7（2022-05）以降</td><td>—</td><td>端末</td><td class="src">S-21</td></tr>
+<tr><td class="id">EXC-020</td><td>コンテキスト除外の最小エンジン</td><td>—</td><td>1.1.19300.2（2022-05）以降</td><td>—</td><td>端末</td><td class="src">S-21</td></tr>
+<tr><td class="id">EXC-021</td><td>コンテキスト除外の対応プラットフォーム</td><td>—</td><td><strong>Windows 専用</strong>（Linux／macOS では利用不可）。Windows セキュリティアプリは非対応</td><td>—</td><td>端末</td><td class="src">S-21</td></tr>
+<tr><td class="id">EXC-022</td><td>コンテキスト除外のキーワード</td><td>—</td><td>PathType（file／folder）、ScanType（quick／full）、ScanTrigger（OnDemand／OnAccess／BM）、Process（パス）。<strong>キーワードと値は大文字小文字を区別する</strong></td><td>—</td><td>端末</td><td class="src">S-21</td></tr>
+<tr><td class="id">EXC-023</td><td>コンテキスト除外の論理演算</td><td>—</td><td>同一除外内の ScanType／ScanTrigger／PathType は <strong>AND</strong>、Process は <strong>OR</strong>。複数の ScanTrigger を並べると成立せず除外が効かない</td><td>—</td><td>端末</td><td class="src">S-21</td></tr>
+<tr><td class="id">EXC-024</td><td>除外の隠蔽設定</td><td>—</td><td>HideExclusionsFromLocalAdmins（Get-MpPreference・レジストリからも非表示。既存の除外は削除されない）／HideExclusionsFromLocalUsers（前者を有効にすると暗黙的に有効）</td><td>—</td><td>端末</td><td class="src">S-22</td></tr>
+<tr><td class="id">EXC-025</td><td>除外の確認コマンド</td><td>—</td><td>MpCmdRun.exe -CheckExclusion -Path（プラットフォーム 4.18.2111-5.0 以降）。<strong>上位フォルダーの除外を継承していても「除外されている」と表示される</strong></td><td>—</td><td>端末</td><td class="src">S-22</td></tr>
+<tr><td class="id">EXC-026</td><td>EICAR による検証の限界</td><td>—</td><td>ファイル・フォルダー除外と拡張子除外は検証できるが、<strong>プロセス除外は検証できない</strong></td><td>—</td><td>端末</td><td class="src">S-22</td></tr>
+<tr class="grp"><td colspan="7">ASR｜攻撃面の減少ルール（42 件）</td></tr>
+<tr><td class="id">ASR-001</td><td>ASR ルールの必須条件（AV モード）</td><td>—</td><td><strong>Defender AV がアクティブモード</strong>であること。パッシブ／EDR ブロックモード付きパッシブ／LPS／オフでは動作しない</td><td>—</td><td>端末</td><td class="src">S-23</td></tr>
+<tr><td class="id">ASR-002</td><td>ASR ルールの必須条件（その他）</td><td>—</td><td>リアルタイム保護が有効、クラウド提供保護が有効、Defender AV のクラウドサービスへの接続が許可されていること</td><td>—</td><td>端末</td><td class="src">S-23</td></tr>
+<tr><td class="id">ASR-003</td><td>Defender AV コンポーネントのバージョン条件</td><td>—</td><td><strong>最新から 2 バージョン以内（N-2）</strong>。プラットフォーム・エンジンとも毎月更新</td><td>—</td><td>端末</td><td class="src">S-23</td></tr>
+<tr><td class="id">ASR-004</td><td>中央管理・レポートが可能な OS</td><td>—</td><td>Windows 10 以降の Pro／Enterprise、Windows Server 2012 R2 以降、Azure Local（Azure Stack HCI）23H2 以降</td><td>—</td><td>端末</td><td class="src">S-23</td></tr>
+<tr><td class="id">ASR-005</td><td>Linux／macOS での ASR ルール</td><td>—</td><td><span class="tag na">利用不可</span> ASR ルールは Windows 機能</td><td>—</td><td>端末</td><td class="src">S-23</td></tr>
+<tr><td class="id">ASR-006</td><td>モード：オフ／無効</td><td>—</td><td>コード <strong>0</strong>。明示的に無効化。<strong>ルール競合の原因となりうる</strong></td><td>—</td><td>端末</td><td class="src">S-23</td></tr>
+<tr><td class="id">ASR-007</td><td>モード：ブロック</td><td>—</td><td>コード <strong>1</strong></td><td>—</td><td>端末</td><td class="src">S-23</td></tr>
+<tr><td class="id">ASR-008</td><td>モード：監査</td><td>—</td><td>コード <strong>2</strong>。イベント ID 1122／1125／1132／1134、高度な捜索（ActionType endswith "Audited"）で確認</td><td>—</td><td>端末</td><td class="src">S-23</td></tr>
+<tr><td class="id">ASR-009</td><td>モード：未構成</td><td>—</td><td>コード <strong>5</strong>。機能は無効と同等だが<strong>競合の可能性がない</strong></td><td>—</td><td>端末</td><td class="src">S-23</td></tr>
+<tr><td class="id">ASR-010</td><td>モード：警告</td><td>—</td><td>コード <strong>6</strong>。ユーザーが「ブロック解除」を選ぶと <strong>24 時間</strong>回避できる</td><td>時間</td><td>端末</td><td class="src">S-23</td></tr>
+<tr><td class="id">ASR-011</td><td>警告モードの最小 OS</td><td>—</td><td>Windows 10 1809（2018-11）以降。<strong>非対応バージョンでは実質ブロックモード（回避不可）</strong></td><td>—</td><td>端末</td><td class="src">S-23</td></tr>
+<tr><td class="id">ASR-012</td><td>警告モードの最小プラットフォーム／エンジン</td><td>—</td><td>プラットフォーム 4.18.2008.9（2020-08）以降、エンジン 1.1.17400.5（2020-08）以降</td><td>—</td><td>端末</td><td class="src">S-23</td></tr>
+<tr><td class="id">ASR-013</td><td>Configuration Manager での警告モード</td><td>—</td><td><span class="tag na">利用不可</span></td><td>—</td><td>端末</td><td class="src">S-23</td></tr>
+<tr><td class="id">ASR-014</td><td>警告モード非対応のルール</td><td>—</td><td>LSASS 資格情報窃取のブロック、Office の他プロセスへのコード挿入のブロック</td><td>—</td><td>端末</td><td class="src">S-23</td></tr>
+<tr><td class="id">ASR-015</td><td><strong>警告モードの「ブロック解除」に必要な承認</strong></td><td>—</td><td><strong>プラットフォーム 4.18.26060 以降、管理者の承認が必要</strong>。恒久的な除外にはルール単位の除外を使う</td><td>—</td><td>端末</td><td class="src">S-23</td></tr>
+<tr><td class="id">ASR-016</td><td>MDM と GPO の競合時の優先</td><td>GPO が優先</td><td>MDMWinsOverGP ポリシー CSP で変更可能。制御された構成で競合自体を回避できる</td><td>—</td><td>端末</td><td class="src">S-23</td></tr>
+<tr><td class="id">ASR-017</td><td>標準保護ルール（3 件）</td><td>—</td><td>脆弱な署名付きドライバーのブロック／LSASS からの資格情報窃取のブロック／WMI イベントサブスクリプションによる永続化のブロック</td><td>件</td><td>端末</td><td class="src">S-23</td></tr>
+<tr><td class="id">ASR-018</td><td>ルール総数</td><td>—</td><td><strong>18 ルール</strong>（標準保護 3 ＋その他 15）</td><td>件</td><td>端末</td><td class="src">S-23／S-24</td></tr>
+<tr><td class="id">ASR-019</td><td>GUID：脆弱な署名付きドライバーのブロック</td><td>—</td><td>56a863a9-875e-4185-98a7-b882c64b5ce5。<strong>ドライバーの保存を防ぐが、既存ドライバーの読み込みは防がない</strong></td><td>—</td><td>端末</td><td class="src">S-24</td></tr>
+<tr><td class="id">ASR-020</td><td>GUID：LSASS 資格情報窃取のブロック</td><td>—</td><td>9e6c4e1f-7d60-472f-ba1a-a39ef669e4b2。LSA 保護／Credential Guard 有効時は冗長。<strong>大量の監査イベントを生成する</strong></td><td>—</td><td>端末</td><td class="src">S-24</td></tr>
+<tr><td class="id">ASR-021</td><td>GUID：WMI 永続化のブロック</td><td>—</td><td>e6db77e5-3df2-4cf1-b95a-636979351e5b。<strong>ConfigMgr クライアントは WMI に強く依存するため十分な監査が必要</strong></td><td>—</td><td>端末</td><td class="src">S-24</td></tr>
+<tr><td class="id">ASR-022</td><td>GUID：Adobe Reader の子プロセスのブロック</td><td>—</td><td>7674ba52-37eb-4a4f-a9a1-f0f9a1619a2c。<strong>クラウド保護レベル要件あり</strong></td><td>—</td><td>端末</td><td class="src">S-24</td></tr>
+<tr><td class="id">ASR-023</td><td>GUID：Office の子プロセスのブロック</td><td>—</td><td>d4f940ab-401b-4efc-aadc-ad5f3c50688a。<strong>Office が %ProgramFiles% 配下にある場合のみ適用</strong></td><td>—</td><td>端末</td><td class="src">S-24</td></tr>
+<tr><td class="id">ASR-024</td><td>GUID：メール／Web メールからの実行可能コンテンツのブロック</td><td>—</td><td>be9ba2d9-53ea-4cdc-84e5-9b1eeee46550。exe／dll／scr、ps1／vbs／js、zip 等が対象。<strong>クラウド保護レベル要件あり</strong></td><td>—</td><td>端末</td><td class="src">S-24</td></tr>
+<tr><td class="id">ASR-025</td><td>GUID：普及率・経過期間・信頼リスト条件による実行ブロック</td><td>—</td><td>01443614-cd74-433a-b99e-2ecdc07bfc25。<strong>クラウド提供保護が必須</strong></td><td>—</td><td>端末</td><td class="src">S-24</td></tr>
+<tr><td class="id">ASR-026</td><td>GUID：難読化スクリプトの実行ブロック</td><td>—</td><td>5beb7efe-fd9a-4556-801d-275e5ffc04cc。AMSI とクラウド保護が必須。PowerShell スクリプトに対応</td><td>—</td><td>端末</td><td class="src">S-24</td></tr>
+<tr><td class="id">ASR-027</td><td>GUID：JavaScript／VBScript からのダウンロード実行ブロック</td><td>—</td><td>d3e037e1-3eb8-44c8-a917-57927947596d。AMSI が必要。<strong>Intune 経由で Server 2012 R2／2016 へ展開する場合は非サポート</strong></td><td>—</td><td>端末</td><td class="src">S-24</td></tr>
+<tr><td class="id">ASR-028</td><td>GUID：Office の実行可能コンテンツ作成ブロック</td><td>—</td><td>3b576869-a4ec-4529-8536-b80a7769e899。RPC が必要。<strong>Office のインストール場所に依存しない</strong></td><td>—</td><td>端末</td><td class="src">S-24</td></tr>
+<tr><td class="id">ASR-029</td><td>GUID：Office のコード挿入ブロック</td><td>—</td><td>75668c1f-73b5-4cf0-bb93-3ecf5cb7cc84。<strong>Microsoft 365 Apps の再起動が必要</strong>。BeyondTrust Privilege Guard／Heimdal security と非互換</td><td>—</td><td>端末</td><td class="src">S-24</td></tr>
+<tr><td class="id">ASR-030</td><td>GUID：Office 通信アプリの子プロセスブロック</td><td>—</td><td>26190899-1602-49e8-8b27-eb1d0a1ce869。Outlook が対象</td><td>—</td><td>端末</td><td class="src">S-24</td></tr>
+<tr><td class="id">ASR-031</td><td>GUID：PSExec／WMI からのプロセス作成ブロック</td><td>—</td><td>d1e49aac-8f56-4280-b9ba-993a6d77406c。<strong>ConfigMgr 利用環境では他の展開方法で有効化してはならない</strong></td><td>—</td><td>端末</td><td class="src">S-24</td></tr>
+<tr><td class="id">ASR-032</td><td>GUID：セーフモード再起動のブロック</td><td>—</td><td>33ddedf1-c6e0-47cb-833e-de6133960387。bcdedit／bootcfg を抑止。回復環境からの手動アクセスは可能</td><td>—</td><td>端末</td><td class="src">S-24</td></tr>
+<tr><td class="id">ASR-033</td><td>GUID：USB の未署名・非信頼プロセスのブロック</td><td>—</td><td>b2b3f03d-6a65-4f7b-a9c7-1c7ef74a9ba4。<strong>USB からのコピー自体は防がず、コピー後のディスクからの実行をブロックする</strong></td><td>—</td><td>端末</td><td class="src">S-24</td></tr>
+<tr><td class="id">ASR-034</td><td>GUID：コピー／なりすましシステムツールのブロック</td><td>—</td><td>c0033c00-d16d-4114-a5a0-dc9b3a7d2ceb。System32／SysWOW64 の実行ファイルと同名のものを他の場所から実行するとブロック（Microsoft 署名でも）</td><td>—</td><td>端末</td><td class="src">S-24</td></tr>
+<tr><td class="id">ASR-035</td><td>GUID：サーバーの Web シェル作成ブロック</td><td>—</td><td>a8f5898e-1dc8-49a9-9878-85004b8a61e6。<strong>Exchange サーバーのみ</strong>。MDE で管理する場合は GPO 等で「未構成」のままにする</td><td>—</td><td>サーバー</td><td class="src">S-24</td></tr>
+<tr><td class="id">ASR-036</td><td>GUID：Office マクロからの Win32 API 呼び出しブロック</td><td>—</td><td>92e97fa1-2edf-4476-bdd6-9dd0b4dddc7b。AMSI が必要</td><td>—</td><td>端末</td><td class="src">S-24</td></tr>
+<tr><td class="id">ASR-037</td><td>GUID：ランサムウェアに対する高度な保護</td><td>—</td><td>c1db55ab-c21a-4637-bb3f-a12568109d35。<strong>クラウド保護が必須</strong>。<strong>評判が確立していないファイルもブロックする</strong></td><td>—</td><td>端末</td><td class="src">S-24</td></tr>
+<tr><td class="id">ASR-038</td><td>クラウド保護レベル要件（EDR アラート）</td><td>—</td><td>該当 3 ルールでは <strong>High plus または Zero tolerance</strong> でのみ EDR アラートが生成される</td><td>—</td><td>端末</td><td class="src">S-24</td></tr>
+<tr><td class="id">ASR-039</td><td>クラウド保護レベル要件（ユーザー通知）</td><td>—</td><td>該当 3 ルールでは <strong>High／High plus／Zero tolerance</strong> でのみ通知ポップアップが生成される</td><td>—</td><td>端末</td><td class="src">S-24</td></tr>
+<tr><td class="id">ASR-040</td><td>除外の 3 系統</td><td>—</td><td>Defender AV の除外（全ルールが尊重するわけではない）／グローバル ASR 除外（全ルールに適用）／ルール単位の除外（GPO・Intune・Defender ポータルのみ）</td><td>—</td><td>端末</td><td class="src">S-23</td></tr>
+<tr><td class="id">ASR-041</td><td>ファイル・フォルダー除外を尊重しないルール</td><td>—</td><td>LSASS 資格情報窃取、WMI 永続化、Adobe Reader 子プロセス、Office の実行可能コンテンツ作成、Office のコード挿入、Office 通信アプリ子プロセス、PSExec／WMI の <strong>7 ルール</strong>。<strong>プロセス除外は全ルールが尊重する</strong></td><td>件</td><td>端末</td><td class="src">S-23</td></tr>
+<tr><td class="id">ASR-042</td><td>除外が有効になるタイミング</td><td>—</td><td><strong>アプリ／サービスの起動時のみ</strong>。実行中のサービスには再起動まで反映されない</td><td>—</td><td>端末</td><td class="src">S-23</td></tr>
+<tr class="grp"><td colspan="7">NPW｜ネットワーク保護・Web 保護（40 件）</td></tr>
+<tr><td class="id">NPW-001</td><td>ネットワーク保護の対応 OS</td><td>—</td><td>Windows 10／11（Pro／Enterprise）、Server 2012 R2／2016／1803 以降、macOS 12（Monterey）以降、サポート対象 Linux</td><td>—</td><td>端末</td><td class="src">S-25</td></tr>
+<tr><td class="id">NPW-002</td><td>ネットワーク保護の必須条件</td><td>—</td><td><strong>Defender AV がアクティブモード</strong>かつリアルタイム保護・動作監視・クラウド提供保護が有効</td><td>—</td><td>端末</td><td class="src">S-25</td></tr>
+<tr><td class="id">NPW-003</td><td>Server 2012 R2／2016 での最小プラットフォーム</td><td>—</td><td>4.18.2001.x.x 以降（統合ソリューション）</td><td>—</td><td>サーバー</td><td class="src">S-25</td></tr>
+<tr><td class="id">NPW-004</td><td>ネットワーク保護のモード</td><td>オフ</td><td>レジストリ EnableNetworkProtection：0＝オフ、1＝オン（ブロック）、2＝監査</td><td>—</td><td>端末</td><td class="src">S-25</td></tr>
+<tr><td class="id">NPW-005</td><td>Windows Server／マルチセッションでの追加設定</td><td>—</td><td>Set-MpPreference -EnableNetworkProtection Enabled／-AllowNetworkProtectionOnWinServer 1／-AllowNetworkProtectionDownLevel 1／-AllowDatagramProcessingOnWinServer 1</td><td>—</td><td>サーバー</td><td class="src">S-25</td></tr>
+<tr><td class="id">NPW-006</td><td>AllowDatagramProcessingOnWinServer の副作用</td><td>—</td><td><strong>インフラ・トラフィック量によってネットワーク性能に影響しうる</strong></td><td>—</td><td>サーバー</td><td class="src">S-25</td></tr>
+<tr><td class="id">NPW-007</td><td>Windows での Edge の扱い</td><td>—</td><td><strong>ネットワーク保護は Microsoft Edge を監視しない</strong>。Edge と IE 以外のプロセスに対してネットワーク保護が検査・強制を行う</td><td>—</td><td>端末</td><td class="src">S-25</td></tr>
+<tr><td class="id">NPW-008</td><td>Edge での Web 脅威保護・カスタムインジケーター・WCF</td><td>—</td><td><strong>SmartScreen が有効であること</strong>が条件</td><td>—</td><td>端末</td><td class="src">S-25</td></tr>
+<tr><td class="id">NPW-009</td><td>非 Microsoft ブラウザーでの各機能</td><td>—</td><td><strong>ネットワーク保護がブロックモード</strong>であること</td><td>—</td><td>端末</td><td class="src">S-25</td></tr>
+<tr><td class="id">NPW-010</td><td>非ブラウザープロセスでの WCF</td><td>—</td><td><span class="tag na">非サポート</span>（Web 脅威保護とカスタムインジケーターはブロックモードで対応）</td><td>—</td><td>端末</td><td class="src">S-25</td></tr>
+<tr><td class="id">NPW-011</td><td>カスタムインジケーターの IP 表記</td><td>—</td><td><strong>単一 IP のみ。CIDR ブロックや IP レンジは不可</strong></td><td>—</td><td>テナント</td><td class="src">S-25／S-43</td></tr>
+<tr><td class="id">NPW-012</td><td>HTTP／HTTPS URL のブロック範囲</td><td>—</td><td>HTTP URL（フルパス含む）は任意のブラウザー・プロセス。<strong>HTTPS の FQDN は非 Microsoft ブラウザーでも可だが、フルパス指定は Microsoft Edge のみ</strong></td><td>—</td><td>端末</td><td class="src">S-25／S-26</td></tr>
+<tr><td class="id">NPW-013</td><td>非 Microsoft ブラウザーでの FQDN ブロックの前提</td><td>—</td><td><strong>QUIC と Encrypted Client Hello の無効化が必要</strong>（Chrome：QuicAllowed／EncryptedClientHelloEnabled、Firefox：DisableEncryptedClientHello／network.http.http3.enable）</td><td>—</td><td>端末</td><td class="src">S-25</td></tr>
+<tr><td class="id">NPW-014</td><td>HTTP/2 コネクション合流の FQDN</td><td>—</td><td><strong>Microsoft Edge でのみブロックできる</strong></td><td>—</td><td>端末</td><td class="src">S-25</td></tr>
+<tr><td class="id">NPW-015</td><td>ブロック対象ポート</td><td>—</td><td><strong>80／443 に限らずすべてのポート</strong></td><td>—</td><td>端末</td><td class="src">S-25</td></tr>
+<tr><td class="id">NPW-016</td><td>インジケーター・ポリシー反映の遅延</td><td>—</td><td><strong>最大 2 時間</strong>（通常はそれ未満）</td><td>時間</td><td>テナント</td><td class="src">S-25／S-26</td></tr>
+<tr><td class="id">NPW-017</td><td>ブロック判定のタイミング</td><td>—</td><td><strong>TCP/IP の 3 ウェイハンドシェイク完了後</strong>。DeviceNetworkEvents に ConnectionSuccess が記録されてもブロックされている場合がある</td><td>—</td><td>端末</td><td class="src">S-25／S-43</td></tr>
+<tr><td class="id">NPW-018</td><td>警告時のブロック解除期間</td><td>—</td><td><strong>24 時間</strong>（管理者が変更可能。SmartScreen クラウドサービスから配信）</td><td>時間</td><td>ユーザー</td><td class="src">S-25／S-26</td></tr>
+<tr><td class="id">NPW-019</td><td>警告をブロックへ変換する設定</td><td>—</td><td>非 Edge：Defender CSP の Configuration/EnableConvertWarnToBlock、または GPO「警告判定をブロックに変換する」／Edge：PreventSmartScreenPromptOverride</td><td>—</td><td>端末</td><td class="src">S-25</td></tr>
+<tr><td class="id">NPW-020</td><td>ユーザー通知に必要なレジストリ</td><td>—</td><td>HKLM\Software\Microsoft\Windows Defender Security Center\Virus and threat protection の FilesBlockedNotificationDisabled＝0</td><td>—</td><td>端末</td><td class="src">S-25／S-43</td></tr>
+<tr><td class="id">NPW-021</td><td>ネットワーク保護のイベント ID</td><td>—</td><td>5007（設定変更）、1125（監査モードで発火）、1126（ブロックモードで発火）</td><td>—</td><td>端末</td><td class="src">S-25</td></tr>
+<tr><td class="id">NPW-022</td><td>非同期検査の最適化</td><td><span class="tag ok">既定でオン</span></td><td>Set-MpPreference -AllowSwitchToAsyncInspection $true、または CSP Configuration/AllowSwitchToAsyncInspection、GPO「非同期検査を有効にする」</td><td>—</td><td>端末</td><td class="src">S-25</td></tr>
+<tr><td class="id">NPW-023</td><td>マルチセッション環境の制約</td><td>—</td><td><strong>ネットワーク保護はデバイス全体の機能であり、ユーザーセッション単位で対象にできない</strong></td><td>—</td><td>端末</td><td class="src">S-25</td></tr>
+<tr><td class="id">NPW-024</td><td>Web 保護の優先順位</td><td>—</td><td>カスタムインジケーター（許可→警告→ブロック）→ Web 脅威（SmartScreen Intel）→ Web コンテンツフィルター</td><td>—</td><td>テナント</td><td class="src">S-26</td></tr>
+<tr><td class="id">NPW-025</td><td>インジケーター同士の競合</td><td>—</td><td><strong>常に「許可」が「ブロック」に優先する</strong></td><td>—</td><td>テナント</td><td class="src">S-26</td></tr>
+<tr><td class="id">NPW-026</td><td>内部 IP アドレスのインジケーター</td><td>—</td><td><span class="tag na">非サポート</span></td><td>—</td><td>テナント</td><td class="src">S-26</td></tr>
+<tr><td class="id">NPW-027</td><td>WCF の対応ブラウザー</td><td>—</td><td>Microsoft Edge、Google Chrome、Mozilla Firefox、Brave、Opera、Internet Explorer</td><td>—</td><td>端末</td><td class="src">S-27</td></tr>
+<tr><td class="id">NPW-028</td><td>WCF の対応 OS</td><td>—</td><td>Windows 11、Windows 10 1607 以降、Windows Server 2019 以降、macOS／Linux はネットワーク保護の対応状況に準ずる</td><td>—</td><td>端末</td><td class="src">S-27</td></tr>
+<tr><td class="id">NPW-029</td><td>WCF の親カテゴリ</td><td>—</td><td>成人向けコンテンツ、高帯域幅、法的責任、レジャー、未分類の <strong>5 種</strong></td><td>件</td><td>テナント</td><td class="src">S-27</td></tr>
+<tr><td class="id">NPW-030</td><td>WCF の複数ポリシー適用時の挙動</td><td>—</td><td><strong>カテゴリごとにより制限の強いポリシーが適用される</strong></td><td>—</td><td>テナント</td><td class="src">S-27</td></tr>
+<tr><td class="id">NPW-031</td><td>WCF：未分類カテゴリの内容</td><td>—</td><td><strong>新規登録ドメイン（過去 30 日以内）とパークドメインのみ</strong>。他のカテゴリ外のサイトすべてを含むわけではない。<strong>ブロックは予期しない結果を招きうる</strong></td><td>日</td><td>テナント</td><td class="src">S-27</td></tr>
+<tr><td class="id">NPW-032</td><td>WCF：リモートプロキシサイトの分類</td><td>—</td><td><strong>Illegal Software</strong> に分類される</td><td>—</td><td>テナント</td><td class="src">S-27</td></tr>
+<tr><td class="id">NPW-033</td><td>WCF：ローカルプロキシアプリ環境での動作</td><td>—</td><td><span class="tag na">動作しない</span> プロセス名が隠蔽されるため（Fiddler 等）。Application Guard の分離セッションでも機能しない</td><td>—</td><td>端末</td><td class="src">S-27</td></tr>
+<tr><td class="id">NPW-034</td><td>WCF：Business Premium／Defender for Business のポリシー数</td><td>—</td><td><strong>1 ポリシーのみ</strong>（スコープ指定も適用されない）</td><td>件</td><td>テナント</td><td class="src">S-27</td></tr>
+<tr><td class="id">NPW-035</td><td>WCF：カテゴリ異議申し立ての対応期間</td><td>—</td><td><strong>1 営業日以内</strong>にレビュー</td><td>営業日</td><td>テナント</td><td class="src">S-27</td></tr>
+<tr><td class="id">NPW-036</td><td>WCF のデータ保存場所</td><td>—</td><td>MDE のデータ処理設定で選択したリージョン。<strong>当該リージョンのデータセンターから出ず、第三者とも共有されない</strong></td><td>—</td><td>テナント</td><td class="src">S-27</td></tr>
+<tr><td class="id">NPW-037</td><td>ネットワーク保護のレピュテーション処理場所</td><td>—</td><td><strong>選択したデータ保存場所の外で処理される可能性がある</strong></td><td>—</td><td>テナント</td><td class="src">S-50</td></tr>
+<tr><td class="id">NPW-038</td><td>ブロック元の切り分け（ResponseCategory）</td><td>—</td><td>CustomPolicy＝WCF、CustomBlockList＝カスタムインジケーター、CasbPolicy＝Defender for Cloud Apps、Malicious／Phishing＝Web 脅威</td><td>—</td><td>テナント</td><td class="src">S-25／S-26</td></tr>
+<tr><td class="id">NPW-039</td><td>許可リストの通知</td><td>—</td><td>customAllowList は<strong>エンドポイントで通知を生成しない</strong></td><td>—</td><td>端末</td><td class="src">S-25</td></tr>
+<tr><td class="id">NPW-040</td><td>非 Microsoft ブラウザーでのブロック表示</td><td>—</td><td>ブロックページは表示されず、「Secure Connection Failed」と Windows のトースト通知になる</td><td>—</td><td>端末</td><td class="src">S-26</td></tr>
+
+<tr class="grp"><td colspan="7">DCA｜デバイスコントロール・制御されたフォルダーアクセス（24 件）</td></tr>
+<tr><td class="id">DCA-001</td><td>デバイスコントロールの最小 AV クライアント</td><td>—</td><td>4.18.2103.3 以降（Windows 10／11）</td><td>—</td><td>端末</td><td class="src">S-29</td></tr>
+<tr><td class="id">DCA-002</td><td>サーバーでのデバイスコントロール</td><td>—</td><td><span class="tag na">非サポート</span></td><td>—</td><td>サーバー</td><td class="src">S-29</td></tr>
+<tr><td class="id">DCA-003</td><td>制御できるデバイス種別</td><td>—</td><td>Windows ポータブルデバイス、リムーバブルメディア、CD/DVD、プリンター</td><td>—</td><td>端末</td><td class="src">S-29</td></tr>
+<tr><td class="id">DCA-004</td><td>「リムーバブルメディアデバイス」の定義</td><td>—</td><td><strong>Windows 上でディスク（例 E:）を作成するデバイスのみ</strong>。すべての USB デバイスが該当するわけではない</td><td>—</td><td>端末</td><td class="src">S-29</td></tr>
+<tr><td class="id">DCA-005</td><td>複数エントリを持つデバイスの扱い</td><td>—</td><td>1 つの物理デバイスが複数のデバイスマネージャーエントリを作る場合、<strong>すべてのエントリにアクセスを許可する必要がある</strong></td><td>—</td><td>端末</td><td class="src">S-29</td></tr>
+<tr><td class="id">DCA-006</td><td>4.18.2104 以降の追加機能</td><td>—</td><td>SerialNumberId、VID_PID、ファイルパスベースの GPO サポート、ComputerSid</td><td>—</td><td>端末</td><td class="src">S-29</td></tr>
+<tr><td class="id">DCA-007</td><td>4.18.2105 以降の追加機能</td><td>—</td><td>HardwareId／DeviceId／InstancePathId／FriendlyNameId／SerialNumberId のワイルドカード、特定マシン上の特定ユーザー、リムーバブル SSD／UAS 対応</td><td>—</td><td>端末</td><td class="src">S-29</td></tr>
+<tr><td class="id">DCA-008</td><td>4.18.2107 以降の追加機能</td><td>—</td><td>Windows ポータブルデバイス（WPD）対応、高度な捜索への AccountName 追加</td><td>—</td><td>端末</td><td class="src">S-29</td></tr>
+<tr><td class="id">DCA-009</td><td>4.18.2205 以降の既定適用範囲の変更</td><td>—</td><td><strong>既定の適用範囲がプリンターへ拡大</strong>。既定を Deny にするとプリンターもブロックされる</td><td>—</td><td>端末</td><td class="src">S-29</td></tr>
+<tr><td class="id">DCA-010</td><td>4.18.2207 以降の追加機能</td><td>—</td><td>ファイルのサポート、ネットワークおよび VPN 接続のサポート（社内ネットワーク未接続時のブロック等）</td><td>—</td><td>端末</td><td class="src">S-29</td></tr>
+<tr><td class="id">DCA-011</td><td>デバイスコントロールの監査イベント</td><td>—</td><td>高度な捜索の DeviceEvents、ActionType＝RemovableStoragePolicyTriggered</td><td>—</td><td>テナント</td><td class="src">S-29</td></tr>
+<tr><td class="id">DCA-012</td><td>デバイスインストール制限のイベント</td><td>—</td><td>ActionType＝PnPDeviceBlocked／PnPDeviceAllowed</td><td>—</td><td>テナント</td><td class="src">S-29</td></tr>
+<tr><td class="id">DCA-013</td><td>CFA の必須条件</td><td>—</td><td><strong>Defender AV がアクティブモード</strong>かつリアルタイム保護が有効。パッシブ／EDR ブロックモード付きパッシブ／LPS／オフでは動作しない</td><td>—</td><td>端末</td><td class="src">S-28</td></tr>
+<tr><td class="id">DCA-014</td><td>CFA の対応 OS（中央管理）</td><td>—</td><td>Windows 10 以降の Pro／Enterprise、Windows Server 2012 R2 以降、Azure Local 23H2 以降。<strong>Linux／macOS では利用不可</strong></td><td>—</td><td>端末</td><td class="src">S-28</td></tr>
+<tr><td class="id">DCA-015</td><td>CFA の既定状態</td><td>無効（コード 0）</td><td>0＝無効、1＝有効（ブロック）、2＝監査、3＝ディスク変更のみブロック、4＝ディスク変更のみ監査</td><td>—</td><td>端末</td><td class="src">S-28</td></tr>
+<tr><td class="id">DCA-016</td><td>ConfigMgr で構成できない CFA モード</td><td>—</td><td>「ディスク変更のみブロック」「ディスク変更のみ監査」（Intune／CSP／GPO／PowerShell のみ）</td><td>—</td><td>端末</td><td class="src">S-28</td></tr>
+<tr><td class="id">DCA-017</td><td>CFA の既定保護フォルダー</td><td>—</td><td>ハードドライブのブートセクター、各ユーザー・システムアカウントの Documents／Favorites／Music／Pictures／Videos、Public の Documents／Music／Pictures／Videos</td><td>—</td><td>端末</td><td class="src">S-28</td></tr>
+<tr><td class="id">DCA-018</td><td>既定保護フォルダーの変更可否</td><td>—</td><td><span class="tag dt">変更不可</span> 追加は可能（サブフォルダーも保護される）</td><td>—</td><td>端末</td><td class="src">S-28</td></tr>
+<tr><td class="id">DCA-019</td><td>CFA 保護フォルダーのパス表記</td><td>—</td><td>ネットワーク共有・マップされたドライブは可。<strong>環境変数は使用できるがワイルドカードは不可</strong>。ローカル共有パス（ループバック）ではなくローカルパスを指定</td><td>—</td><td>端末</td><td class="src">S-28</td></tr>
+<tr><td class="id">DCA-020</td><td>CFA 許可アプリのパス表記</td><td>—</td><td><strong>環境変数とワイルドカードの両方が使用可能</strong>（ワイルドカードはフォルダー部分のみ）。<strong>ユーザー環境変数（%LOCALAPPDATA% 等）も使用できる</strong></td><td>—</td><td>端末</td><td class="src">S-28</td></tr>
+<tr><td class="id">DCA-021</td><td>CFA とスクリプトエンジン</td><td>—</td><td><strong>PowerShell 等のスクリプトエンジンは IoC の「許可」でも信頼されない</strong>。CFA の許可アプリとして追加する以外に方法はない</td><td>—</td><td>端末</td><td class="src">S-28</td></tr>
+<tr><td class="id">DCA-022</td><td>CFA 許可アプリの有効化タイミング</td><td>—</td><td><strong>アプリ／サービスの起動時のみ</strong></td><td>—</td><td>端末</td><td class="src">S-28</td></tr>
+<tr><td class="id">DCA-023</td><td>CFA とネットワーク共有の性能</td><td>—</td><td><strong>信頼されていないプロセスが共有へアクセスする際にネットワーク性能が大幅に低下しうる</strong>（ファイルサーバーへの問い合わせ多発）</td><td>—</td><td>端末</td><td class="src">S-28</td></tr>
+<tr><td class="id">DCA-024</td><td>CFA の自動信頼</td><td>—</td><td>Defender AV が普及度と評判に基づいて自動的に信頼する。<strong>自動信頼されたアプリの一覧は Windows セキュリティアプリや PowerShell では表示されない</strong></td><td>—</td><td>端末</td><td class="src">S-28</td></tr>
+<tr class="grp"><td colspan="7">TMP｜改ざん防止・トラブルシューティングモード（22 件）</td></tr>
+<tr><td class="id">TMP-001</td><td>改ざん防止が固定する設定</td><td>—</td><td>ウイルスと脅威の防止、リアルタイム保護、動作監視、IOAV を含む AV 保護、クラウド保護、セキュリティインテリジェンス更新、自動アクション、通知の表示、アーカイブのスキャン、<strong>除外の変更・追加の禁止</strong>、レジストリ経由の設定変更のブロック</td><td>—</td><td>端末</td><td class="src">S-30</td></tr>
+<tr><td class="id">TMP-002</td><td>管理ツール経由の変更</td><td>—</td><td><strong>グループポリシーを含め、成功したように見えてもブロックされる</strong></td><td>—</td><td>端末</td><td class="src">S-30</td></tr>
+<tr><td class="id">TMP-003</td><td>「制御された構成」への改称</td><td>—</td><td>管理エクスペリエンス上の「改ざん防止」は<strong>「制御された構成」に改称済み</strong>。<strong>改称だけでは保護は有効にならず、Intune／MDE セキュリティ設定管理でポリシーを展開する必要がある</strong></td><td>—</td><td>テナント</td><td class="src">S-30</td></tr>
+<tr><td class="id">TMP-004</td><td>ネットワークファイルのスキャン設定の固定</td><td>—</td><td>セキュリティインテリジェンス 1.383.1159.0（2023-03）以降、<strong>「ネットワークファイルのスキャンを許可」は固定されなくなった</strong>（管理環境の既定は有効）</td><td>—</td><td>端末</td><td class="src">S-30</td></tr>
+<tr><td class="id">TMP-005</td><td>非 Microsoft 製品との干渉回避</td><td>—</td><td>セキュリティインテリジェンス 1.287.60.0（2019-02）以降の使用が推奨</td><td>—</td><td>端末</td><td class="src">S-30</td></tr>
+<tr><td class="id">TMP-006</td><td>Windows の改ざん防止モード</td><td>—</td><td>無効／有効</td><td>—</td><td>端末</td><td class="src">S-30</td></tr>
+<tr><td class="id">TMP-007</td><td>macOS の改ざん防止モード</td><td><strong>監査（インストール直後）</strong></td><td>無効／監査／ブロック（エージェントのアンインストールや MDE ファイルの変更をブロック。wdavdaemon の停止も失敗する）</td><td>—</td><td>端末</td><td class="src">S-30</td></tr>
+<tr><td class="id">TMP-008</td><td>Linux の改ざん防止モード</td><td>—</td><td><strong>監査のみ（プレビュー）</strong>。root による変更も検出・報告するがブロックしない</td><td>—</td><td>サーバー</td><td class="src">S-30</td></tr>
+<tr><td class="id">TMP-009</td><td>改ざん防止の対応 OS</td><td>—</td><td>Windows 10 以降（Enterprise マルチセッション含む）、Server 2016 以降、Server 1803 以降、統合ソリューションの Server 2012 R2、Azure Stack HCI 23H2 以降、macOS、対応 Linux（監査、プレビュー）</td><td>—</td><td>端末</td><td class="src">S-30</td></tr>
+<tr><td class="id">TMP-010</td><td>状態が UI に表示されない OS</td><td>—</td><td>統合ソリューションの Server 2012 R2、Server 2016、Windows 10 1709／1803／1809、Server 2019</td><td>—</td><td>端末</td><td class="src">S-30</td></tr>
+<tr><td class="id">TMP-011</td><td>Intune 管理時の要件</td><td>—</td><td>Intune ライセンス、Intune によるデバイス管理（<strong>共同管理デバイスは非サポート</strong>）、Windows 10 1709 以降、プラットフォーム 4.18.1906.3 以降、エンジン 1.1.15500.X 以降、<strong>DisableLocalAdminMerge を true に設定</strong></td><td>—</td><td>端末</td><td class="src">S-30</td></tr>
+<tr><td class="id">TMP-012</td><td>Defender ポータル管理時の要件</td><td>—</td><td>プラットフォーム 4.18.2010.7 以降、エンジン 1.1.17600.5 以降、クラウド提供保護の有効化</td><td>—</td><td>端末</td><td class="src">S-30</td></tr>
+<tr><td class="id">TMP-013</td><td>改ざん防止有効化によるクラウド保護の自動有効化</td><td>—</td><td><strong>プラットフォーム 4.18.2111.5（2021-11）以降、改ざん防止を有効にするとクラウド提供保護も自動的に有効化される</strong></td><td>—</td><td>端末</td><td class="src">S-30</td></tr>
+<tr><td class="id">TMP-014</td><td>ConfigMgr 管理時の要件</td><td>—</td><td>テナントアタッチの構成</td><td>—</td><td>端末</td><td class="src">S-30</td></tr>
+<tr><td class="id">TMP-015</td><td>未オンボードデバイスでの表示</td><td>—</td><td><strong>「適用外（Not applicable）」</strong>と表示される</td><td>—</td><td>端末</td><td class="src">S-30</td></tr>
+<tr><td class="id">TMP-016</td><td>改ざん試行の検出クエリ</td><td>—</td><td>DeviceEvents の ActionType＝TamperingAttempt／AlertInfo の Title in ("Tamper Protection bypass", "Tampering with the Microsoft Defender for Endpoint sensor")</td><td>—</td><td>テナント</td><td class="src">S-30</td></tr>
+<tr><td class="id">TMP-017</td><td><strong>トラブルシューティングモードの自動終了</strong></td><td>—</td><td><strong>4 時間</strong></td><td>時間</td><td>端末</td><td class="src">S-31</td></tr>
+<tr><td class="id">TMP-018</td><td><strong>デバイスあたりのクォータ</strong></td><td>—</td><td><strong>8 時間</strong>／リセットは<strong>最初の有効化から 24 時間後</strong></td><td>時間</td><td>端末</td><td class="src">S-31</td></tr>
+<tr><td class="id">TMP-019</td><td>開始までの所要時間</td><td>—</td><td><strong>最大 15 分</strong></td><td>分</td><td>端末</td><td class="src">S-31</td></tr>
+<tr><td class="id">TMP-020</td><td>トラブルシューティングモードの必要権限</td><td>—</td><td>Entra の<strong>セキュリティ管理者</strong>、または統合 RBAC のカスタムロール（Core security settings (manage)＋Detection tuning (manage)）</td><td>—</td><td>テナント</td><td class="src">S-31</td></tr>
+<tr><td class="id">TMP-021</td><td>トラブルシューティングモードの最小プラットフォーム</td><td>—</td><td>4.18.2203（2022-03）以降。Server 2012 R2／2016 ではセンサー 10.8049.22439.1084 以降、プラットフォーム 4.18.2207.7 以降、エンジン 1.1.19500.2 以降</td><td>—</td><td>端末</td><td class="src">S-31</td></tr>
+<tr><td class="id">TMP-022</td><td>モード中の副作用</td><td>—</td><td><strong>管理ポリシー経由の変更は期限切れまで反映されない。Defender AV のプラットフォーム更新も適用されない</strong>（終了後に Windows Update 実行時に適用）。Linux は非対応、macOS では改ざん防止を無効化できない</td><td>—</td><td>端末</td><td class="src">S-31</td></tr>
+<tr class="grp"><td colspan="7">EDR｜EDR・テレメトリ（24 件）</td></tr>
+<tr><td class="id">EDR-001</td><td>イベント／アクティビティデータの鮮度</td><td>—</td><td>センサーがクラウドへ送信した直後にほぼ即時で利用可能</td><td>—</td><td>テナント</td><td class="src">S-40</td></tr>
+<tr><td class="id">EDR-002</td><td>エンティティデータ（ユーザー・デバイス）の更新</td><td>—</td><td><strong>1 時間ごと</strong></td><td>時間</td><td>テナント</td><td class="src">S-40</td></tr>
+<tr><td class="id">EDR-003</td><td>集約レポートの報告間隔</td><td>—</td><td><strong>1 時間</strong>に延長される</td><td>時間</td><td>端末</td><td class="src">S-33</td></tr>
+<tr><td class="id">EDR-004</td><td>集約レポートの対応 OS</td><td>—</td><td>Windows 10（20H2／21H1／21H2）、Windows 11（22H2、Enterprise）、Server 2019 以降、Server 20H2 または Azure Stack HCI 23H2 以降、クライアントは Windows 24H 以降</td><td>—</td><td>端末</td><td class="src">S-33</td></tr>
+<tr><td class="id">EDR-005</td><td>集約レポート有効化後の反映</td><td>—</td><td><strong>最大 7 日</strong>で利用可能になる</td><td>日</td><td>テナント</td><td class="src">S-33</td></tr>
+<tr><td class="id">EDR-006</td><td>集約レポート無効化後の反映</td><td>—</td><td>数時間。<strong>収集済みデータはすべて保持される</strong></td><td>時間</td><td>テナント</td><td class="src">S-33</td></tr>
+<tr><td class="id">EDR-007</td><td>集約レポートの対応アクション種別</td><td>—</td><td>FileCreated／FileRenamed／FileModified／ProcessCreated／ConnectionSuccess／ConnectionFailed／LogonSuccess／LogonFailed の各 AggregatedReport（<strong>8 種</strong>）</td><td>件</td><td>テナント</td><td class="src">S-33</td></tr>
+<tr><td class="id">EDR-008</td><td>集約レポートの副作用</td><td>—</td><td><strong>SIEM／ストレージへストリーミングしている場合はストレージコストが増加しうる。既存のカスタム検出ルールとクエリが影響を受ける可能性がある</strong></td><td>—</td><td>テナント</td><td class="src">S-33</td></tr>
+<tr><td class="id">EDR-009</td><td>カスタムデータ収集の対応テーブル</td><td>—</td><td>DeviceCustomProcessEvents、DeviceCustomImageLoadEvents、DeviceCustomFileEvents、DeviceCustomNetworkEvents、DeviceCustomScriptEvents（<strong>5 種</strong>）</td><td>件</td><td>テナント</td><td class="src">S-34</td></tr>
+<tr><td class="id">EDR-010</td><td><strong>カスタムデータ収集の上限</strong></td><td>—</td><td><strong>1 ルール・1 デバイスあたり 75,000 イベント／24 時間のローリングウィンドウ</strong>（GA 時に 25,000 から引き上げ）</td><td>イベント</td><td>デバイス</td><td class="src">S-34／S-61</td></tr>
+<tr><td class="id">EDR-011</td><td>上限到達時の挙動</td><td>—</td><td><strong>当該ルールの収集が停止</strong>し、24 時間ウィンドウのリセットまで再開しない。同一デバイス上の他のルールは継続</td><td>—</td><td>デバイス</td><td class="src">S-34</td></tr>
+<tr><td class="id">EDR-012</td><td>カスタムデータ収集のデバイス指定</td><td>—</td><td><strong>動的タグのみ</strong>（手動タグは非サポート）。Asset Rule Management での事前構成が必要</td><td>—</td><td>テナント</td><td class="src">S-34</td></tr>
+<tr><td class="id">EDR-013</td><td>カスタムデータ収集ルールの配信時間</td><td>—</td><td><strong>20 分〜1 時間</strong></td><td>分</td><td>テナント</td><td class="src">S-34</td></tr>
+<tr><td class="id">EDR-014</td><td>カスタムデータ収集の前提</td><td>—</td><td><strong>接続済みの Microsoft Sentinel ワークスペースが必須</strong></td><td>—</td><td>テナント</td><td class="src">S-34</td></tr>
+<tr><td class="id">EDR-015</td><td>スコープされたデバイスグループ内への相関制限</td><td>—</td><td>有効にするとデバイスグループをまたぐアラートが単一インシデントとみなされなくなる。<strong>推奨されない</strong>。変更は将来の相関のみに影響</td><td>—</td><td>テナント</td><td class="src">S-50</td></tr>
+<tr><td class="id">EDR-016</td><td>アラートの自動解決</td><td>—</td><td>脅威が見つからなかった／修復されたアラートを自動解決。<strong>デバイスのリスクレベル計算に影響しうる</strong>。手動で状態変更した場合は上書きしない</td><td>—</td><td>テナント</td><td class="src">S-50</td></tr>
+<tr><td class="id">EDR-017</td><td>「ファイルの許可またはブロック」の要件</td><td>—</td><td><strong>Defender AV がアクティブなマルウェア対策</strong>であること、クラウドベースの保護が有効であること</td><td>—</td><td>テナント</td><td class="src">S-50</td></tr>
+<tr><td class="id">EDR-018</td><td>重複デバイスレコードの非表示</td><td><span class="tag ok">既定でオン</span></td><td>ホスト名と最終確認時刻で照合。デバイスインベントリ・脆弱性管理ページ・マシンデータ API から隠す。<strong>グローバル検索・高度な捜索・アラート・インシデントには表示される</strong></td><td>—</td><td>テナント</td><td class="src">S-50</td></tr>
+<tr><td class="id">EDR-019</td><td>カスタムネットワークインジケーターの要件</td><td>—</td><td>Windows 10 1709 以降または Windows 11</td><td>—</td><td>端末</td><td class="src">S-50</td></tr>
+<tr><td class="id">EDR-020</td><td>検疫ファイルのダウンロード</td><td><span class="tag ok">既定でオン</span></td><td>検疫ファイルを安全かつ準拠した場所にバックアップし、ファイルページから直接ダウンロードできる</td><td>—</td><td>テナント</td><td class="src">S-50</td></tr>
+<tr><td class="id">EDR-021</td><td>Skype for Business 統合の適用範囲</td><td>—</td><td>デバイス分離時に Outlook・Skype の通信を許可する選択肢を提供。<strong>分離モードのデバイスにのみ適用</strong></td><td>—</td><td>テナント</td><td class="src">S-50</td></tr>
+<tr><td class="id">EDR-022</td><td>Defender for Cloud Apps 統合のデータ保存先</td><td>—</td><td>転送データは <strong>Defender for Cloud Apps と同じ場所</strong>に保存・処理される</td><td>—</td><td>テナント</td><td class="src">S-50</td></tr>
+<tr><td class="id">EDR-023</td><td>Purview へのエンドポイントアラート共有</td><td>—</td><td>転送データは <strong>Office 365 データと同じ場所</strong>に保存される</td><td>—</td><td>テナント</td><td class="src">S-50</td></tr>
+<tr><td class="id">EDR-024</td><td>Intune 接続の要件</td><td>—</td><td><strong>Intune 側と MDE 側の両方で有効化が必要</strong>。Intune 管理かつ Entra 参加済みの Windows デバイスが必要</td><td>—</td><td>テナント</td><td class="src">S-50</td></tr>
+<tr class="grp"><td colspan="7">AIR｜自動調査・自動化レベル（14 件）</td></tr>
+<tr><td class="id">AIR-001</td><td><strong>AIR の提供形態変更</strong></td><td>—</td><td><strong>2026-09-01 をもって、独立した調査エクスペリエンスとしての実行と手動トリガーが提供されなくなる</strong>。検出・応答能力は既定の AV 保護スタックに含まれ自動実行される</td><td>—</td><td>テナント</td><td class="src">S-35／S-36</td></tr>
+<tr><td class="id">AIR-002</td><td>AIR の AV 前提</td><td>—</td><td><strong>Defender AV がパッシブまたはアクティブで動作していること</strong>。無効・アンインストール時は正しく機能しない</td><td>—</td><td>端末</td><td class="src">S-35</td></tr>
+<tr><td class="id">AIR-003</td><td>AIR の対応 OS</td><td>—</td><td>Server 2012 R2／2016（プレビュー）、Server 2019 以降、Windows 10 1709（KB4493441）以降、1803（KB4493464）以降、Windows 11、Azure Stack HCI 23H2 以降</td><td>—</td><td>端末</td><td class="src">S-35</td></tr>
+<tr><td class="id">AIR-004</td><td>Server 2012 R2／2016 での AIR</td><td>—</td><td>統合エージェントのインストールが必要</td><td>—</td><td>サーバー</td><td class="src">S-35</td></tr>
+<tr><td class="id">AIR-005</td><td>調査範囲の自動拡大と承認閾値</td><td>—</td><td>同一エンティティで <strong>10 台以上</strong>のデバイスが見つかると、拡大アクションに<strong>承認が必要</strong>になる</td><td>台</td><td>テナント</td><td class="src">S-35</td></tr>
+<tr><td class="id">AIR-006</td><td>判定（verdict）の種類</td><td>—</td><td>悪意あり（Malicious）／疑わしい（Suspicious）／脅威は見つからない（No threats found）</td><td>—</td><td>テナント</td><td class="src">S-35</td></tr>
+<tr><td class="id">AIR-007</td><td>自動化レベル：完全</td><td>—</td><td>悪意あると判断されたエンティティを自動修復。<strong>2020-08-16 以降に作成されデバイスグループ未定義のテナントでは既定</strong>。Defender for Business でも既定</td><td>—</td><td>デバイスグループ</td><td class="src">S-36</td></tr>
+<tr><td class="id">AIR-008</td><td>自動化レベル：半自動（すべてのフォルダー）</td><td>—</td><td>すべてのファイルの修復に承認が必要。<strong>2020-08-16 より前に作成されデバイスグループ未定義のテナントでは既定</strong></td><td>—</td><td>デバイスグループ</td><td class="src">S-36</td></tr>
+<tr><td class="id">AIR-009</td><td><strong>保留中アクションのタイムアウト</strong></td><td>—</td><td><strong>7 日</strong>。タイムアウトは<strong>拒否と同じ挙動</strong>になる</td><td>日</td><td>テナント</td><td class="src">S-36</td></tr>
+<tr><td class="id">AIR-010</td><td>自動化レベル：半自動（コアフォルダー）</td><td>—</td><td>OS ディレクトリ（\windows\* 等）のファイルの修復に承認が必要。それ以外は自動実行</td><td>—</td><td>デバイスグループ</td><td class="src">S-36</td></tr>
+<tr><td class="id">AIR-011</td><td>自動化レベル：半自動（一時フォルダー以外）</td><td>—</td><td>一時フォルダー（\users\*\appdata\local\temp\*、\windows\temp\*、\users\*\downloads\*、\program files\ 等）以外の修復に承認が必要</td><td>—</td><td>デバイスグループ</td><td class="src">S-36</td></tr>
+<tr><td class="id">AIR-012</td><td>自動化レベル：自動応答なし</td><td>—</td><td>自動調査を実行しない。<strong>公式は推奨しない</strong>（セキュリティ態勢を下げるため）</td><td>—</td><td>デバイスグループ</td><td class="src">S-36</td></tr>
+<tr><td class="id">AIR-013</td><td>完全自動化の効果（公式データ）</td><td>—</td><td>低い自動化レベルの顧客より<strong>高信頼度のマルウェアサンプルの除去が 40% 多かった</strong></td><td>%</td><td>テナント</td><td class="src">S-36</td></tr>
+<tr><td class="id">AIR-014</td><td>既存設定の扱い</td><td>—</td><td><strong>自動化レベルを設定済みのデバイスグループは、新しい既定設定によって変更されない</strong></td><td>—</td><td>デバイスグループ</td><td class="src">S-36</td></tr>
+<tr class="grp"><td colspan="7">RSP｜応答アクション・ライブ応答（63 件）</td></tr>
+<tr><td class="id">RSP-001</td><td>デバイスの応答アクション一覧</td><td>—</td><td>タグの管理、自動調査の開始、ライブ応答セッション、調査パッケージの収集、ウイルス対策スキャン、アプリ実行の制限、デバイスの分離、デバイスの封じ込め、脅威エキスパートへの相談、アクションセンター</td><td>—</td><td>デバイス</td><td class="src">S-37</td></tr>
+<tr><td class="id">RSP-002</td><td>Defender for Business の制約</td><td>—</td><td><strong>「ファイルの停止と検疫」は現時点で含まれない</strong></td><td>—</td><td>テナント</td><td class="src">S-37</td></tr>
+<tr><td class="id">RSP-003</td><td>調査パッケージの内容（Windows）</td><td>—</td><td>Autoruns、インストール済みプログラム、ネットワーク接続、Prefetch、プロセス、スケジュールタスク、セキュリティイベントログ、サービス、SMB セッション、システム情報、Temp ディレクトリ、ユーザーとグループ、WdSupportLogs、CollectionSummaryReport.xls</td><td>—</td><td>デバイス</td><td class="src">S-37</td></tr>
+<tr><td class="id">RSP-004</td><td>pfirewall.log の前提</td><td>—</td><td>%windir%\system32\logfiles\firewall\pfirewall.log に存在すること</td><td>—</td><td>デバイス</td><td class="src">S-37</td></tr>
+<tr><td class="id">RSP-005</td><td>WdSupportLogs が作成される条件</td><td>—</td><td>Windows 10 1709 以降かつ 2020-02 の更新ロールアップ適用済み</td><td>—</td><td>デバイス</td><td class="src">S-37</td></tr>
+<tr><td class="id">RSP-006</td><td>調査パッケージ収集が失敗する条件</td><td>—</td><td><strong>バッテリー残量が少ない、または従量制課金接続</strong></td><td>—</td><td>デバイス</td><td class="src">S-37</td></tr>
+<tr><td class="id">RSP-007</td><td>リモート AV スキャンの macOS／Linux 最小バージョン</td><td>—</td><td>クライアント 101.98.84 以降</td><td>—</td><td>端末</td><td class="src">S-37</td></tr>
+<tr><td class="id">RSP-008</td><td>応答アクションからのスキャン時の CPU 上限</td><td>50</td><td>ScanAvgCPULoadFactor が適用され、未構成なら既定の 50%</td><td>%</td><td>デバイス</td><td class="src">S-37</td></tr>
+<tr><td class="id">RSP-009</td><td>アプリ実行の制限：対応 OS</td><td>—</td><td>Windows 10 1709 以降、Windows 11、Windows Server 2019 以降</td><td>—</td><td>デバイス</td><td class="src">S-37</td></tr>
+<tr><td class="id">RSP-010</td><td>アプリ実行の制限：動作</td><td>—</td><td><strong>Microsoft 発行の証明書で署名されたファイルのみ実行を許可する</strong>コード整合性ポリシーを適用。組織が Defender AV を使用していることが条件</td><td>—</td><td>デバイス</td><td class="src">S-37</td></tr>
+<tr><td class="id">RSP-011</td><td>アプリ制限の通知</td><td>—</td><td><strong>Windows Server 2016／2012 R2 では通知が表示されない</strong></td><td>—</td><td>デバイス</td><td class="src">S-37</td></tr>
+<tr><td class="id">RSP-012</td><td>完全分離の対応 OS</td><td>—</td><td>Windows 11、Windows 10 1703 以降、Windows Server 2012 R2 以降、Azure Stack HCI 23H2 以降</td><td>—</td><td>デバイス</td><td class="src">S-37</td></tr>
+<tr><td class="id">RSP-013</td><td>選択的分離の対応 OS</td><td>—</td><td>Windows 11、Windows 10 1703 以降、Server 2012 R2 以降、Azure Stack HCI 23H2 以降、<strong>および macOS</strong></td><td>—</td><td>デバイス</td><td class="src">S-37</td></tr>
+<tr><td class="id">RSP-014</td><td><strong>デバイス分離の自動解除</strong></td><td>—</td><td><strong>7 日後に自動的に解除される</strong></td><td>日</td><td>デバイス</td><td class="src">S-37</td></tr>
+<tr><td class="id">RSP-015</td><td>オフライン時の分離再試行</td><td>—</td><td><strong>最大 3 日間</strong>再試行。その間に再接続しなければ再発行が必要</td><td>日</td><td>デバイス</td><td class="src">S-37</td></tr>
+<tr><td class="id">RSP-016</td><td>分離に必要なロール</td><td>—</td><td>最低限「Active remediation actions」と、デバイスグループ設定に基づくアクセス権</td><td>—</td><td>テナント</td><td class="src">S-37</td></tr>
+<tr><td class="id">RSP-017</td><td>Web プロキシ環境での分離</td><td>—</td><td><strong>デバイスが分離から復帰できない場合がある</strong>。選択的分離の使用が推奨（除外設定は不要）</td><td>—</td><td>デバイス</td><td class="src">S-37</td></tr>
+<tr><td class="id">RSP-018</td><td>フル VPN トンネル環境での分離</td><td>—</td><td><strong>分離後に MDE クラウドサービスへ到達できない</strong>。スプリットトンネル VPN が推奨</td><td>—</td><td>デバイス</td><td class="src">S-37</td></tr>
+<tr><td class="id">RSP-019</td><td>macOS／Linux 分離での除外</td><td>—</td><td><span class="tag na">非サポート</span> メール・メッセージングアプリ等の除外はできない</td><td>—</td><td>端末</td><td class="src">S-37</td></tr>
+<tr><td class="id">RSP-020</td><td>Linux で分離が解除される操作</td><td>—</td><td><strong>管理者が iptable ルールを変更・追加すると分離から外れる</strong></td><td>—</td><td>サーバー</td><td class="src">S-37</td></tr>
+<tr><td class="id">RSP-021</td><td>Hyper-V ホストの分離</td><td>—</td><td><strong>すべての子仮想マシンのネットワークトラフィックがブロックされる</strong></td><td>—</td><td>サーバー</td><td class="src">S-37</td></tr>
+<tr><td class="id">RSP-022</td><td>強制解除スクリプトの有効期限</td><td>—</td><td><strong>3 日</strong>。当該デバイス専用</td><td>日</td><td>デバイス</td><td class="src">S-37</td></tr>
+<tr><td class="id">RSP-023</td><td>強制解除の対応 OS</td><td>—</td><td>Windows 10 21H2／22H2（KB5023773）、Windows 11 21H2（KB5023774）、22H2（KB5023778）</td><td>—</td><td>デバイス</td><td class="src">S-37</td></tr>
+<tr><td class="id">RSP-024</td><td>分離通知の表示範囲</td><td>—</td><td><strong>Windows 以外のプラットフォームでは表示されない</strong></td><td>—</td><td>デバイス</td><td class="src">S-37</td></tr>
+<tr><td class="id">RSP-025</td><td>自動デバイス分離（プレビュー）の対象</td><td>—</td><td><strong>エンドユーザーのワークステーションのみ</strong>（オンボード済み・MDE 管理下）。時間制限付きで自動的に取り消される</td><td>—</td><td>デバイス</td><td class="src">S-37</td></tr>
+<tr><td class="id">RSP-026</td><td>分離除外ルールと自動攻撃中断</td><td>—</td><td><strong>分離の除外ルールが定義されている場合、自動攻撃中断は既定で選択的分離を使用する</strong></td><td>—</td><td>テナント</td><td class="src">S-37</td></tr>
+<tr><td class="id">RSP-027</td><td>封じ込めの対応 OS</td><td>—</td><td>オンボード済みの Windows 10 および Windows Server 2019 以降（IP 封じ込めは Windows 10／11、Server 2012 R2／2016 でも対応）</td><td>—</td><td>デバイス</td><td class="src">S-37</td></tr>
+<tr><td class="id">RSP-028</td><td><strong>同時封じ込めの推奨上限</strong></td><td>—</td><td><strong>100 台</strong>（超過するとオンボード済みデバイスの性能問題を招きうる）</td><td>台</td><td>テナント</td><td class="src">S-37</td></tr>
+<tr><td class="id">RSP-029</td><td>封じ込め情報の伝播時間</td><td>—</td><td><strong>最大 5 分</strong>（IP 変更時の新 IP ブロック・旧 IP 解除も同様）</td><td>分</td><td>テナント</td><td class="src">S-37</td></tr>
+<tr><td class="id">RSP-030</td><td>封じ込めが機能しない場合の確認点</td><td>—</td><td>オンボード済みデバイスで <strong>Base Filtering Engine（BFE）サービス</strong>が有効か</td><td>—</td><td>デバイス</td><td class="src">S-37</td></tr>
+<tr><td class="id">RSP-031</td><td>重要資産の封じ込め対象</td><td>—</td><td>ドメインコントローラー、DNS サーバー、DHCP サーバー等。<strong>特定のポートと通信方向だけをブロックする</strong></td><td>—</td><td>テナント</td><td class="src">S-37</td></tr>
+<tr><td class="id">RSP-032</td><td>選択的応答アクション：制限できる能力</td><td>—</td><td>基本応答（AV スキャン、ファイル収集、調査パッケージ）／高度な応答（分離、アプリ制限、修復の要求）／ライブ応答／デバイス保護（AIR）</td><td>—</td><td>デバイス</td><td class="src">S-38</td></tr>
+<tr><td class="id">RSP-033</td><td>選択的応答アクション：必要な Sense バージョン</td><td>—</td><td><strong>10.8798 以降</strong>＋OS 別 KB（Server 2025＝KB5063878、2022＝KB5063880、2019＝KB5063877、Win10 22H2＝KB5062649、Win11 23H2＝KB5062663、24H2＝KB5062660、25H2＝全ビルド）</td><td>—</td><td>デバイス</td><td class="src">S-38</td></tr>
+<tr><td class="id">RSP-034</td><td>選択的応答アクション：有効化</td><td>—</td><td>高度な機能の「オンボーディング中の制限付きセキュリティ操作を許可する」をオンにする</td><td>—</td><td>テナント</td><td class="src">S-38</td></tr>
+<tr><td class="id">RSP-035</td><td>制限付きモードのスクリプト実行</td><td>—</td><td><span class="tag na">不可</span> <strong>ライブ応答を許可していてもスクリプト実行は設計上無効</strong>。「すべて許可した制限付きモード」は「完全機能」と同等ではない</td><td>—</td><td>デバイス</td><td class="src">S-38</td></tr>
+<tr><td class="id">RSP-036</td><td>制限付きモードの設定変更</td><td>—</td><td><span class="tag dt">変更不可</span> オフボードして新しいパッケージで再オンボードする（<strong>デバイス ID と履歴データは保持される</strong>）</td><td>—</td><td>デバイス</td><td class="src">S-38</td></tr>
+<tr><td class="id">RSP-037</td><td>制限付きモードの確認方法</td><td>—</td><td>デバイスインベントリの「セキュリティ操作」（Full／Restricted）、デバイスページのタグ、高度な捜索の RestrictedDeviceSecurityOperations</td><td>—</td><td>テナント</td><td class="src">S-38</td></tr>
+<tr><td class="id">RSP-038</td><td>制限付きモードと検出機能</td><td>—</td><td><strong>検出・アラート・センサーカバレッジには影響しない</strong>。パブリック API 経由でも制限された操作はブロックされる</td><td>—</td><td>デバイス</td><td class="src">S-38</td></tr>
+<tr><td class="id">RSP-039</td><td>ライブ応答の対応 OS（Windows）</td><td>—</td><td>Windows 11、Windows 10 1909 以降（1903＝KB4515384、1809＝KB4537818、1803＝KB4537795、1709＝KB4537816）、Server 2022 以降、Server 2019、Server 2016／2012 R2（統合エージェント、KB5005292 推奨）、Azure Stack HCI 23H2 以降</td><td>—</td><td>デバイス</td><td class="src">S-39</td></tr>
+<tr><td class="id">RSP-040</td><td>ライブ応答の最小バージョン（macOS／Linux）</td><td>—</td><td>macOS 101.43.84 以降（Intel／ARM）／Linux 101.45.13 以降</td><td>—</td><td>端末</td><td class="src">S-39</td></tr>
+<tr><td class="id">RSP-041</td><td>ダウンレベルサーバーでのライブ応答の制約</td><td>—</td><td><strong>静的プロキシ＋合理化接続でオンボードしたオフラインのダウンレベルサーバーでは期待どおり動作しない</strong>。システムプロキシが推奨</td><td>—</td><td>サーバー</td><td class="src">S-39</td></tr>
+<tr><td class="id">RSP-042</td><td>ライブ応答の有効化権限</td><td>—</td><td>「ポータル設定の管理」権限（管理者を含む）</td><td>—</td><td>テナント</td><td class="src">S-39</td></tr>
+<tr><td class="id">RSP-043</td><td>署名検証の適用範囲</td><td>—</td><td><strong>PowerShell スクリプトにのみ適用される</strong></td><td>—</td><td>テナント</td><td class="src">S-39</td></tr>
+<tr><td class="id">RSP-044</td><td>ライブラリへのアップロード権限</td><td>—</td><td>ライブ応答セッションからのアップロードは<strong>「セキュリティ設定の管理」権限が必要</strong>（ライブラリ管理ページからは不要）</td><td>—</td><td>テナント</td><td class="src">S-39</td></tr>
+<tr><td class="id">RSP-045</td><td><strong>同時ライブ応答セッション（テナント）</strong></td><td>—</td><td><strong>50 セッション</strong></td><td>件</td><td>テナント</td><td class="src">S-39</td></tr>
+<tr><td class="id">RSP-046</td><td><strong>1 ユーザーあたりの同時セッション</strong></td><td>—</td><td><strong>5 セッション</strong></td><td>件</td><td>ユーザー</td><td class="src">S-39</td></tr>
+<tr><td class="id">RSP-047</td><td>1 デバイスあたりのセッション</td><td>—</td><td><strong>同時に 1 セッションのみ</strong></td><td>件</td><td>デバイス</td><td class="src">S-39</td></tr>
+<tr><td class="id">RSP-048</td><td><strong>セッションの非アクティブタイムアウト</strong></td><td>—</td><td><strong>30 分</strong></td><td>分</td><td>セッション</td><td class="src">S-39</td></tr>
+<tr><td class="id">RSP-049</td><td><strong>個別コマンドの時間制限</strong></td><td>—</td><td><strong>10 分</strong>（<code>getfile</code>、<code>findfile</code>、<code>run</code> は <strong>30 分</strong>）</td><td>分</td><td>セッション</td><td class="src">S-39</td></tr>
+<tr><td class="id">RSP-050</td><td><code>getfile</code> のファイルサイズ上限</td><td>—</td><td><strong>3 GB</strong></td><td>GB</td><td>セッション</td><td class="src">S-39</td></tr>
+<tr><td class="id">RSP-051</td><td><code>fileinfo</code> の上限</td><td>—</td><td><strong>30 GB</strong></td><td>GB</td><td>セッション</td><td class="src">S-39</td></tr>
+<tr><td class="id">RSP-052</td><td>ライブラリの上限</td><td>—</td><td><strong>250 MB</strong>（<strong>米国政府クラウドでは既定 5 MB</strong>。引き上げはサポートチケット）</td><td>MB</td><td>テナント</td><td class="src">S-39</td></tr>
+<tr><td class="id">RSP-053</td><td><code>putfile</code> のファイルサイズ上限</td><td>—</td><td>Windows：<strong>300 MB</strong>／その他プラットフォーム：<strong>10 MB</strong></td><td>MB</td><td>セッション</td><td class="src">S-39</td></tr>
+<tr><td class="id">RSP-054</td><td><code>putfile</code> で配置したファイルの扱い</td><td>—</td><td>作業フォルダーに保存され、<strong>既定ではデバイスの再起動時に削除される</strong></td><td>—</td><td>デバイス</td><td class="src">S-39</td></tr>
+<tr><td class="id">RSP-055</td><td>低帯域環境での getfile</td><td>—</td><td>サイズ上限内でもタイムアウトしうる。<strong>大きなファイルは分割してダウンロードすることが推奨</strong></td><td>—</td><td>セッション</td><td class="src">S-39</td></tr>
+<tr><td class="id">RSP-056</td><td>CTRL + C の効果</td><td>—</td><td><strong>ポータル上のコマンドをキャンセルするだけで、エージェント側の処理は止まらない</strong>（remediate 等は継続しうる）</td><td>—</td><td>セッション</td><td class="src">S-39</td></tr>
+<tr><td class="id">RSP-057</td><td>ライブラリのファイル名文字</td><td>—</td><td>英数字と <code>-</code>、<code>_</code>、<code>.</code> のみ</td><td>—</td><td>テナント</td><td class="src">S-39</td></tr>
+<tr><td class="id">RSP-058</td><td>デバイスページからのライブ応答と API</td><td>—</td><td><strong>MachineActions API では参照できない</strong></td><td>—</td><td>テナント</td><td class="src">S-39</td></tr>
+<tr><td class="id">RSP-059</td><td>ライブ応答の基本コマンド</td><td>—</td><td>cd、cls、connect、connections、dir、drivers、fg、fileinfo、findfile、getfile、help、jobs、persistence、processes、registry、scheduledtasks、services、startupfolders、status、trace（<strong>20 種</strong>）</td><td>件</td><td>セッション</td><td class="src">S-39</td></tr>
+<tr><td class="id">RSP-060</td><td>Windows 専用の基本コマンド</td><td>—</td><td>connections、drivers、persistence、registry、scheduledtasks、services、startupfolders</td><td>—</td><td>セッション</td><td class="src">S-39</td></tr>
+<tr><td class="id">RSP-061</td><td>ライブ応答の高度なコマンド</td><td>—</td><td>analyze、collect、isolate、release、run、library、putfile、remediate、scan、undo（<strong>10 種</strong>）</td><td>件</td><td>セッション</td><td class="src">S-39</td></tr>
+<tr><td class="id">RSP-062</td><td>プラットフォーム別の高度コマンド</td><td>—</td><td>analyze／undo は Windows のみ、collect／scan は macOS・Linux のみ、isolate／release は macOS のみ、run／library／putfile／remediate は全プラットフォーム</td><td>—</td><td>セッション</td><td class="src">S-39</td></tr>
+<tr><td class="id">RSP-063</td><td>出力形式</td><td>—</td><td><code>-output json</code>／<code>-output table</code>（表形式はスペースの都合で表示フィールドが少ない）。ファイルへのパイプも可能</td><td>—</td><td>セッション</td><td class="src">S-39</td></tr>
+<tr class="grp"><td colspan="7">AHT｜高度な捜索・カスタム検出（26 件）</td></tr>
+<tr><td class="id">AHT-001</td><td><strong>日付範囲（クエリ可能期間）</strong></td><td>30 日</td><td>ネイティブ Defender XDR データは <strong>30 日</strong>。Sentinel テーブルは構成済み Analytics 階層の保持期間に依存</td><td>日</td><td>テナント</td><td class="src">S-40</td></tr>
+<tr><td class="id">AHT-002</td><td><strong>結果セットの最大行数</strong></td><td>—</td><td><strong>100,000 行</strong></td><td>行</td><td>クエリ</td><td class="src">S-40</td></tr>
+<tr><td class="id">AHT-003</td><td><strong>クエリのタイムアウト</strong></td><td>—</td><td><strong>10 分</strong></td><td>分</td><td>クエリ</td><td class="src">S-40</td></tr>
+<tr><td class="id">AHT-004</td><td>CPU リソースクォータ</td><td>テナントサイズに基づく</td><td><strong>15 分サイクル</strong>で更新。<strong>10% 超で警告、100% でクエリがブロックされ次のサイクルまで解除されない</strong></td><td>%</td><td>テナント</td><td class="src">S-40</td></tr>
+<tr><td class="id">AHT-005</td><td><strong>結果サイズの上限</strong></td><td>—</td><td><strong>64 MB</strong>。列数・データ型・フィールド長も影響する</td><td>MB</td><td>クエリ</td><td class="src">S-40</td></tr>
+<tr><td class="id">AHT-006</td><td>クォータの適用単位</td><td>—</td><td><strong>手動実行のクエリとカスタム検出ルールによる実行に個別に適用される</strong></td><td>—</td><td>テナント</td><td class="src">S-40</td></tr>
+<tr><td class="id">AHT-007</td><td>API 経由の高度な捜索</td><td>—</td><td><strong>別のクォータとパラメーターが適用される</strong></td><td>—</td><td>テナント</td><td class="src">S-40</td></tr>
+<tr><td class="id">AHT-008</td><td>タイムゾーン</td><td>UTC</td><td>クエリは UTC で記述し、結果は設定したタイムゾーンへ変換して表示される</td><td>—</td><td>テナント</td><td class="src">S-40</td></tr>
+<tr><td class="id">AHT-009</td><td>Sentinel データレイクのデータ</td><td>—</td><td><strong>高度な捜索からは参照できない</strong>（データレイク探索を使用する）</td><td>—</td><td>テナント</td><td class="src">S-40</td></tr>
+<tr><td class="id">AHT-010</td><td>クエリリソースレポートの対象期間</td><td>—</td><td>過去 <strong>30 日</strong>。既定表示は過去 1 日、リソース使用量順</td><td>日</td><td>テナント</td><td class="src">S-41</td></tr>
+<tr><td class="id">AHT-011</td><td>クエリリソースレポートの可視範囲</td><td>—</td><td>全ユーザー・全インターフェイスを見られるのは <strong>Entra の Security Reader 以上</strong>。それ以外は自分のクエリとカスタム検出のみ</td><td>—</td><td>テナント</td><td class="src">S-41</td></tr>
+<tr><td class="id">AHT-012</td><td>リソース使用量の表示</td><td>—</td><td>Low／Medium／High の 3 段階。状態は完了／失敗／スロットル</td><td>—</td><td>テナント</td><td class="src">S-41</td></tr>
+<tr><td class="id">AHT-013</td><td>カスタム検出の管理権限</td><td>—</td><td>「セキュリティ設定（管理）」、Entra のセキュリティ管理者、またはセキュリティオペレーター（<strong>RBAC がオフの場合のみ。オンなら MDE の「セキュリティ設定の管理」が別途必要</strong>）</td><td>—</td><td>テナント</td><td class="src">S-42</td></tr>
+<tr><td class="id">AHT-014</td><td>Sentinel データ対象時の権限</td><td>—</td><td>Microsoft Sentinel 共同作成者以上</td><td>—</td><td>テナント</td><td class="src">S-42</td></tr>
+<tr><td class="id">AHT-015</td><td>スコープとユーザー権限</td><td>—</td><td><strong>スコープ内のデバイスに対する権限がなければルールを作成・編集できない</strong></td><td>—</td><td>テナント</td><td class="src">S-42</td></tr>
+<tr><td class="id">AHT-016</td><td><strong>1 回の実行あたりのアラート上限</strong></td><td>—</td><td><strong>150 アラート</strong></td><td>件</td><td>ルール</td><td class="src">S-42</td></tr>
+<tr><td class="id">AHT-017</td><td>実行頻度の選択肢</td><td>—</td><td>24 時間ごと／12 時間ごと／3 時間ごと／1 時間ごと／継続的（NRT）／カスタム（Sentinel データのみ）</td><td>—</td><td>ルール</td><td class="src">S-42</td></tr>
+<tr><td class="id">AHT-018</td><td>ルックバック（Defender XDR データ）</td><td>—</td><td>24 時間ごと＝<strong>30 日</strong>、12 時間ごと＝<strong>48 時間</strong>、3 時間ごと＝<strong>12 時間</strong>、1 時間ごと＝<strong>4 時間</strong></td><td>—</td><td>ルール</td><td class="src">S-42</td></tr>
+<tr><td class="id">AHT-019</td><td>カスタム頻度の範囲（Sentinel データのみ）</td><td>—</td><td><strong>5 分〜14 日</strong></td><td>—</td><td>ルール</td><td class="src">S-42</td></tr>
+<tr><td class="id">AHT-020</td><td>Sentinel データのみ対象時のルックバック</td><td>—</td><td>1 時間より高頻度＝<strong>48 時間未満</strong>、1 日より高頻度＝<strong>最大 14 日</strong>、1 日以下＝<strong>最大 30 日</strong></td><td>—</td><td>ルール</td><td class="src">S-42</td></tr>
+<tr><td class="id">AHT-021</td><td>新規ルール保存時の初回実行範囲</td><td>—</td><td>過去 <strong>30 日</strong>分のデータ</td><td>日</td><td>ルール</td><td class="src">S-42</td></tr>
+<tr><td class="id">AHT-022</td><td>継続的（NRT）で実行できるクエリの条件</td><td>—</td><td>参照テーブルが 1 つ、サポートされる KQL 機能のみ、<strong>join／union／externaldata を使用しない</strong>、コメント行を含まない</td><td>—</td><td>ルール</td><td class="src">S-42</td></tr>
+<tr><td class="id">AHT-023</td><td>NRT 対応列の制約</td><td>—</td><td><strong>一般提供済みの列のみが対応する</strong></td><td>—</td><td>ルール</td><td class="src">S-42</td></tr>
+<tr><td class="id">AHT-024</td><td>動的タイトル・説明で参照できる列数</td><td>—</td><td><strong>各フィールドで最大 3 列</strong></td><td>列</td><td>ルール</td><td class="src">S-42</td></tr>
+<tr><td class="id">AHT-025</td><td>カスタム詳細のキー・値の組数</td><td>—</td><td><strong>1 ルールあたり最大 20 組</strong></td><td>組</td><td>ルール</td><td class="src">S-42</td></tr>
+<tr><td class="id">AHT-026</td><td>カスタム詳細の合計サイズ</td><td>—</td><td><strong>1 アラートあたり 4 KB</strong>。超過すると<strong>カスタム詳細の配列全体がアラートから削除される</strong></td><td>KB</td><td>アラート</td><td class="src">S-42</td></tr>
+<tr class="grp"><td colspan="7">IOC｜インジケーター（16 件）</td></tr>
+<tr><td class="id">IOC-001</td><td><strong>テナントあたりのインジケーター上限</strong></td><td>—</td><td><strong>15,000 件。引き上げはサポートされない</strong></td><td>件</td><td>テナント</td><td class="src">S-43</td></tr>
+<tr><td class="id">IOC-002</td><td>ファイルインジケーターのアクション</td><td>—</td><td>Allow／Audit／Warn／Block execution／Block and remediate</td><td>—</td><td>テナント</td><td class="src">S-43</td></tr>
+<tr><td class="id">IOC-003</td><td>IP・URL／ドメインのアクション</td><td>—</td><td>Allow／Audit／Warn／Block execution（<strong>Block and remediate は非サポート</strong>）</td><td>—</td><td>テナント</td><td class="src">S-43／S-44</td></tr>
+<tr><td class="id">IOC-004</td><td>証明書インジケーターのアクション</td><td>—</td><td>Allow／Block and remediate。形式は .CER または .PEM</td><td>—</td><td>テナント</td><td class="src">S-43</td></tr>
+<tr><td class="id">IOC-005</td><td>IPv4／IPv6 の記述</td><td>—</td><td>IPv4 はドット区切り 4 組、IPv6 は<strong>8 セグメントすべて</strong>。<strong>ワイルドカード・レンジ・CIDR は非サポート</strong></td><td>—</td><td>テナント</td><td class="src">S-43／S-44</td></tr>
+<tr><td class="id">IOC-006</td><td>ドメイン指定の一致範囲</td><td>—</td><td>contoso.com は sub.contoso.com や anything.sub.contoso.com にも一致する</td><td>—</td><td>テナント</td><td class="src">S-43</td></tr>
+<tr><td class="id">IOC-007</td><td>URL パス指定の一致範囲</td><td>—</td><td><strong>HTTPS の URL パスは Microsoft Edge でのみ一致。HTTP の URL パスはどのブラウザーでも一致</strong></td><td>—</td><td>テナント</td><td class="src">S-43</td></tr>
+<tr><td class="id">IOC-008</td><td>IoC をサポートする検出エンジン</td><td>—</td><td>MDE のクラウド検出エンジン、AIR エンジン、エンドポイント防止エンジン（Defender AV）</td><td>—</td><td>テナント</td><td class="src">S-43</td></tr>
+<tr><td class="id">IOC-009</td><td>パッシブモードでのインジケーター</td><td>—</td><td><span class="tag na">非サポート</span></td><td>—</td><td>端末</td><td class="src">S-43</td></tr>
+<tr><td class="id">IOC-010</td><td>ファイル・証明書インジケーターと AV 除外</td><td>—</td><td><strong>Defender AV に定義された除外をブロックしない</strong></td><td>—</td><td>端末</td><td class="src">S-43</td></tr>
+<tr><td class="id">IOC-011</td><td>EnableFileHashComputation</td><td>無効</td><td>ファイルスキャン時にハッシュを計算し、信頼済みアプリに属するハッシュへの IoC 強制を可能にする。<strong>グループポリシーで手動有効化。既定は無効</strong></td><td>—</td><td>端末</td><td class="src">S-43</td></tr>
+<tr><td class="id">IOC-012</td><td><strong>CSV インポートのバッチ上限</strong></td><td>—</td><td><strong>1 バッチあたり 500 インジケーター</strong></td><td>件</td><td>テナント</td><td class="src">S-44</td></tr>
+<tr><td class="id">IOC-013</td><td>CSV の必須パラメーター</td><td>—</td><td>indicatorType、indicatorValue、action、title、description</td><td>—</td><td>テナント</td><td class="src">S-44</td></tr>
+<tr><td class="id">IOC-014</td><td>有効期限の書式</td><td>—</td><td>expirationTime＝YYYY-MM-DDTHH:MM:SS.0Z。<strong>期限を過ぎるとインジケーターは削除される</strong></td><td>—</td><td>テナント</td><td class="src">S-44</td></tr>
+<tr><td class="id">IOC-015</td><td>カテゴリ指定の記法</td><td>—</td><td><strong>パスカルケース</strong>で記述し、Defender ポータルで利用可能なカテゴリのみ受け付けられる</td><td>—</td><td>テナント</td><td class="src">S-44</td></tr>
+<tr><td class="id">IOC-016</td><td>アラート生成の挙動</td><td>—</td><td>Block／Warn は<strong>情報レベルの汎用アラートのみ</strong>（カスタムタイトル・重大度は発火しない）。Allow はアラートなし。Audit は指定した重大度で生成</td><td>—</td><td>テナント</td><td class="src">S-43</td></tr>
+<tr class="grp"><td colspan="7">DVM｜脆弱性管理・デバイス検出（22 件）</td></tr>
+<tr><td class="id">DVM-001</td><td>デバイス検出のモード</td><td><strong>標準スキャン</strong></td><td>標準スキャン（能動）／基本スキャン（受動）</td><td>—</td><td>テナント</td><td class="src">S-46</td></tr>
+<tr><td class="id">DVM-002</td><td>標準スキャンの頻度</td><td>—</td><td>デバイスの特性が変化したときにスキャン。<strong>通常は 3 週間に 1 回以下</strong></td><td>週</td><td>デバイス</td><td class="src">S-46</td></tr>
+<tr><td class="id">DVM-003</td><td>標準スキャンのトラフィック量</td><td>—</td><td><strong>1 回の試行あたり最大 50 KB</strong></td><td>KB</td><td>デバイス</td><td class="src">S-46</td></tr>
+<tr><td class="id">DVM-004</td><td>標準スキャンの実行ファイル</td><td>—</td><td>Microsoft 署名の PowerShell スクリプト（C:\ProgramData\Microsoft\Windows Defender Advanced Threat Protection\Downloads\*.ps）</td><td>—</td><td>デバイス</td><td class="src">S-46</td></tr>
+<tr><td class="id">DVM-005</td><td>基本スキャンの実行バイナリ</td><td>—</td><td>SenseNDR.exe（受動収集。<strong>スキャンによるネットワークトラフィックは発生しない</strong>）</td><td>—</td><td>デバイス</td><td class="src">S-46</td></tr>
+<tr><td class="id">DVM-006</td><td>除外できるスキャン</td><td>—</td><td><strong>標準（能動）スキャンのみ。受動検出は除外できない</strong></td><td>—</td><td>テナント</td><td class="src">S-46</td></tr>
+<tr><td class="id">DVM-007</td><td>オンボード済みデバイスの扱い</td><td>—</td><td><strong>能動スキャンの対象にならない</strong>（未管理・不明なデバイスのみ）</td><td>—</td><td>テナント</td><td class="src">S-46</td></tr>
+<tr><td class="id">DVM-008</td><td>デバイス検出の対応 OS</td><td>—</td><td>Windows 10 1809 以降、Windows 11、Windows Server 2019 以降、Azure Stack HCI 23H2 以降</td><td>—</td><td>デバイス</td><td class="src">S-46</td></tr>
+<tr><td class="id">DVM-009</td><td>基本スキャンのみ対応プロトコル</td><td>—</td><td>CDP、DHCPv6、IP ヘッダー、LLDP、MNDP、MSSQL、SSDP、TCP（SYN ヘッダー）、UDP ヘッダー</td><td>—</td><td>テナント</td><td class="src">S-46</td></tr>
+<tr><td class="id">DVM-010</td><td>標準スキャンのみ対応プロトコル</td><td>—</td><td>AFP、FTP、HTTP、HTTPS、ICMP、IphoneSync、IPP、LDAP、NBSS、PJL、RDP、RPC、SIP、SLP、SMB、SMTP、SNMP、SSH、Telnet、UPNP、VNC、WinRM</td><td>—</td><td>テナント</td><td class="src">S-46</td></tr>
+<tr><td class="id">DVM-011</td><td>両モードで対応するプロトコル</td><td>—</td><td>ARP、DHCP、LLMNR、mDNS、NBNS、WSD</td><td>—</td><td>テナント</td><td class="src">S-46</td></tr>
+<tr><td class="id">DVM-012</td><td>企業ネットワークの判定</td><td>—</td><td>大多数のデバイスが<strong>同じネットワーク名・既定ゲートウェイ・DHCP サーバーアドレス</strong>に接続していると報告した場合</td><td>—</td><td>テナント</td><td class="src">S-46</td></tr>
+<tr><td class="id">DVM-013</td><td>企業ネットワーク外のデバイス</td><td>—</td><td><strong>検出されずインベントリにも表示されない</strong>。プライベートネットワークのデバイスも表示・能動スキャンの対象外</td><td>—</td><td>テナント</td><td class="src">S-46</td></tr>
+<tr><td class="id">DVM-014</td><td>認証済みネットワークスキャンのプロトコル</td><td>—</td><td><strong>SNMP（読み取り専用）</strong>。SNMPv2 と SNMPv3 に対応</td><td>—</td><td>テナント</td><td class="src">S-46</td></tr>
+<tr><td class="id">DVM-015</td><td><strong>Windows 認証済みスキャンの非推奨化</strong></td><td>—</td><td><strong>2025-12-18 に非推奨。公式は「no longer supported」と記載</strong></td><td>—</td><td>テナント</td><td class="src">S-46／S-45</td></tr>
+<tr><td class="id">DVM-016</td><td>IoT／OT デバイスの検出</td><td>—</td><td><strong>Defender ポータルでの Defender for IoT のオンボードが必要</strong></td><td>—</td><td>テナント</td><td class="src">S-46</td></tr>
+<tr><td class="id">DVM-017</td><td>IoT デバイスの脆弱性評価</td><td>—</td><td>Enterprise IoT Security ライセンス（M365 E5 経由またはスタンドアロン）が必要</td><td>—</td><td>テナント</td><td class="src">S-46</td></tr>
+<tr><td class="id">DVM-018</td><td>デバイス検出の設定場所</td><td>—</td><td>システム &gt; 設定 &gt; デバイス検出（検出モード、監視対象ネットワーク、除外、認証済みスキャン、Enterprise IoT）</td><td>—</td><td>テナント</td><td class="src">S-46</td></tr>
+<tr><td class="id">DVM-019</td><td>脆弱性管理の UI 配置</td><td>—</td><td>Defender ポータルの<strong>「Exposure management」配下</strong>へ移動</td><td>—</td><td>テナント</td><td class="src">S-45／S-61</td></tr>
+<tr><td class="id">DVM-020</td><td>スタンドアロン版での「脆弱なアプリのブロック」</td><td>—</td><td><strong>Defender AV がアクティブモードで構成されている必要がある</strong></td><td>—</td><td>端末</td><td class="src">S-45</td></tr>
+<tr><td class="id">DVM-021</td><td>Defender for Servers Plan 1／Plan 2 の DVM 機能差</td><td>—</td><td>Plan 1 はコア機能のみ。<strong>プレミアム機能（ベースライン評価、脆弱アプリのブロック、ブラウザー拡張、証明書、ネットワーク共有分析、ハードウェア・ファームウェア）は Plan 2 のみ</strong></td><td>—</td><td>サーバー</td><td class="src">S-45</td></tr>
+<tr><td class="id">DVM-022</td><td>政府クラウドで利用できない DVM 機能</td><td>—</td><td><strong>不正確性の報告（Report inaccuracy）、CVE サポートの要求（Request CVE support）</strong></td><td>—</td><td>テナント</td><td class="src">S-60</td></tr>
+<tr class="grp"><td colspan="7">MGT｜構成管理・RBAC・API・政府クラウド（32 件）</td></tr>
+<tr><td class="id">MGT-001</td><td><strong>テナントあたりのデバイスグループ数</strong></td><td>—</td><td><strong>2,000 グループ</strong></td><td>件</td><td>テナント</td><td class="src">S-47</td></tr>
+<tr><td class="id">MGT-002</td><td>デバイスグループの一致条件</td><td>—</td><td>デバイス名、ドメイン、タグ、OS プラットフォーム。<strong>指定したすべての条件に一致するデバイス</strong>が対象</td><td>—</td><td>テナント</td><td class="src">S-47</td></tr>
+<tr><td class="id">MGT-003</td><td><strong>条件あたりの値の行数</strong></td><td>—</td><td>タグ・デバイス名・ドメインの各プロパティについて<strong>最大 10 行</strong>。同一条件種別の行間は OR</td><td>行</td><td>テナント</td><td class="src">S-47</td></tr>
+<tr><td class="id">MGT-004</td><td>グループのランクと一致</td><td>—</td><td>ランク 1 が最上位。<strong>複数グループに一致するデバイスは最上位ランクのグループにのみ追加される</strong></td><td>—</td><td>テナント</td><td class="src">S-47</td></tr>
+<tr><td class="id">MGT-005</td><td>Ungrouped devices（既定）グループ</td><td>—</td><td><strong>ランク変更と削除はできない</strong>。修復レベルとアクセス可能な Entra グループは変更できる</td><td>—</td><td>テナント</td><td class="src">S-47</td></tr>
+<tr><td class="id">MGT-006</td><td>デバイスグループの既定アクセス</td><td>—</td><td><strong>Entra グループを割り当てない限り、ポータルにアクセスできるすべてのユーザーから参照できる</strong></td><td>—</td><td>テナント</td><td class="src">S-47</td></tr>
+<tr><td class="id">MGT-007</td><td>プレビュー表示件数</td><td>—</td><td><strong>最大 10 台</strong></td><td>台</td><td>テナント</td><td class="src">S-47</td></tr>
+<tr><td class="id">MGT-008</td><td>グループ設定の反映時間</td><td>—</td><td>数分。<strong>環境によっては数時間</strong>（フィルター選択肢への反映など）</td><td>—</td><td>テナント</td><td class="src">S-47</td></tr>
+<tr><td class="id">MGT-009</td><td>グループ削除時の副作用</td><td>—</td><td>メール通知ルールから削除される。<strong>そのグループが唯一の対象だった場合は通知ルール自体が削除される</strong></td><td>—</td><td>テナント</td><td class="src">S-47</td></tr>
+<tr><td class="id">MGT-010</td><td>デバイスタグのレジストリパス</td><td>—</td><td>HKLM\SOFTWARE\Policies\Microsoft\Windows Advanced Threat Protection\DeviceTagging\ の REG_SZ 値 Group</td><td>—</td><td>端末</td><td class="src">S-48</td></tr>
+<tr><td class="id">MGT-011</td><td><strong>レジストリタグの最大長</strong></td><td>—</td><td><strong>200 文字</strong></td><td>文字</td><td>端末</td><td class="src">S-48</td></tr>
+<tr><td class="id">MGT-012</td><td>レジストリタグの同期頻度</td><td>—</td><td><strong>1 日 1 回</strong>。即時反映にはデバイスの再起動が必要</td><td>—</td><td>端末</td><td class="src">S-48</td></tr>
+<tr><td class="id">MGT-013</td><td>タグ削除の方法</td><td>—</td><td><strong>Group キー自体を削除するのではなく、値のデータをクリアする</strong></td><td>—</td><td>端末</td><td class="src">S-48</td></tr>
+<tr><td class="id">MGT-014</td><td>動的タグの更新頻度</td><td>—</td><td><strong>約 1 時間ごと</strong></td><td>時間</td><td>テナント</td><td class="src">S-48</td></tr>
+<tr><td class="id">MGT-015</td><td>Intune カスタムプロファイルの OMA-URI</td><td>—</td><td>./Device/Vendor/MSFT/WindowsAdvancedThreatProtection/DeviceTagging/Group（データ型 String）</td><td>—</td><td>端末</td><td class="src">S-48</td></tr>
+<tr><td class="id">MGT-016</td><td>タグ名の制約</td><td>—</td><td><strong>かっこやカンマを含むタグ名ではフィルターが機能しない場合がある</strong>。既存タグ一覧にはポータルで作成したタグのみ表示される</td><td>—</td><td>テナント</td><td class="src">S-48</td></tr>
+<tr><td class="id">MGT-017</td><td>URBAC への移行</td><td>—</td><td><strong>2025-02-16 以降、新規の MDE 顧客は URBAC のみ利用可能</strong>。既存顧客は現行ロールを維持</td><td>—</td><td>テナント</td><td class="src">S-49</td></tr>
+<tr><td class="id">MGT-018</td><td>RBAC の権限オプション</td><td>—</td><td>データの表示／アクティブな修復アクション／セキュリティベースライン／アラートの調査／ポータルシステム設定の管理／セキュリティセンターのセキュリティ設定の管理／ライブ応答（基本・高度）</td><td>—</td><td>テナント</td><td class="src">S-49</td></tr>
+<tr><td class="id">MGT-019</td><td>「ポータルシステム設定の管理」の制約</td><td>—</td><td><strong>MDE 管理者（既定）ロールでのみ利用できる</strong></td><td>—</td><td>テナント</td><td class="src">S-49</td></tr>
+<tr><td class="id">MGT-020</td><td>「アラートの調査」で可能なダウンロード</td><td>—</td><td><strong>ポータブル実行可能（PE）ファイルのみ</strong></td><td>—</td><td>テナント</td><td class="src">S-49</td></tr>
+<tr><td class="id">MGT-021</td><td>ロールの割り当て先</td><td>—</td><td>Entra のセキュリティグループ。<strong>ロール作成後にデバイスグループを作成し、ロールへ割り当ててアクセスを付与する</strong></td><td>—</td><td>テナント</td><td class="src">S-49</td></tr>
+<tr><td class="id">MGT-022</td><td>セキュリティ設定管理の非サポート OS</td><td>—</td><td><span class="tag na">非サポート</span> <strong>Windows Server Core 2016 以前、32 ビット版 Windows</strong></td><td>—</td><td>デバイス</td><td class="src">S-51</td></tr>
+<tr><td class="id">MGT-023</td><td>セキュリティ設定管理の最小エージェント（Linux／macOS）</td><td>—</td><td>Linux 101.23052.0009 以降／macOS 101.23052.0004 以降</td><td>—</td><td>端末</td><td class="src">S-51</td></tr>
+<tr><td class="id">MGT-024</td><td>合成デバイス ID の扱い</td><td>—</td><td>完全登録されていないデバイスに作成される。<strong>Entra ID のクォータに対して完全登録と同様にカウントされる</strong></td><td>—</td><td>テナント</td><td class="src">S-51</td></tr>
+<tr><td class="id">MGT-025</td><td>セキュリティ設定管理の登録所要時間</td><td>—</td><td>多くは数分。<strong>場合により最大 24 時間</strong></td><td>時間</td><td>デバイス</td><td class="src">S-51</td></tr>
+<tr><td class="id">MGT-026</td><td>適用スコープのタグ</td><td>—</td><td>MDE-Management。<strong>2025-07-03 以降、動的資産ルールで定義可能（プレビュー）</strong></td><td>—</td><td>テナント</td><td class="src">S-51</td></tr>
+<tr><td class="id">MGT-027</td><td>廃止されたシステムラベル</td><td>—</td><td><strong>MDEManaged／MDEJoined は 2023-09-25 以降サポートされず、新規登録デバイスには付与されない</strong></td><td>—</td><td>テナント</td><td class="src">S-51</td></tr>
+<tr><td class="id">MGT-028</td><td>セキュリティ設定管理でサポートされないプロファイル</td><td>—</td><td><strong>Device Control（Intune 管理デバイスのみ）、「Windows 10 and later」プラットフォームのプロファイル</strong></td><td>—</td><td>テナント</td><td class="src">S-51</td></tr>
+<tr><td class="id">MGT-029</td><td>API のエンドポイント（商用）</td><td>—</td><td>https://api.security.microsoft.com/api/...（OAuth 2.0 認証）</td><td>—</td><td>テナント</td><td class="src">S-52／S-53</td></tr>
+<tr><td class="id">MGT-030</td><td><strong>API のレート制限（List machines）</strong></td><td>—</td><td><strong>100 コール／分、1,500 コール／時</strong>。最大ページサイズ 10,000（$top の最大も 10,000）</td><td>回</td><td>テナント</td><td class="src">S-53</td></tr>
+<tr><td class="id">MGT-031</td><td>API のポータル／エンドポイント（政府クラウド）</td><td>—</td><td>GCC：security.microsoft.com／api-gcc.securitycenter.microsoft.us、GCC High：security.microsoft.us／api-gov.securitycenter.microsoft.us、DoD：security.apps.mil／api-gov.securitycenter.microsoft.us</td><td>—</td><td>テナント</td><td class="src">S-60</td></tr>
+<tr><td class="id">MGT-032</td><td>政府クラウドで利用できない機能</td><td>—</td><td><strong>Microsoft Threat Experts、Defender for IoT エンタープライズ IoT セキュリティ</strong>（GCC／GCC High／DoD のいずれも）</td><td>—</td><td>テナント</td><td class="src">S-60</td></tr>
+<tr class="grp"><td colspan="7">XPF｜macOS／Linux／モバイル固有設定（34 件）</td></tr>
+<tr><td class="id">XPF-001</td><td>macOS：構成プロファイルのドメイン</td><td>—</td><td>com.microsoft.wdav（<strong>誤ると設定が認識されない</strong>）</td><td>—</td><td>端末</td><td class="src">S-58</td></tr>
+<tr><td class="id">XPF-002</td><td>macOS：AV の適用レベル</td><td><strong>real_time</strong></td><td>real_time（既定）／on_demand／passive。バージョン 101.10.72 以降</td><td>—</td><td>端末</td><td class="src">S-58</td></tr>
+<tr><td class="id">XPF-003</td><td>macOS：動作監視</td><td>enabled</td><td>disabled／enabled（既定）。<strong>リアルタイム保護が有効な場合のみ適用</strong>。バージョン 101.24042.0002 以降</td><td>—</td><td>端末</td><td class="src">S-58</td></tr>
+<tr><td class="id">XPF-004</td><td>macOS：ファイルハッシュ計算</td><td>false</td><td>false（既定）／true。スクリプトと Mach-O のみ対象。<strong>性能に影響しうる</strong></td><td>—</td><td>端末</td><td class="src">S-58</td></tr>
+<tr><td class="id">XPF-005</td><td>macOS：定義更新後のスキャン</td><td>true</td><td>true（既定）／false</td><td>—</td><td>端末</td><td class="src">S-58</td></tr>
+<tr><td class="id">XPF-006</td><td>macOS：アーカイブのスキャン（オンデマンド）</td><td>true</td><td>true（既定）／false</td><td>—</td><td>端末</td><td class="src">S-58</td></tr>
+<tr><td class="id">XPF-007</td><td>macOS：オンデマンドスキャンの並列度</td><td><strong>2</strong></td><td>1〜64</td><td>スレッド</td><td>端末</td><td class="src">S-58</td></tr>
+<tr><td class="id">XPF-008</td><td>macOS：除外のマージポリシー</td><td>merge</td><td>merge（既定）／admin_only（<strong>ローカルユーザーの除外定義を禁止できる</strong>）</td><td>—</td><td>端末</td><td class="src">S-58</td></tr>
+<tr><td class="id">XPF-009</td><td>macOS：除外の種類</td><td>—</td><td>excludedPath／excludedFileExtension／excludedFileName。<strong>パスはシンボリックリンクではなくハードリンクである必要がある</strong></td><td>—</td><td>端末</td><td class="src">S-58</td></tr>
+<tr><td class="id">XPF-010</td><td>macOS：ワイルドカードの挙動</td><td>—</td><td>* は任意の文字数に一致するが<strong>パス内では 1 フォルダーのみ置換</strong>（/var/*/*.log は /var/log/system.log に一致するが /var/log/nested/system.log には一致しない）。? は単一文字</td><td>—</td><td>端末</td><td class="src">S-58</td></tr>
+<tr><td class="id">XPF-011</td><td>macOS：脅威種別設定</td><td>audit</td><td>キー＝potentially_unwanted_application／archive_bomb、値＝audit（既定）／block／off</td><td>—</td><td>端末</td><td class="src">S-58</td></tr>
+<tr><td class="id">XPF-012</td><td>macOS：推奨構成の脅威種別</td><td>—</td><td><strong>PUA を block、アーカイブボムを audit</strong></td><td>—</td><td>端末</td><td class="src">S-58</td></tr>
+<tr><td class="id">XPF-013</td><td>macOS：禁止できるユーザー操作</td><td>—</td><td>disallowedThreatActions＝allow（脅威の許可）／restore（検疫からの復元）</td><td>—</td><td>端末</td><td class="src">S-58</td></tr>
+<tr><td class="id">XPF-014</td><td>macOS：スキャン履歴の保持日数</td><td><strong>90</strong></td><td>1〜180 日。バージョン 101.07.23 以降</td><td>日</td><td>端末</td><td class="src">S-58</td></tr>
+<tr><td class="id">XPF-015</td><td>macOS：スキャン履歴の最大件数</td><td><strong>10,000</strong></td><td>5,000〜15,000 件</td><td>件</td><td>端末</td><td class="src">S-58</td></tr>
+<tr><td class="id">XPF-016</td><td>macOS：クラウド提供保護</td><td>true</td><td>true（既定）／false</td><td>—</td><td>端末</td><td class="src">S-58</td></tr>
+<tr><td class="id">XPF-017</td><td>macOS：診断収集レベル</td><td>optional</td><td>optional（既定）／required</td><td>—</td><td>端末</td><td class="src">S-58</td></tr>
+<tr><td class="id">XPF-018</td><td>macOS：クラウドブロックレベル</td><td>normal</td><td>normal（既定）／moderate／high／high_plus／zero_tolerance。バージョン 101.56.62 以降</td><td>—</td><td>端末</td><td class="src">S-58</td></tr>
+<tr><td class="id">XPF-019</td><td>macOS：自動サンプル送信</td><td>safe</td><td>none／safe（既定）／all</td><td>—</td><td>端末</td><td class="src">S-58</td></tr>
+<tr><td class="id">XPF-020</td><td>macOS：定義更新が古いとみなす日数</td><td><strong>7</strong></td><td>1〜30 日</td><td>日</td><td>端末</td><td class="src">S-58</td></tr>
+<tr><td class="id">XPF-021</td><td>macOS：定義更新のチェック間隔</td><td><strong>28,800（8 時間）</strong></td><td>60〜86,400 秒。<strong>短すぎる値は不要な更新チェックを招く</strong></td><td>秒</td><td>端末</td><td class="src">S-58</td></tr>
+<tr><td class="id">XPF-022</td><td>macOS：プロキシ設定</td><td>—</td><td>proxy キー（http://server:port または https://server:port）。未設定ならシステム全体のプロキシを使用。<code>mdatp connectivity test</code> で検証</td><td>—</td><td>端末</td><td class="src">S-58</td></tr>
+<tr><td class="id">XPF-023</td><td>macOS：タグの制約</td><td>—</td><td>タグ種別は GROUP のみ。<strong>1 種別につき 1 値、同一プロファイル内での重複は不可</strong></td><td>—</td><td>端末</td><td class="src">S-58</td></tr>
+<tr><td class="id">XPF-024</td><td>macOS：改ざん防止の適用レベル</td><td>—</td><td>disabled／audit／block</td><td>—</td><td>端末</td><td class="src">S-58</td></tr>
+<tr><td class="id">XPF-025</td><td>macOS：改ざん防止の除外指定</td><td>—</td><td>path／teamId／signingId のいずれか（または組み合わせ）が必須。args で絞り込み可。<strong>path にワイルドカードは使用できず、args は大文字小文字を区別して完全一致</strong></td><td>—</td><td>端末</td><td class="src">S-58／S-30</td></tr>
+<tr><td class="id">XPF-026</td><td>macOS：プロファイルの検証コマンド</td><td>—</td><td>plutil -lint com.microsoft.wdav.plist（正常なら OK・終了コード 0）</td><td>—</td><td>端末</td><td class="src">S-58</td></tr>
+<tr><td class="id">XPF-027</td><td>Linux：AV の適用レベル</td><td><strong>passive</strong></td><td>real_time／audit（プレビュー）／on_demand／passive（<strong>既定</strong>）</td><td>—</td><td>サーバー</td><td class="src">S-56</td></tr>
+<tr><td class="id">XPF-028</td><td>Linux：オンデマンドスキャンの並列度</td><td><strong>2</strong></td><td>1〜64</td><td>スレッド</td><td>サーバー</td><td class="src">S-56</td></tr>
+<tr><td class="id">XPF-029</td><td>Linux：スキャン履歴の保持／最大件数</td><td>90 日／10,000 件</td><td>保持 1〜180 日、履歴 5,000〜15,000 件</td><td>日／件</td><td>サーバー</td><td class="src">S-56</td></tr>
+<tr><td class="id">XPF-030</td><td>Linux：クラウドブロックレベル／診断レベル</td><td>normal／required</td><td>ブロックレベル：normal（既定）／moderate／high／high_plus／zero_tolerance。診断レベル：optional／required（既定）</td><td>—</td><td>サーバー</td><td class="src">S-56</td></tr>
+<tr><td class="id">XPF-031</td><td>Linux：スケジュールスキャン（プレビュー）</td><td>disabled</td><td>曜日 0（無効、既定）／1〜7／8（毎日）、スキャン種別 quick（既定）／full、時刻 0〜1440（週次既定 120＝午前 2 時）、開始時刻のランダム化 0〜23</td><td>—</td><td>サーバー</td><td class="src">S-56</td></tr>
+<tr><td class="id">XPF-032</td><td>Linux：ネットワーク保護の適用レベル</td><td><strong>disabled</strong></td><td>disabled（既定）／audit／block</td><td>—</td><td>サーバー</td><td class="src">S-56</td></tr>
+<tr><td class="id">XPF-033</td><td>Linux：eBPF センサー</td><td><span class="tag ok">既定で有効</span></td><td>エージェント 101.23082.0006 以降で全顧客に既定有効。アプリケーション間の競合可能性を低減する</td><td>—</td><td>サーバー</td><td class="src">S-56</td></tr>
+<tr><td class="id">XPF-034</td><td>モバイル：非サポートのインジケーター種別</td><td>—</td><td><span class="tag na">非サポート</span> <strong>ファイルと IP のインジケーター</strong>（URL／ドメインのみ対応）</td><td>—</td><td>端末</td><td class="src">S-59</td></tr>
+</tbody>
+</table>
+</div>
+
+<footer>
+<p>第II編 パラメータシート（MDE-PARAM-2026-01 v1.0）／作成日 2026-09-19。<br>
+すべての値は Microsoft 公式ドキュメント（Microsoft Learn／参照日 2026-09-19）に記載があるものだけを採用している。公式の記載を確認できなかった項目は第I編 第26章 26.5 に「未確認事項」として列挙した。数値・仕様は変更される可能性があるため、適用前に別冊 出典一覧表の URL で最新の記載を確認すること。</p>
+</footer>
+
+<script>
+(function () {
+  var q = document.getElementById('q');
+  var grp = document.getElementById('grp');
+  var count = document.getElementById('count');
+  var rows = Array.prototype.slice.call(document.querySelectorAll('#ps tbody tr'));
+  var dataRows = rows.filter(function (r) { return !r.classList.contains('grp'); });
+  var total = document.getElementById('total');
+  if (total) { total.textContent = dataRows.length; }
+
+  function apply() {
+    var kw = (q.value || '').trim().toLowerCase();
+    var g = grp.value;
+    var shown = 0;
+    var groupHasVisible = {};
+    dataRows.forEach(function (r) {
+      var id = r.cells[0].textContent.trim();
+      var prefix = id.split('-')[0];
+      var text = r.textContent.toLowerCase();
+      var ok = (!g || prefix === g) && (!kw || text.indexOf(kw) !== -1);
+      r.style.display = ok ? '' : 'none';
+      if (ok) { shown++; groupHasVisible[prefix] = true; }
+    });
+    rows.filter(function (r) { return r.classList.contains('grp'); }).forEach(function (r) {
+      var label = r.textContent.trim().split('｜')[0];
+      r.style.display = groupHasVisible[label] ? '' : 'none';
+    });
+    count.textContent = shown + ' / ' + dataRows.length + ' 件を表示';
+  }
+  q.addEventListener('input', apply);
+  grp.addEventListener('change', apply);
+  apply();
+})();
+</script>
+
+</div>
+</body>
+</html>

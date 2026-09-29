@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Microsoft Defender for Endpoint 技術仕様書・パラメータシート 一式</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="doc">
+
+<nav class="nav">
+  <a href="index.html" class="current">表紙・構成</a>
+  <a href="01_technical_spec.html">第I編 技術仕様書</a>
+  <a href="02_parameter_sheet.html">第II編 パラメータシート</a>
+  <a href="03_source_list.html">別冊 出典一覧表</a>
+</nav>
+
+<div class="docmeta">
+  <p class="kicker">DOCUMENT SET / MICROSOFT DEFENDER FOR ENDPOINT</p>
+  <h1>Microsoft Defender for Endpoint<br>技術仕様書・パラメータシート 一式</h1>
+  <table>
+    <tr><th>文書体系</th><td>第I編 技術仕様書（MDE-SPEC-2026-01）／第II編 パラメータシート（MDE-PARAM-2026-01）／別冊 出典一覧表（MDE-SRC-2026-01）</td></tr>
+    <tr><th>版・作成日</th><td>v1.0／2026-09-19</td></tr>
+    <tr><th>調査対象</th><td>Microsoft Defender for Endpoint Plan 1／Plan 2 の全体。ライセンス体系、対応 OS（Windows／Windows Server／macOS／Linux／iOS／Android）、データ保持・保存場所、接続方式（標準／合理化）、オンボーディングとオフボーディング、次世代保護と Defender Antivirus の動作モード、クラウド保護、除外、攻撃面の減少（ASR）ルール、ネットワーク保護・Web 保護、デバイスコントロール、制御されたフォルダーアクセス、改ざん防止、EDR とテレメトリ制御、自動調査と修復、応答アクションとライブ応答、高度な捜索とカスタム検出、インジケーター、脆弱性管理とデバイス検出、構成管理・RBAC・API、政府クラウド</td></tr>
+    <tr><th>出典</th><td>Microsoft 公式ドキュメント 61 件（すべて Microsoft Learn／参照日 2026-09-19）</td></tr>
+  </table>
+</div>
+
+<h2>文書構成</h2>
+<div class="cards">
+  <div class="card">
+    <h3>第I編　技術仕様書</h3>
+    <p>全 26 章。製品概要とライセンス差分から、対応 OS、データ保持、接続方式、オンボーディング、Defender Antivirus の 3 モードと機能マトリクス、クラウド保護、除外、ASR ルール 18 種、Web 保護の優先順位、デバイスコントロール、改ざん防止、EDR、AIR、応答アクション、高度な捜索、IoC、脆弱性管理、RBAC・API、ライフサイクルまでを叙述形式で整理。制約事項と未確認事項も明記。</p>
+    <a href="01_technical_spec.html">→ 01_technical_spec.html を開く</a>
+  </div>
+  <div class="card">
+    <h3>第II編　パラメータシート</h3>
+    <p>21 区分・607 パラメータ。「ID／パラメータ／既定値／設定可能範囲・上限／単位／適用スコープ／出典」の 7 列で一覧化。キーワード検索と区分フィルタを内蔵。</p>
+    <a href="02_parameter_sheet.html">→ 02_parameter_sheet.html を開く</a>
+  </div>
+  <div class="card">
+    <h3>別冊　出典一覧表</h3>
+    <p>全 61 出典の書誌情報（原題／文書更新日／URL／主な参照箇所）。採用方針、取得方法、部分取得した 2 件の明示、更新時の確認手順、扱わなかった 12 領域を収録。</p>
+    <a href="03_source_list.html">→ 03_source_list.html を開く</a>
+  </div>
+</div>
+
+<h2>設計・運用でとくに注意すべき 12 点</h2>
+<div class="warn">
+<ol style="margin-bottom:0">
+  <li><strong>データ保存場所（EU／UK／US）は初回セットアップ後に変更できない。</strong>変更にはサポート経由のテナントリセットが必要（<code>DAT-001</code>）。</li>
+  <li><strong>ASR ルール・ネットワーク保護・制御されたフォルダーアクセス・PUA 保護・クラウド保護は、Defender Antivirus がアクティブモードでなければ動作しない。</strong>非 Microsoft 製ウイルス対策を主とする設計では、これらの機能を期待できない（<code>NGP-010</code>〜<code>NGP-014</code>）。</li>
+  <li><strong>インジケーター（IoC）はテナントあたり 15,000 件が上限で、引き上げはサポートされない。</strong>さらに<strong>パッシブモードでは IoC 自体がサポートされない</strong>（<code>IOC-001</code>／<code>IOC-009</code>）。</li>
+  <li><strong>プロセス除外は、ネットワーク保護と ASR ルールの検査・強制も止める。</strong>性能対策の除外が、意図せず防御機能を無効化しうる（<code>EXC-005</code>）。</li>
+  <li><strong>オフボーディングパッケージは 7 日で失効し、デバイス分離は 7 日で自動解除される。</strong>いずれも運用手順に組み込む必要がある（<code>ONB-003</code>／<code>RSP-014</code>）。</li>
+  <li><strong>SSL 検査・傍受プロキシ・認証プロキシはすべて非サポート。</strong>サービス接続は証明書ピン留めと TLS を使い、デバイス起点で行われる（<code>NET-006</code>／<code>NET-007</code>）。</li>
+  <li><strong>サーバーでパッシブモードにするには、オンボード前に <code>ForceDefenderPassiveMode</code> を設定しなければならない。</strong>プラットフォーム 4.18.2208.0 以降は、いったんアクティブになると改ざん防止により戻せない（<code>SRV-011</code>／<code>SRV-012</code>）。</li>
+  <li><strong>Linux では他の Fanotify ベースのセキュリティ製品との併用が非サポート</strong>（RHEL／Fedora の FAPolicyD を除く）。システムハングを含む予測不能な動作を招きうる（第I編 4.5）。</li>
+  <li><strong>ASR ルールと制御されたフォルダーアクセスは Windows 専用</strong>で、MDE にオンボードした macOS／Linux では利用できない（<code>ASR-005</code>／<code>DCA-014</code>）。</li>
+  <li><strong>デバイスコントロールはサーバーで非サポート</strong>。4.18.2205 以降は既定の適用範囲がプリンターへ拡大しており、Deny 既定はプリンターもブロックする（<code>DCA-002</code>／<code>DCA-009</code>）。</li>
+  <li><strong>制限付きモード（選択的応答アクション）でオンボードしたデバイスは、設定を後から変更できない。</strong>オフボードと再オンボードが必要（デバイス ID と履歴は保持される）（<code>RSP-036</code>）。</li>
+  <li><strong>カスタム検出ルールは 1 回の実行につき 150 アラートまで。</strong>高度な捜索のクォータ（100,000 行／64 MB／10 分／15 分ごとの CPU 配分）も設計時に考慮する（<code>AHT-016</code>／<code>AHT-002</code>〜<code>AHT-005</code>）。</li>
+</ol>
+</div>
+
+<h2>時間軸で管理すべき確定事項</h2>
+<table class="tbl">
+<thead><tr><th style="width:150px">時期</th><th>事項</th></tr></thead>
+<tbody>
+<tr><td>2024-12-31</td><td>Android の Device Administrator 管理のサポート終了（GMS 搭載デバイス）</td></tr>
+<tr><td>2025-02-16</td><td><strong>新規の MDE 顧客は統合 RBAC（URBAC）のみ利用可能</strong>。既存顧客は現行ロールを維持</td></tr>
+<tr><td>2025-10-14</td><td>Windows 10 のサポート終了（Intune 上は「許可されたバージョン」として登録可能だが機能は保証されない）</td></tr>
+<tr><td>2025-12-18</td><td><strong>Windows 認証済みスキャンの非推奨化</strong></td></tr>
+<tr><td>2026-06</td><td>Secure Boot 2023 証明書の有効期限（Secure Score の推奨事項として可視化）</td></tr>
+<tr><td><strong>2026-09-01</strong></td><td><strong>自動調査と応答（AIR）が、独立した調査エクスペリエンスおよび手動トリガーとして提供されなくなる</strong></td></tr>
+<tr><td>2026-10-31</td><td><strong>Amazon Linux 2（ARM64）のサポート終了</strong>（最終サポートバージョン 101.25122.0004）</td></tr>
+<tr><td>日付未定</td><td>改ざん防止が管理エクスペリエンス上「制御された構成」へ<strong>改称済み</strong>（保護の自動有効化は伴わない）</td></tr>
+<tr><td>日付未定</td><td>プラットフォーム 4.18.26060 で、警告モード ASR ルールの「ブロック解除」に<strong>管理者の承認が必要</strong>になった</td></tr>
+</tbody>
+</table>
+<p>詳細と出典は第I編 第26章に収録している。</p>
+
+<h2>パラメータ区分一覧</h2>
+<table class="tbl">
+<thead><tr><th style="width:70px">区分</th><th style="width:280px">対象</th><th style="width:60px">件数</th><th>主な収録内容</th></tr></thead>
+<tbody>
+<tr><td class="id">LIC</td><td>ライセンス・プラン</td><td class="num">26</td><td>Plan 1／Plan 2 の機能差、サーバープラン、DVM アドオン、1 ユーザー 5 台、Defender for Servers P2 の 500 MB／日 特典</td></tr>
+<tr><td class="id">OSS</td><td>対応 OS・ハードウェア要件</td><td class="num">40</td><td>Windows／Server／macOS 直近 3 版／Linux 全ディストリビューション／モバイルの登録シナリオ、IPv4 必須</td></tr>
+<tr><td class="id">DAT</td><td>データ保存場所・保持期間</td><td class="num">22</td><td>180 日／30 日／6 か月、DVM インベントリの 7 日・31 日、地理 7 か所、UAE の BCDR 制約</td></tr>
+<tr><td class="id">NET</td><td>ネットワーク・プロキシ</td><td class="num">32</td><td>合理化ドメイン、必須 KB とバージョン、サービスタグ 2 種、補助 URL 群</td></tr>
+<tr><td class="id">ONB</td><td>オンボーディング・プロキシ</td><td class="num">30</td><td>ローカルスクリプト 10 台、オフボード 7 日失効、DDT のキー・有効期限・終了コード、レジストリ設定</td></tr>
+<tr><td class="id">SRV</td><td>Windows Server・ダウンレベル</td><td class="num">20</td><td>統合ソリューションの構成、必須 SSU／LCU、ForceDefenderPassiveMode、OS アップグレードの制約</td></tr>
+<tr><td class="id">NGP</td><td>次世代保護・AV モード</td><td class="num">26</td><td>3 状態の決定マトリクス、パッシブモードの機能可否 12 項目、EDR ブロックモードの要件</td></tr>
+<tr><td class="id">CLP</td><td>クラウド保護・スキャン</td><td class="num">26</td><td>ブロックレベル 5 段階、10 秒＋最大 50 秒、ScanAvgCPULoadFactor 50、各スキャン設定の既定値</td></tr>
+<tr><td class="id">EXC</td><td>除外</td><td class="num">26</td><td>ワイルドカード 6 個、環境変数の解決先、コンテキスト除外の AND／OR、隠蔽設定</td></tr>
+<tr><td class="id">ASR</td><td>攻撃面の減少ルール</td><td class="num">42</td><td>18 ルールの GUID と依存関係、5 モードのコード、警告 24 時間と管理者承認、除外の効き方</td></tr>
+<tr><td class="id">NPW</td><td>ネットワーク保護・Web 保護</td><td class="num">40</td><td>ブラウザー別の適用条件、QUIC／ECH の無効化、優先順位、WCF 5 カテゴリと 2 時間遅延</td></tr>
+<tr><td class="id">DCA</td><td>デバイスコントロール・CFA</td><td class="num">24</td><td>バージョン別の機能追加、リムーバブルメディアの定義、CFA 5 モードと既定保護フォルダー</td></tr>
+<tr><td class="id">TMP</td><td>改ざん防止・トラブルシューティング</td><td class="num">22</td><td>固定される 11 設定、プラットフォーム別モード、4 時間／8 時間／24 時間、管理方法別の要件</td></tr>
+<tr><td class="id">EDR</td><td>EDR・テレメトリ</td><td class="num">24</td><td>集約レポート 1 時間・7 日、カスタムデータ収集 75,000 イベント、高度な機能の既定値</td></tr>
+<tr><td class="id">AIR</td><td>自動調査・自動化レベル</td><td class="num">14</td><td>2026-09-01 の提供形態変更、5 つの自動化レベル、保留 7 日、10 台の承認閾値</td></tr>
+<tr><td class="id">RSP</td><td>応答アクション・ライブ応答</td><td class="num">63</td><td>分離 7 日自動解除・3 日再試行、封じ込め 100 台・5 分、選択的応答、ライブ応答 50／5／30 分／3 GB</td></tr>
+<tr><td class="id">AHT</td><td>高度な捜索・カスタム検出</td><td class="num">26</td><td>30 日／100,000 行／10 分／64 MB／15 分サイクル、150 アラート、頻度別ルックバック</td></tr>
+<tr><td class="id">IOC</td><td>インジケーター</td><td class="num">16</td><td>15,000 件上限、種別別アクション、CIDR 非対応、CSV 500 件／バッチ</td></tr>
+<tr><td class="id">DVM</td><td>脆弱性管理・デバイス検出</td><td class="num">22</td><td>標準／基本スキャン、3 週間・50 KB、プロトコル対応表、認証済みスキャンの非推奨化</td></tr>
+<tr><td class="id">MGT</td><td>構成管理・RBAC・API</td><td class="num">32</td><td>デバイスグループ 2,000・10 行、タグ 200 文字・1 日 1 回、URBAC、API 100/分・1,500/時</td></tr>
+<tr><td class="id">XPF</td><td>macOS／Linux／モバイル固有</td><td class="num">34</td><td>適用レベルの既定値（macOS＝real_time、Linux＝passive）、スキャン履歴 90 日／10,000 件、更新間隔 8 時間</td></tr>
+</tbody>
+</table>
+
+<h2>本文書一式の使い方</h2>
+<ol>
+  <li><strong>方式選定フェーズ</strong>：第I編 第3章（ライセンス差分）と第11章（Defender Antivirus のモード）で、自組織のウイルス対策構成から利用できる機能の範囲を確定する。</li>
+  <li><strong>設計フェーズ</strong>：第I編の該当章で構造と依存関係を把握し、第II編で設計値を確定する。第II編の区分フィルタで対象領域だけを抽出できる。</li>
+  <li><strong>レビューフェーズ</strong>：第II編のパラメータ ID を設計書の根拠欄に記載し、別冊の URL で一次情報まで遡れる状態にする。</li>
+  <li><strong>展開フェーズ</strong>：第I編 第7章・第8章（接続要件）と第9章（オンボーディング）を、ネットワーク部門への依頼事項と手順の下敷きにする。</li>
+  <li><strong>運用フェーズ</strong>：別冊 第4章の手順で四半期ごとに出典の更新日を確認し、差分があれば第II編を改訂する。</li>
+</ol>
+
+<h2>ファイル構成</h2>
+<table class="tbl">
+<thead><tr><th style="width:280px">ファイル</th><th>内容</th></tr></thead>
+<tbody>
+<tr><td><code>index.html</code></td><td>本ページ（表紙・文書構成・注意点・時間軸・区分一覧・使い方）</td></tr>
+<tr><td><code>01_technical_spec.html</code></td><td>第I編 技術仕様書（全 26 章）</td></tr>
+<tr><td><code>02_parameter_sheet.html</code></td><td>第II編 パラメータシート（21 区分・607 行、フィルタ機能付き）</td></tr>
+<tr><td><code>03_source_list.html</code></td><td>別冊 出典一覧表（61 件）</td></tr>
+<tr><td><code>assets/style.css</code></td><td>共通スタイル（印刷レイアウト対応）</td></tr>
+<tr><td><code>MDE-SPEC-2026-01_技術仕様書.docx</code></td><td><strong>Word 版の第I編</strong>（表紙・改訂履歴・目次・全 26 章・付録A 出典一覧。A4 縦 103 ページ）</td></tr>
+<tr><td><code>MDE-PARAM-2026-01_パラメータシート.xlsx</code></td><td><strong>Excel 版の第II編</strong>（表紙／区分一覧／パラメータ一覧 607 行／出典一覧の 4 シート。設計値・採否・備考の記入欄つき）</td></tr>
+<tr><td><code>build/</code></td><td>Word・Excel の生成スクリプトと中間データ（HTML を正とし再生成できる）</td></tr>
+</tbody>
+</table>
+<p>各ファイルはブラウザーの印刷機能で PDF 化できるよう、印刷用スタイル（ヘッダー固定の解除、行分割の抑制）を適用している。</p>
+
+<footer>
+<p>Microsoft Defender for Endpoint 技術仕様書・パラメータシート一式 v1.0／作成日 2026-09-19。<br>
+記載内容はすべて Microsoft 公式ドキュメント（Microsoft Learn／参照日 2026-09-19）に基づく。数値・仕様は変更される可能性があるため、適用前に別冊の URL で最新の記載を確認すること。公式の記載を確認できなかった値は <span class="tag dt">未確認</span> として明示している。</p>
+</footer>
+
+</div>
+</body>
+</html>
