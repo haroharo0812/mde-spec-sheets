@@ -93,7 +93,7 @@
 <tr><td class="id">LIC-019</td><td>セキュリティ設定管理に必要な MDE ライセンス</td><td>—</td><td>Defender for Servers 経由でのみ MDE を利用している場合、<strong>有効な MDE ユーザーサブスクリプションライセンスが最低 1 つ必要</strong></td><td>件</td><td>テナント</td><td class="src">S-18</td></tr>
 <tr><td class="id">LIC-020</td><td>Intune のライセンス</td><td>—</td><td><strong>MDE には含まれない</strong>。別サブスクリプションまたはアドオンが必要</td><td>—</td><td>テナント</td><td class="src">S-17／S-22</td></tr>
 <tr><td class="id">LIC-021</td><td>Web コンテンツフィルターの対象サブスクリプション</td><td>—</td><td>Windows 10/11 Enterprise E5、M365 E5／A5、Microsoft Defender Suite、M365 E3、MDE Plan 1／Plan 2、Defender for Business、M365 Business Premium</td><td>—</td><td>テナント</td><td class="src">S-27</td></tr>
-<tr><td class="id">LIC-022</td><td>macOS 版の対象ボリュームライセンス</td><td>—</td><td>M365 E5、Microsoft Defender Suite、M365 A5、Windows 10/11 Enterprise E5、M365 Business Premium、MDE P2、MDE P1。<strong>CSP 経由購入時はこれらの契約は不要</strong></td><td>—</td><td>テナント</td><td class="src">S-57</td></tr>
+<tr><td class="id">LIC-022</td><td>macOS 版の対象ボリュームライセンス</td><td>—</td><td>記事メタデータに記載のサブスクリプション（2026-09-18 版で個別 SKU の列挙は削除）。<strong>ユーザー サブスクリプション 1 件でクライアント／モバイル最大 5 台</strong>。サーバー OS はサーバー ライセンスが必要</td><td>—</td><td>テナント</td><td class="src">S-57</td></tr>
 <tr><td class="id">LIC-023</td><td>GCC のデスクトップライセンス</td><td>—</td><td>M365 GCC G5、M365 G5 Security GCC、MDE - GCC、Windows 10 Enterprise E5 GCC（<strong>G3 には MDE Plan 1 が含まれる</strong>）</td><td>—</td><td>テナント</td><td class="src">S-60</td></tr>
 <tr><td class="id">LIC-024</td><td>GCC High／DoD のデスクトップライセンス</td><td>—</td><td>M365 E5 for GCC High、M365 G5 for DOD ほか各クラウド専用 SKU</td><td>—</td><td>テナント</td><td class="src">S-60</td></tr>
 <tr><td class="id">LIC-025</td><td>政府クラウドのサーバーライセンス</td><td>—</td><td>MDE Server GCC／GCC High／DoD、Microsoft Defender for servers - Government</td><td>—</td><td>サーバー</td><td class="src">S-60</td></tr>
@@ -114,7 +114,7 @@
 <tr><td class="id">OSS-013</td><td>メモリ（Windows・最小／推奨）</td><td>—</td><td><strong>1 GB 以上</strong>（4 GB 推奨）</td><td>GB</td><td>端末</td><td class="src">S-01</td></tr>
 <tr><td class="id">OSS-014</td><td>IP スタック</td><td>—</td><td><strong>IPv4 が有効であること（必須）</strong>。IPv6 のみの場合は DNS64／NAT64 等の移行機構が必要</td><td>—</td><td>端末</td><td class="src">S-01／S-13</td></tr>
 <tr><td class="id">OSS-015</td><td>ポータルのブラウザー要件</td><td>—</td><td>Microsoft Edge、Internet Explorer 11、HTML5 準拠ブラウザー</td><td>—</td><td>管理端末</td><td class="src">S-01</td></tr>
-<tr><td class="id">OSS-016</td><td>macOS のサポートバージョン</td><td>—</td><td><strong>直近 3 メジャーリリース</strong>（2026-09 時点：27／26／15.0.1）。<strong>ベータ版は非サポート、新リリースは初日からサポート</strong></td><td>—</td><td>端末</td><td class="src">S-57</td></tr>
+<tr><td class="id">OSS-016</td><td>macOS のサポートバージョン</td><td>—</td><td><strong>直近 3 メジャーリリース</strong>（2026-09 時点：27 Golden Gate／26 Tahoe／15 Sequoia）。<strong>ベータ版は非サポート、新リリースは初日からサポート</strong></td><td>—</td><td>端末</td><td class="src">S-57</td></tr>
 <tr><td class="id">OSS-017</td><td>macOS のプロセッサ</td><td>—</td><td>x64 および ARM64</td><td>—</td><td>端末</td><td class="src">S-57</td></tr>
 <tr><td class="id">OSS-018</td><td>macOS のディスク空き容量</td><td>—</td><td><strong>1 GB</strong></td><td>GB</td><td>端末</td><td class="src">S-57</td></tr>
 <tr><td class="id">OSS-019</td><td>macOS のシステム拡張</td><td>—</td><td>Endpoint Security 拡張（リアルタイム保護）と Network 拡張（ネットワーク保護・WCF・カスタムインジケーター）の 2 つ。macOS 11 以降は明示的な承認が必要</td><td>—</td><td>端末</td><td class="src">S-57</td></tr>
@@ -223,7 +223,7 @@
 <tr><td class="id">ONB-025</td><td>Defender AV の PowerShell プロキシ設定</td><td>—</td><td>Set-MpPreference の ProxyServer／ProxyPacUrl／ProxyBypass</td><td>—</td><td>端末</td><td class="src">S-13</td></tr>
 <tr><td class="id">ONB-026</td><td>Defender AV の更新取得とプロキシ</td><td>—</td><td><strong>Windows Update／Microsoft Update からの更新には静的プロキシを使用しない</strong>。システム全体のプロキシまたは内部更新ソースを使用</td><td>—</td><td>端末</td><td class="src">S-13</td></tr>
 <tr><td class="id">ONB-027</td><td>netsh によるプロキシ設定の影響範囲</td><td>—</td><td><code>netsh winhttp set proxy</code> は<strong>WinHTTP を既定プロキシで使用するすべてのアプリと Windows サービスに影響する</strong></td><td>—</td><td>端末</td><td class="src">S-13</td></tr>
-<tr><td class="id">ONB-028</td><td>クライアントアナライザーによる事前検証</td><td>—</td><td>mdeclientanalyzer.cmd -o（パッケージのパラメーター使用）／-g GW_US｜GW_EU｜GW_UK（地理指定）</td><td>—</td><td>端末</td><td class="src">S-11</td></tr>
+<tr><td class="id">ONB-028</td><td>クライアントアナライザーによる事前検証</td><td>—</td><td>mdeclientanalyzer.cmd -o &lt;オンボード cmd のパス&gt;／-g US｜EU｜UK（地理指定）</td><td>—</td><td>端末</td><td class="src">S-11</td></tr>
 <tr><td class="id">ONB-029</td><td>オンボード確認コマンド</td><td>—</td><td>sc.exe query sense（EDR）／sc.exe query Windefend（AV）</td><td>—</td><td>デバイス</td><td class="src">S-10</td></tr>
 <tr><td class="id">ONB-030</td><td>Defender 展開ツールのイベントログ</td><td>—</td><td>オンボード＝Application ログの WDATPOnboarding、オフボード＝WDATPOffboarding</td><td>—</td><td>デバイス</td><td class="src">S-09</td></tr>
 <tr class="grp"><td colspan="7">SRV｜Windows Server・ダウンレベル（20 件）</td></tr>
@@ -245,7 +245,7 @@
 <tr><td class="id">SRV-016</td><td>Defender for Cloud 利用時のテナント作成とデータ保存</td><td>—</td><td>MDE テナントが自動作成される。保存場所はプロビジョニング時の地理（US／EU／UK）。<strong>後から変更不可</strong></td><td>—</td><td>テナント</td><td class="src">S-10</td></tr>
 <tr><td class="id">SRV-017</td><td>Office 365 GCC でのサーバー監視統合</td><td>—</td><td><span class="tag na">現時点で利用不可</span></td><td>—</td><td>テナント</td><td class="src">S-10</td></tr>
 <tr><td class="id">SRV-018</td><td>Server 2016／2012 R2 の UI</td><td>—</td><td>基本操作のみ。<strong>管理対象サーバーでは UI を有効化しない運用が推奨</strong></td><td>—</td><td>サーバー</td><td class="src">S-10</td></tr>
-<tr><td class="id">SRV-019</td><td>Windows 7 のパッシブモード切替の制約</td><td>—</td><td>-passive でパッシブにできるが、<strong>ForceDefenderPassiveMode でアクティブへ戻せない</strong>。オフボード・アンインストール後に再展開が必要</td><td>—</td><td>端末</td><td class="src">S-09</td></tr>
+<tr><td class="id">SRV-019</td><td>パッシブモード切替の制約（Windows Server）</td><td>—</td><td><code>ForceDefenderPassiveMode</code>＝1 でパッシブ、0 でアクティブ。<strong>オンボード前に設定する</strong>。改ざん防止が有効な場合、<strong>いったんアクティブへ切り替わると 1 に戻してもパッシブへは戻らない</strong>（プラットフォーム 4.18.2208.0 以降）</td><td>—</td><td>Windows Server</td><td class="src">S-09, S-63</td></tr>
 <tr><td class="id">SRV-020</td><td>ダウンレベル版のインストール先</td><td>—</td><td>C:\Program Files\Microsoft Defender for Endpoint</td><td>—</td><td>端末</td><td class="src">S-09</td></tr>
 <tr class="grp"><td colspan="7">NGP｜次世代保護・Defender Antivirus モード（26 件）</td></tr>
 <tr><td class="id">NGP-001</td><td>Defender Antivirus の 3 状態</td><td>—</td><td>アクティブ／パッシブ（または EDR ブロックモード）／無効・アンインストール</td><td>—</td><td>端末</td><td class="src">S-15</td></tr>
@@ -407,7 +407,7 @@
 <tr><td class="id">NPW-033</td><td>WCF：ローカルプロキシアプリ環境での動作</td><td>—</td><td><span class="tag na">動作しない</span> プロセス名が隠蔽されるため（Fiddler 等）。Application Guard の分離セッションでも機能しない</td><td>—</td><td>端末</td><td class="src">S-27</td></tr>
 <tr><td class="id">NPW-034</td><td>WCF：Business Premium／Defender for Business のポリシー数</td><td>—</td><td><strong>1 ポリシーのみ</strong>（スコープ指定も適用されない）</td><td>件</td><td>テナント</td><td class="src">S-27</td></tr>
 <tr><td class="id">NPW-035</td><td>WCF：カテゴリ異議申し立ての対応期間</td><td>—</td><td><strong>1 営業日以内</strong>にレビュー</td><td>営業日</td><td>テナント</td><td class="src">S-27</td></tr>
-<tr><td class="id">NPW-036</td><td>WCF のデータ保存場所</td><td>—</td><td>MDE のデータ処理設定で選択したリージョン。<strong>当該リージョンのデータセンターから出ず、第三者とも共有されない</strong></td><td>—</td><td>テナント</td><td class="src">S-27</td></tr>
+<tr><td class="id">NPW-036</td><td>WCF のデータ保存場所</td><td>—</td><td>テナントのプロビジョニング時に決まる地域、またはデータ処理に使うオンライン サービスの保存規則で定まる地域。稼働先は <strong>EU／英国／米国／オーストラリア／スイス／インド／UAE</strong> の Azure データセンター。保持期間は 180 日</td><td>—</td><td>テナント</td><td class="src">S-27, S-62</td></tr>
 <tr><td class="id">NPW-037</td><td>ネットワーク保護のレピュテーション処理場所</td><td>—</td><td><strong>選択したデータ保存場所の外で処理される可能性がある</strong></td><td>—</td><td>テナント</td><td class="src">S-50</td></tr>
 <tr><td class="id">NPW-038</td><td>ブロック元の切り分け（ResponseCategory）</td><td>—</td><td>CustomPolicy＝WCF、CustomBlockList＝カスタムインジケーター、CasbPolicy＝Defender for Cloud Apps、Malicious／Phishing＝Web 脅威</td><td>—</td><td>テナント</td><td class="src">S-25／S-26</td></tr>
 <tr><td class="id">NPW-039</td><td>許可リストの通知</td><td>—</td><td>customAllowList は<strong>エンドポイントで通知を生成しない</strong></td><td>—</td><td>端末</td><td class="src">S-25</td></tr>
